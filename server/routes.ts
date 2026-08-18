@@ -17,7 +17,7 @@ import { setupAuth, isAuthenticated, isAdmin } from "./replitAuth";
 import { ObjectStorageService, ObjectNotFoundError } from "./objectStorage";
 import { sendFacebookPixelEvent, type FacebookPixelEvent, createLeadEvent } from "./services/facebookPixel";
 import nodemailer from "nodemailer";
-import { sendQualificationConfirmation } from "./services/resend";
+import { sendQualificationConfirmation, sendEmail } from "./services/resend";
 import { sendSms, isTwilioConfigured } from "./services/twilio";
 import { appendLeadToSheet } from "./lib/googleSheets";
 import { isDealAlertEligible } from "@shared/propertyStatus";
@@ -589,6 +589,46 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error creating lead:", error);
       res.status(500).json({ error: "Failed to save lead" });
+    }
+  });
+
+  app.post("/api/submit-deal", async (req: Request, res: Response) => {
+    const { address, county, askingPrice, condition, occupancy, name, contact, notes } = req.body ?? {};
+
+    if (!address || !name || !contact) {
+      return res.status(400).json({ error: "Address, name, and phone or email are required" });
+    }
+
+    try {
+      const escape = (value: unknown) =>
+        String(value ?? "—")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      const notifyEmail = process.env.NOTIFY_EMAIL?.trim() || "hello@sspdealflow.com";
+      const html = `
+        <div style="font-family:sans-serif;max-width:600px;margin:0 auto;background:#f7f4ef;padding:32px;border-radius:12px">
+          <h1 style="margin:0 0 16px;font-size:20px;color:#0d0c0b">New property submission</h1>
+          <p style="margin:0 0 8px"><strong>Address:</strong> ${escape(address)}</p>
+          <p style="margin:0 0 8px"><strong>County:</strong> ${escape(county || "—")}</p>
+          <p style="margin:0 0 8px"><strong>Asking price:</strong> ${escape(askingPrice || "—")}</p>
+          <p style="margin:0 0 8px"><strong>Condition:</strong> ${escape(condition || "—")}</p>
+          <p style="margin:0 0 8px"><strong>Occupancy:</strong> ${escape(occupancy || "—")}</p>
+          <p style="margin:0 0 8px"><strong>Name:</strong> ${escape(name)}</p>
+          <p style="margin:0 0 8px"><strong>Contact:</strong> ${escape(contact)}</p>
+          <p style="margin:16px 0 0"><strong>Notes:</strong><br/>${escape(notes || "—").replace(/\n/g, "<br/>")}</p>
+        </div>
+      `;
+      await sendEmail({
+        to: notifyEmail,
+        subject: `Submit a Deal — ${String(address).slice(0, 80)}`,
+        html,
+      });
+      res.json({ success: true });
+    } catch (error) {
+      console.error("[submit-deal] Email error:", error);
+      res.status(500).json({ error: "Failed to submit property" });
     }
   });
 

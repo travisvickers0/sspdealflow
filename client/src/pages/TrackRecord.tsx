@@ -2,19 +2,56 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { Layout } from "@/components/Layout";
+import { AccentWord } from "@/components/marketing";
+import { PAST_PERFORMANCE, ROI_DEFINITION } from "@/content";
+import { formatCompactMoney, formatDate, formatDays, formatFullMoney, formatRoiPct, median } from "@/lib/format";
 import { Loader2, MapPin } from "lucide-react";
 import type { ClosedDeal } from "@shared/schema";
 
-type SortOption = "recent" | "roi" | "profit" | "hold";
+type OutcomeFilter = "All" | "Profitable" | "Losses";
+type SourceFilter = "All" | "HUD" | "REO" | "Auction";
+type StructureFilter = "All" | "JV" | "Financed" | "Cash";
+type SortOption = "newest" | "oldest" | "roiHigh" | "roiLow" | "profitHigh" | "holdLow";
+type DealStructure = "JV" | "Cash" | "Financed";
 
-const fmtCompactMoney = (n?: number | null) =>
-  n == null
-    ? "—"
-    : n >= 1_000_000
-      ? `$${(n / 1_000_000).toFixed(1)}M`
-      : n >= 1_000
-        ? `$${Math.round(n / 1_000)}k`
-        : `$${n.toLocaleString()}`;
+function dealStructure(deal: ClosedDeal): DealStructure {
+  if ((deal.investorCapital ?? 0) > 0) return "JV";
+  if (deal.investorRoi == null || deal.investorRoi === 0) return "Cash";
+  return "Financed";
+}
+
+function dealSource(deal: ClosedDeal): string {
+  const raw = (deal.source ?? "").trim();
+  if (!raw) return "—";
+  const upper = raw.toUpperCase();
+  if (upper.includes("HUD")) return "HUD";
+  if (upper.includes("REO") || upper.includes("BANK")) return "REO";
+  if (upper.includes("AUCTION")) return "Auction";
+  return raw;
+}
+
+function dealRoi(deal: ClosedDeal): number | null {
+  return deal.investorRoi != null && deal.investorRoi !== 0 ? deal.investorRoi : null;
+}
+
+function closeTime(deal: ClosedDeal): number {
+  return deal.closeDate ? new Date(deal.closeDate).getTime() || 0 : 0;
+}
+
+function csvEscape(value: string | number | null | undefined): string {
+  const s = value == null ? "" : String(value);
+  if (/[",\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+  return s;
+}
+
+const pillSelectClass =
+  "text-[12px] font-semibold text-[#0d0c0b] bg-[rgba(13,12,11,0.06)] border-0 rounded-full px-3.5 py-[9px] cursor-pointer outline-none min-w-0";
+
+const structureBadge: Record<DealStructure, { bg: string; color: string }> = {
+  JV: { bg: "rgba(59,130,246,0.10)", color: "#2563eb" },
+  Cash: { bg: "rgba(245,158,11,0.12)", color: "#b45309" },
+  Financed: { bg: "rgba(13,12,11,0.06)", color: "rgba(13,12,11,0.5)" },
+};
 
 function DealCard({
   deal,
@@ -106,7 +143,7 @@ function DealCard({
         <div className="grid grid-cols-3 gap-px bg-[rgba(13,12,11,0.07)] rounded-[10px] overflow-hidden mb-3">
           <div className="bg-[#f7f4ef] px-3 py-2.5">
             <div className="font-mono text-[14px] font-medium text-[#16a34a] leading-none mb-1">
-              {fmtCompactMoney(deal.dealProfit)}
+              {formatCompactMoney(deal.dealProfit)}
             </div>
             <div className="text-[8px] font-semibold tracking-[0.09em] uppercase text-[rgba(13,12,11,0.35)]">
               Profit
@@ -167,190 +204,353 @@ export default function TrackRecord() {
   const { data: deals = [], isLoading } = useQuery<ClosedDeal[]>({
     queryKey: ["/api/closed-deals"],
   });
+  const [, setLocation] = useLocation();
+
+  const [trState, setTrState] = useState("All");
+  const [outcome, setOutcome] = useState<OutcomeFilter>("All");
+  const [source, setSource] = useState<SourceFilter>("All");
+  const [structure, setStructure] = useState<StructureFilter>("All");
+  const [sortBy, setSortBy] = useState<SortOption>("newest");
 
   const stats = useMemo(() => {
     if (!deals.length) {
       return {
         total: 0,
-        equity: 0,
+        capital: 0,
+        profit: 0,
         avgHold: 0,
-        avgRoi: "0.0",
-        profitPct: 100,
+        medianRoi: "—" as string,
+        profitPct: 0,
+        updatedAt: null as string | null,
       };
     }
 
+    const jvRois = deals.map((d) => d.investorRoi).filter((roi): roi is number => roi != null && roi > 0);
+    const holds = deals.map((d) => d.daysHeld).filter((n): n is number => n != null);
+    const closeDates = deals
+      .map((d) => (d.closeDate ? new Date(d.closeDate) : null))
+      .filter((d): d is Date => d != null && !Number.isNaN(d.getTime()));
+    const latest = closeDates.length ? new Date(Math.max(...closeDates.map((d) => d.getTime()))) : null;
+
     return {
       total: deals.length,
-      equity: deals.reduce((sum, deal) => sum + (deal.dealProfit ?? 0), 0),
-      avgHold: Math.round(deals.reduce((sum, deal) => sum + (deal.daysHeld ?? 0), 0) / deals.length),
-      avgRoi: (
-        deals.reduce((sum, deal) => sum + (deal.annualizedRoi ?? 0), 0) / deals.length
-      ).toFixed(1),
-      profitPct: Math.round(
-        (deals.filter((deal) => (deal.dealProfit ?? 0) > 0).length / deals.length) * 100,
+      capital: deals.reduce(
+        (sum, deal) => sum + (deal.investorCapital || deal.cashToClose || deal.totalUses || 0),
+        0,
       ),
+      profit: deals.reduce((sum, deal) => sum + (deal.dealProfit ?? 0), 0),
+      avgHold: holds.length ? Math.round(holds.reduce((sum, n) => sum + n, 0) / holds.length) : 0,
+      medianRoi: jvRois.length === 0 ? "—" : formatRoiPct(median(jvRois)),
+      profitPct: Math.round((deals.filter((deal) => (deal.dealProfit ?? 0) > 0).length / deals.length) * 100),
+      updatedAt: latest
+        ? latest.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
+        : null,
     };
   }, [deals]);
 
-  const [activeState, setActiveState] = useState("All");
-  const [sortBy, setSortBy] = useState<SortOption>("recent");
-
-  const states = useMemo(() => {
-    const uniqueStates = Array.from(new Set(deals.map((deal) => deal.state).filter(Boolean))).sort();
-    return ["All", ...uniqueStates];
+  const stateOpts = useMemo(() => {
+    const unique = Array.from(new Set(deals.map((deal) => deal.state).filter(Boolean))).sort();
+    return unique;
   }, [deals]);
 
   const filtered = useMemo(() => {
-    let nextDeals = activeState === "All" ? deals : deals.filter((deal) => deal.state === activeState);
+    let next = deals.filter((deal) => {
+      if (trState !== "All" && deal.state !== trState) return false;
+      const src = dealSource(deal);
+      if (source !== "All" && src !== source) return false;
+      const struct = dealStructure(deal);
+      if (structure !== "All" && struct !== structure) return false;
+      const isLoss = (deal.dealProfit ?? 0) < 0;
+      if (outcome === "Profitable" && isLoss) return false;
+      if (outcome === "Losses" && !isLoss) return false;
+      return true;
+    });
 
-    if (sortBy === "roi") {
-      nextDeals = [...nextDeals].sort((a, b) => (b.annualizedRoi ?? 0) - (a.annualizedRoi ?? 0));
-    } else if (sortBy === "profit") {
-      nextDeals = [...nextDeals].sort((a, b) => (b.dealProfit ?? 0) - (a.dealProfit ?? 0));
-    } else if (sortBy === "hold") {
-      nextDeals = [...nextDeals].sort((a, b) => (a.daysHeld ?? 0) - (b.daysHeld ?? 0));
-    } else {
-      nextDeals = [...nextDeals].sort((a, b) => {
-        const da = a.closeDate ? new Date(a.closeDate).getTime() : 0;
-        const db = b.closeDate ? new Date(b.closeDate).getTime() : 0;
-        return db - da;
-      });
-    }
+    const sorts: Record<SortOption, (a: ClosedDeal, b: ClosedDeal) => number> = {
+      newest: (a, b) => closeTime(b) - closeTime(a),
+      oldest: (a, b) => closeTime(a) - closeTime(b),
+      roiHigh: (a, b) => (dealRoi(b) ?? -Infinity) - (dealRoi(a) ?? -Infinity),
+      roiLow: (a, b) => (dealRoi(a) ?? Infinity) - (dealRoi(b) ?? Infinity),
+      profitHigh: (a, b) => (b.dealProfit ?? 0) - (a.dealProfit ?? 0),
+      holdLow: (a, b) => (a.daysHeld ?? 0) - (b.daysHeld ?? 0),
+    };
+    return [...next].sort(sorts[sortBy]);
+  }, [deals, trState, outcome, source, structure, sortBy]);
 
-    return nextDeals;
-  }, [activeState, deals, sortBy]);
+  const downloadCsv = () => {
+    const head = "address,city,state,source,structure,purchase,all_in,sale,net_profit,roi,days_held,sold_date";
+    const body = deals
+      .map((d) =>
+        [
+          csvEscape(d.address),
+          csvEscape(d.city),
+          csvEscape(d.state),
+          csvEscape(dealSource(d)),
+          csvEscape(dealStructure(d)),
+          d.purchasePrice == null ? "" : Math.round(d.purchasePrice),
+          d.totalUses == null ? "" : Math.round(d.totalUses),
+          d.salePrice == null ? "" : Math.round(d.salePrice),
+          d.dealProfit == null ? "" : Math.round(d.dealProfit),
+          dealRoi(d) == null ? "" : dealRoi(d)!.toFixed(1),
+          d.daysHeld ?? "",
+          d.closeDate ? formatDate(d.closeDate) : "",
+        ].join(","),
+      )
+      .join("\n");
+    const blob = new Blob([`${head}\n${body}`], { type: "text/csv" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `ssp-track-record-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+
+  const bandStats = [
+    { val: isLoading ? "—" : String(stats.total), label: "Deals Closed", green: false },
+    { val: isLoading ? "—" : formatCompactMoney(stats.capital), label: "Capital Deployed", green: false },
+    { val: isLoading ? "—" : formatCompactMoney(stats.profit), label: "Profit Realized", green: true },
+    { val: isLoading ? "—" : stats.medianRoi, label: "Median Deal ROI", green: false },
+    { val: isLoading ? "—" : formatDays(stats.avgHold), label: "Avg. Hold", green: false },
+    { val: isLoading ? "—" : `${stats.profitPct}%`, label: "Profitable Closings", green: false },
+  ];
 
   return (
     <Layout transparentNavDark>
-      <div className="bg-[#f7f4ef]">
-        <div className="bg-[#f7f4ef] px-6 sm:px-10 lg:px-14 pt-16 pb-12 max-w-[1360px] mx-auto">
-          <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#e8432d] mb-3">
-            Verified Closed Deals
-          </p>
-          <h1
-            className="font-bold tracking-[-0.03em] text-[#0d0c0b] leading-[0.95] mb-4"
-            style={{ fontSize: "clamp(40px,5vw,64px)" }}
-          >
-            Every deal.
-            <br />
-            <em
-              style={{
-                fontStyle: "italic",
-                fontFamily: "'Instrument Serif',Georgia,serif",
-                fontWeight: 400,
-              }}
-            >
-              Every number.
-            </em>
-          </h1>
-          <p className="text-[16px] text-[rgba(13,12,11,0.5)] leading-[1.75] max-w-[520px]">
-            Real closed deals with real returns. No projections, no estimates - every figure comes from a verified closeout report generated at
-            settlement.
-          </p>
-        </div>
+      <div className="bg-[#f7f4ef] text-[#0d0c0b]">
+        <section className="px-6 sm:px-10 lg:px-6 pt-[72px] pb-10">
+          <div className="max-w-[1360px] mx-auto">
+            <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#e8432d] mb-[18px]">
+              Verified Closed Deals
+            </p>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-end mb-10">
+              <h1
+                className="font-bold tracking-[-0.03em] leading-[0.94] m-0"
+                style={{ fontSize: "clamp(44px,5vw,66px)" }}
+              >
+                Every deal we&apos;ve
+                <br />
+                closed. <AccentWord>Including</AccentWord>
+                <br />
+                the losses.
+              </h1>
+              <p className="text-[16px] leading-[1.75] text-[rgba(13,12,11,0.62)] m-0 text-pretty">
+                Seventy-nine closed acquisitions across seventeen states, with purchase price, all-in cost, sale price,
+                net profit, ROI, and days held on each one. Seven lost money. They are in the default view. Sort by
+                lowest ROI and read them first.
+              </p>
+            </div>
 
-        <div className="bg-[#0d0c0b]">
-          <div className="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-14">
-            <div className="grid grid-cols-3 lg:grid-cols-5 divide-x divide-[rgba(255,255,255,0.06)]">
-              {[
-                {
-                  val: isLoading ? "—" : String(stats.total),
-                  label: "Deals Closed",
-                  color: "",
-                },
-                {
-                  val: isLoading ? "—" : fmtCompactMoney(stats.equity),
-                  label: "Total Equity Distributed",
-                  color: "text-[#4ade80]",
-                },
-                {
-                  val: isLoading ? "—" : `${stats.avgHold}d`,
-                  label: "Avg Hold Time",
-                  color: "",
-                },
-                {
-                  val: isLoading ? "—" : `${stats.avgRoi}%`,
-                  label: "Avg Annualized ROI",
-                  color: "text-[#e8432d]",
-                },
-                {
-                  val: isLoading ? "—" : `${stats.profitPct}%`,
-                  label: "Deals Profitable",
-                  color: "",
-                },
-              ].map((stat, index) => (
-                <div
-                  key={index}
-                  className="py-7 px-6 first:pl-0 last:border-r-0 hidden lg:block [&:nth-child(-n+3)]:block"
-                >
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px bg-[rgba(13,12,11,0.10)] border border-[rgba(13,12,11,0.10)] rounded-[20px] overflow-hidden">
+              {bandStats.map((stat) => (
+                <div key={stat.label} className="bg-[#f7f4ef] px-5 py-6">
                   <div
-                    className={`font-mono text-[clamp(22px,2.2vw,30px)] font-medium leading-none tracking-[-0.02em] mb-1.5 ${
-                      stat.color || "text-[#f0ebe3]"
+                    className={`font-mono font-medium leading-none tracking-[-0.02em] mb-2 ${
+                      stat.green ? "text-[#16a34a]" : "text-[#0d0c0b]"
                     }`}
+                    style={{ fontSize: "clamp(26px,2.4vw,34px)" }}
                   >
                     {stat.val}
                   </div>
-                  <div className="text-[9px] font-semibold tracking-[0.12em] uppercase text-[rgba(255,255,255,0.3)]">{stat.label}</div>
+                  <div className="text-[10px] font-semibold tracking-[0.1em] uppercase text-[rgba(13,12,11,0.3)]">
+                    {stat.label}
+                  </div>
                 </div>
               ))}
             </div>
-          </div>
-        </div>
-
-        <div className="bg-[#f7f4ef] border-b border-[rgba(13,12,11,0.07)] px-6 sm:px-10 lg:px-14 py-4 sticky top-[68px] z-40">
-          <div className="max-w-[1360px] mx-auto flex items-center justify-between gap-4 flex-wrap">
-            <div className="flex gap-1 bg-[rgba(13,12,11,0.06)] rounded-full p-1 overflow-x-auto">
-              {states.map((state) => (
-                <button
-                  key={state}
-                  type="button"
-                  onClick={() => setActiveState(state)}
-                  className={`px-4 py-1.5 rounded-full text-[12px] font-semibold transition-all whitespace-nowrap ${
-                    activeState === state
-                      ? "bg-white text-[#0d0c0b] shadow-sm"
-                      : "text-[rgba(13,12,11,0.45)] hover:text-[#0d0c0b]"
-                  }`}
-                >
-                  {state}
-                </button>
-              ))}
+            <div className="flex justify-between gap-6 flex-wrap mt-3.5 items-start">
+              <p className="text-[12px] leading-[1.7] text-[rgba(13,12,11,0.42)] m-0 max-w-[760px] text-pretty">
+                ROI is {ROI_DEFINITION.charAt(0).toLowerCase() + ROI_DEFINITION.slice(1)} Average hold {stats.avgHold}{" "}
+                days. Median is used rather than mean because a single outlier deal inflates the average. {PAST_PERFORMANCE}
+              </p>
+              {stats.updatedAt ? (
+                <p className="font-mono text-[10px] tracking-[0.1em] uppercase text-[rgba(13,12,11,0.42)] m-0 whitespace-nowrap">
+                  Updated {stats.updatedAt}
+                </p>
+              ) : null}
             </div>
+          </div>
+        </section>
 
-            <div className="flex items-center gap-3 text-[12px] text-[rgba(13,12,11,0.4)]">
-              <span>
-                Showing <span className="font-semibold text-[#0d0c0b]">{filtered.length} deals</span>
+        <div className="sticky top-[68px] z-40 bg-[rgba(247,244,239,0.94)] backdrop-blur-[14px] border-y border-[rgba(13,12,11,0.10)]">
+          <div className="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-6 py-3.5 flex items-center justify-between gap-5 flex-wrap">
+            <div className="flex items-center gap-2 flex-wrap">
+              <select
+                value={trState}
+                onChange={(e) => setTrState(e.target.value)}
+                data-testid="select-state"
+                className={pillSelectClass}
+              >
+                <option value="All">All states</option>
+                {stateOpts.map((st) => (
+                  <option key={st} value={st}>
+                    {st}
+                  </option>
+                ))}
+              </select>
+              <select
+                value={outcome}
+                onChange={(e) => setOutcome(e.target.value as OutcomeFilter)}
+                data-testid="select-outcome"
+                className={pillSelectClass}
+              >
+                <option value="All">All outcomes</option>
+                <option value="Profitable">Profitable only</option>
+                <option value="Losses">Losses only</option>
+              </select>
+              <select
+                value={source}
+                onChange={(e) => setSource(e.target.value as SourceFilter)}
+                data-testid="select-source"
+                className={pillSelectClass}
+              >
+                <option value="All">All sources</option>
+                <option value="HUD">HUD</option>
+                <option value="REO">Bank REO</option>
+                <option value="Auction">Auction</option>
+              </select>
+              <select
+                value={structure}
+                onChange={(e) => setStructure(e.target.value as StructureFilter)}
+                data-testid="select-structure"
+                className={pillSelectClass}
+              >
+                <option value="All">All structures</option>
+                <option value="JV">JV</option>
+                <option value="Financed">Financed</option>
+                <option value="Cash">Cash</option>
+              </select>
+            </div>
+            <div className="flex items-center gap-3.5 flex-wrap">
+              <span className="font-mono text-[11px] tracking-[0.08em] uppercase text-[rgba(13,12,11,0.42)]">
+                Showing {filtered.length} {filtered.length === 1 ? "deal" : "deals"}
               </span>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="border border-[rgba(13,12,11,0.12)] bg-white text-[rgba(13,12,11,0.6)] px-3 py-1.5 rounded-[8px] text-[12px] outline-none cursor-pointer"
+                data-testid="select-sort"
+                className="text-[12px] font-semibold text-[#0d0c0b] bg-white border border-[rgba(13,12,11,0.10)] rounded-full px-3.5 py-[9px] cursor-pointer outline-none"
               >
-                <option value="recent">Most Recent</option>
-                <option value="roi">Highest ROI</option>
-                <option value="profit">Highest Profit</option>
-                <option value="hold">Shortest Hold</option>
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="roiHigh">Highest ROI</option>
+                <option value="roiLow">Lowest ROI</option>
+                <option value="profitHigh">Largest profit</option>
+                <option value="holdLow">Shortest hold</option>
               </select>
+              <button
+                type="button"
+                onClick={downloadCsv}
+                data-testid="button-download-csv"
+                className="text-[12px] font-semibold text-[#0d0c0b] bg-transparent border border-[rgba(13,12,11,0.12)] rounded-full px-3.5 py-[9px] cursor-pointer"
+              >
+                Download CSV
+              </button>
             </div>
           </div>
         </div>
 
-        <div className="bg-[#f7f4ef] px-6 sm:px-10 lg:px-14 py-10 max-w-[1360px] mx-auto">
-          {isLoading ? (
-            <div className="flex justify-center py-24">
-              <Loader2 className="h-8 w-8 animate-spin text-[#e8432d]" />
-            </div>
-          ) : filtered.length === 0 ? (
-            <div className="text-center py-24 text-[rgba(13,12,11,0.4)]">
-              No closed deals yet. Upload your first closeout PDF in the Admin panel.
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {filtered.map((deal, index) => (
-                <DealCard key={deal.id} deal={deal} index={index} />
-              ))}
-            </div>
-          )}
-        </div>
+        <section className="px-6 sm:px-10 lg:px-6 pt-8 pb-[88px]">
+          <div className="max-w-[1360px] mx-auto">
+            {isLoading ? (
+              <div className="flex justify-center py-24">
+                <Loader2 className="h-8 w-8 animate-spin text-[#e8432d]" />
+              </div>
+            ) : filtered.length === 0 ? (
+              <div className="text-center py-24 text-[rgba(13,12,11,0.4)]">No deals match these filters.</div>
+            ) : (
+              <>
+                <div className="md:hidden grid grid-cols-1 gap-4">
+                  {filtered.map((deal, index) => (
+                    <DealCard key={deal.id} deal={deal} index={index} />
+                  ))}
+                </div>
+
+                <div className="hidden md:block border border-[rgba(13,12,11,0.10)] rounded-[20px] overflow-x-auto bg-white">
+                  <div
+                    className="grid min-w-[1180px] gap-0 px-5 py-3.5 bg-[#ede9e1] border-b border-[rgba(13,12,11,0.10)]"
+                    style={{ gridTemplateColumns: "2.1fr 0.7fr 0.8fr 1fr 1fr 1fr 1fr 0.7fr 0.6fr 1fr" }}
+                  >
+                    {["Property", "Source", "Structure", "Purchase", "All-in", "Sale", "Net Profit", "ROI", "Held", "Sold"].map(
+                      (h, i) => (
+                        <div
+                          key={h}
+                          className={`text-[9px] font-semibold tracking-[0.1em] uppercase text-[rgba(13,12,11,0.42)] ${
+                            i >= 3 ? "text-right" : ""
+                          }`}
+                        >
+                          {h}
+                        </div>
+                      ),
+                    )}
+                  </div>
+                  {filtered.map((deal) => {
+                    const isLoss = (deal.dealProfit ?? 0) < 0;
+                    const moneyColor = isLoss ? "text-[#e8432d]" : "text-[#16a34a]";
+                    const struct = dealStructure(deal);
+                    const badge = structureBadge[struct];
+                    return (
+                      <div
+                        key={deal.id}
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => setLocation(`/track-record/${deal.slug}`)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            setLocation(`/track-record/${deal.slug}`);
+                          }
+                        }}
+                        className="grid min-w-[1180px] gap-0 px-5 py-3.5 border-b border-[rgba(13,12,11,0.06)] items-center cursor-pointer hover:bg-[#f7f4ef]"
+                        style={{ gridTemplateColumns: "2.1fr 0.7fr 0.8fr 1fr 1fr 1fr 1fr 0.7fr 0.6fr 1fr" }}
+                      >
+                        <div>
+                          <div className="text-[13px] font-semibold leading-[1.3]">{deal.address}</div>
+                          <div className="text-[11px] text-[rgba(13,12,11,0.42)]">
+                            {deal.city}, {deal.state}
+                          </div>
+                        </div>
+                        <div className="font-mono text-[10px] tracking-[0.06em] uppercase text-[rgba(13,12,11,0.5)]">
+                          {dealSource(deal)}
+                        </div>
+                        <div>
+                          <span
+                            className="text-[9px] font-bold tracking-[0.07em] uppercase px-2 py-1 rounded-[5px]"
+                            style={{ background: badge.bg, color: badge.color }}
+                          >
+                            {struct}
+                          </span>
+                        </div>
+                        <div className="font-mono text-[13px] text-right text-[rgba(13,12,11,0.62)]">
+                          {formatFullMoney(deal.purchasePrice)}
+                        </div>
+                        <div className="font-mono text-[13px] text-right text-[rgba(13,12,11,0.62)]">
+                          {formatFullMoney(deal.totalUses)}
+                        </div>
+                        <div className="font-mono text-[13px] text-right">{formatFullMoney(deal.salePrice)}</div>
+                        <div className={`font-mono text-[13px] font-medium text-right ${moneyColor}`}>
+                          {formatFullMoney(deal.dealProfit)}
+                        </div>
+                        <div className={`font-mono text-[13px] text-right ${isLoss ? "text-[#e8432d]" : ""}`}>
+                          {formatRoiPct(dealRoi(deal))}
+                        </div>
+                        <div className="font-mono text-[13px] text-right text-[rgba(13,12,11,0.62)]">
+                          {formatDays(deal.daysHeld)}
+                        </div>
+                        <div className="font-mono text-[12px] text-right text-[rgba(13,12,11,0.42)]">
+                          {formatDate(deal.closeDate)}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </>
+            )}
+            <p className="text-[12px] text-[rgba(13,12,11,0.42)] mt-4 mb-0 text-pretty">
+              Figures are net of closing, carry, and selling costs. Deal-level records are available to lenders and
+              capital partners on request.
+            </p>
+          </div>
+        </section>
       </div>
     </Layout>
   );

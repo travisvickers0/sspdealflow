@@ -18,6 +18,9 @@ import ThankYou from "@/pages/ThankYou";
 import TrackRecord from "@/pages/TrackRecord";
 import ClosedDealDetail from "@/pages/ClosedDealDetail";
 import Contact from "@/pages/Contact";
+import About from "@/pages/About";
+import Development from "@/pages/Development";
+import SubmitDeal from "@/pages/SubmitDeal";
 import { useAuth } from "@/hooks/useAuth";
 
 function ProtectedRoute({ component: Component }: { component: React.ComponentType }) {
@@ -73,6 +76,9 @@ function Router() {
       <Route path="/qualify" component={Qualify} />
       <Route path="/thank-you" component={ThankYou} />
       <Route path="/track-record" component={TrackRecord} />
+      <Route path="/about" component={About} />
+      <Route path="/development" component={Development} />
+      <Route path="/submit-a-deal" component={SubmitDeal} />
       <Route path="/contact" component={Contact} />
       <Route path="/track-record/:slug" component={ClosedDealDetail} />
       <Route path="/property/:slug" component={PropertyDetail} />

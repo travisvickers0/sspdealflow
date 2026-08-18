@@ -7,72 +7,33 @@ import { posthog } from "@/lib/posthog";
 
 function NavLogo({ dark = false }: { dark?: boolean }) {
   const textColor = dark ? "#0d0c0b" : "#f0ebe3";
+  const letter = {
+    fontFamily: "'Bebas Neue', sans-serif",
+    fontSize: "22px",
+    fontWeight: "400",
+    lineHeight: "1",
+  } as const;
   return (
-    <span className="flex items-center gap-0 flex-shrink-0">
-      <span style={{
-        fontFamily: "'Bebas Neue', sans-serif",
-        fontSize: "28px",
-        fontWeight: "400",
-        color: "#e8432d",
-        lineHeight: "1",
-        letterSpacing: "-0.02em",
-        marginRight: "-2px",
-        transition: "color 0.3s",
-      }}>[</span>
-      <span style={{
-        fontFamily: "'Bebas Neue', sans-serif",
-        fontSize: "22px",
-        fontWeight: "400",
-        color: textColor,
-        lineHeight: "1",
-        letterSpacing: "0.08em",
-        padding: "0 3px",
-        transition: "color 0.3s",
-      }}>SSP DEAL FLOW</span>
-      <span style={{
-        fontFamily: "'Bebas Neue', sans-serif",
-        fontSize: "28px",
-        fontWeight: "400",
-        color: "#e8432d",
-        lineHeight: "1",
-        letterSpacing: "-0.02em",
-        marginLeft: "-2px",
-        transition: "color 0.3s",
-      }}>]</span>
+    <span className="flex items-baseline gap-0 flex-shrink-0" data-testid="link-home">
+      <span style={{ ...letter, color: "#e8432d" }}>[</span>
+      <span style={{ ...letter, color: textColor, letterSpacing: "0.08em", padding: "0 2px" }}>SSP DEAL FLOW</span>
+      <span style={{ ...letter, color: "#e8432d" }}>]</span>
     </span>
   );
 }
 
 function FooterLogo() {
+  const letter = {
+    fontFamily: "'Bebas Neue', sans-serif",
+    fontSize: "17px",
+    fontWeight: "400",
+    lineHeight: "1",
+  } as const;
   return (
-    <span className="flex items-center gap-0 flex-shrink-0">
-      <span style={{
-        fontFamily: "'Bebas Neue', sans-serif",
-        fontSize: "22px",
-        fontWeight: "400",
-        color: "#e8432d",
-        lineHeight: "1",
-        letterSpacing: "-0.02em",
-        marginRight: "-2px",
-      }}>[</span>
-      <span style={{
-        fontFamily: "'Bebas Neue', sans-serif",
-        fontSize: "17px",
-        fontWeight: "400",
-        color: "#f0ebe3",
-        lineHeight: "1",
-        letterSpacing: "0.08em",
-        padding: "0 3px",
-      }}>SSP DEAL FLOW</span>
-      <span style={{
-        fontFamily: "'Bebas Neue', sans-serif",
-        fontSize: "22px",
-        fontWeight: "400",
-        color: "#e8432d",
-        lineHeight: "1",
-        letterSpacing: "-0.02em",
-        marginLeft: "-2px",
-      }}>]</span>
+    <span className="flex items-baseline gap-0 flex-shrink-0">
+      <span style={{ ...letter, color: "#e8432d" }}>[</span>
+      <span style={{ ...letter, color: "#f0ebe3", letterSpacing: "0.08em", padding: "0 2px" }}>SSP DEAL FLOW</span>
+      <span style={{ ...letter, color: "#e8432d" }}>]</span>
     </span>
   );
 }
@@ -101,6 +62,8 @@ export function Layout({ children, transparentNav = false, transparentNavDark = 
         page_title: document.title,
       });
     }
+
+    window.scrollTo(0, 0);
   }, [location]);
 
   useEffect(() => {
@@ -135,13 +98,17 @@ export function Layout({ children, transparentNav = false, transparentNavDark = 
   }, [transparentNav, transparentNavDark]);
 
   const isDarkText = transparentNavDark && !navScrolled;
-  const usesCreamChrome = isDarkText || (creamShell && (!transparentNav || navScrolled));
+  const usesCreamChrome = isDarkText || creamShell || transparentNavDark;
 
   const navLinkClass = (active: boolean) =>
-    `inline-flex items-center text-[14px] font-medium transition-colors ${
+    `inline-flex items-center text-[13px] font-semibold transition-colors whitespace-nowrap ${
       usesCreamChrome
-        ? (active ? "text-[#0d0c0b]" : "text-[rgba(13,12,11,0.5)] hover:text-[#0d0c0b]")
-        : (active ? "text-[var(--text-primary)]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]")
+        ? active
+          ? "text-[#e8432d]"
+          : "text-[rgba(13,12,11,0.62)] hover:text-[#0d0c0b]"
+        : active
+          ? "text-[#e8432d]"
+          : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
     }`;
 
   const mobileNavLinkClass = (active: boolean) =>
@@ -163,72 +130,59 @@ export function Layout({ children, transparentNav = false, transparentNavDark = 
         className={`sticky top-0 z-50 w-full pt-[env(safe-area-inset-top)] ${
           (transparentNav || transparentNavDark) && !navScrolled
             ? transparentNavDark
-              ? "border-b border-transparent bg-[var(--cream-base)]"
+              ? "border-b border-[rgba(13,12,11,0.10)] bg-[rgba(247,244,239,0.92)] backdrop-blur-[14px]"
               : "border-b border-transparent bg-transparent"
-            : creamShell
-              ? "border-b border-[var(--cream-border)] bg-[rgba(247,244,239,0.92)] backdrop-blur-[16px]"
+            : creamShell || transparentNavDark
+              ? "border-b border-[rgba(13,12,11,0.10)] bg-[rgba(247,244,239,0.92)] backdrop-blur-[14px]"
             : "border-b border-[var(--line)] bg-[rgba(15,14,13,0.92)] backdrop-blur-[16px]"
         }`}
         style={{ transition: "background 0.5s, border-color 0.5s, backdrop-filter 0.5s" }}
       >
-        <div className="container mx-auto relative flex h-14 sm:h-16 items-center justify-between px-4 sm:px-8">
+        <div className="max-w-[1360px] mx-auto relative flex h-[68px] items-center justify-between px-6 gap-6">
           <div className="flex-shrink-0">
             <Link href="/" className="flex items-center gap-0 flex-shrink-0">
-              <NavLogo dark={isDarkText} />
+              <NavLogo dark={isDarkText || usesCreamChrome} />
             </Link>
           </div>
-          <div className="hidden md:flex items-center gap-7 absolute left-1/2 -translate-x-1/2">
-            <Link href="/properties" className={navLinkClass(location === "/properties")}>
-              Marketplace
-            </Link>
-            <Link href="/track-record" className={navLinkClass(location === "/track-record")}>
-              Track Record
-            </Link>
-            <Link href="/how-it-works" className={navLinkClass(location === "/how-it-works")}>
-              How It Works
-            </Link>
-            <Link href="/contact" className={navLinkClass(location === "/contact")}>
-              Contact
-            </Link>
+          <div className="hidden lg:flex items-center gap-[26px] absolute left-1/2 -translate-x-1/2">
+            {[
+              ["/properties", "Deals"],
+              ["/track-record", "Track Record"],
+              ["/how-it-works", "How It Works"],
+              ["/about", "About"],
+              ["/development", "Development"],
+              ["/submit-a-deal", "Submit a Deal"],
+              ["/contact", "Contact"],
+            ].map(([href, label]) => (
+              <Link key={href} href={href} className={navLinkClass(location === href || location.startsWith(`${href}/`))}>
+                {label}
+              </Link>
+            ))}
           </div>
-          <div className="flex-shrink-0 flex items-center gap-2 sm:gap-4 ml-auto">
-            {!isLoading && (
-              isAuthenticated ? (
-                <a href="/api/logout">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className={`hidden sm:flex cursor-pointer gap-2 transition-colors ${usesCreamChrome ? "text-[rgba(13,12,11,0.6)] hover:text-[#0d0c0b]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}
-                  >
-                    <LogOut className="h-4 w-4" />
-                    Log out
-                  </Button>
-                </a>
-              ) : (
-                <div className="hidden sm:flex gap-2 sm:gap-3">
-                  <a href="/signin">
-                    <Button
-                      size="sm"
-                      className={`h-9 rounded-full px-5 bg-transparent text-[13px] font-medium transition-all cursor-pointer ${usesCreamChrome ? "border border-[rgba(13,12,11,0.15)] text-[rgba(13,12,11,0.6)] hover:text-[#0d0c0b] hover:border-[rgba(13,12,11,0.3)]" : "border border-[var(--line-light)] text-[var(--text-secondary)] hover:border-[var(--text-tertiary)] hover:text-[var(--text-primary)]"}`}
-                    >
-                      Sign in
-                    </Button>
-                  </a>
-                  <a href="/signup">
-                    <Button
-                      size="sm"
-                      className={`h-9 rounded-full px-5 text-[13px] font-semibold transition-all cursor-pointer active:scale-95 ${usesCreamChrome ? "bg-[#0d0c0b] text-[var(--cream-base)] hover:bg-[#e8432d]" : "bg-primary text-primary-foreground hover:bg-primary/90"}`}
-                    >
-                      Get started
-                    </Button>
-                  </a>
-                </div>
-              )
-            )}
+          <div className="flex-shrink-0 flex items-center gap-2 sm:gap-3 ml-auto">
+            {!isLoading && isAuthenticated ? (
+              <a href="/api/logout" className="hidden sm:block">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className={`cursor-pointer gap-2 transition-colors ${usesCreamChrome ? "text-[rgba(13,12,11,0.6)] hover:text-[#0d0c0b]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}
+                >
+                  <LogOut className="h-4 w-4" />
+                  Log out
+                </Button>
+              </a>
+            ) : null}
+            <Link
+              href="/qualify"
+              data-testid="button-request-access"
+              className="hidden sm:inline-flex bg-[#0d0c0b] hover:bg-[#e8432d] text-white font-semibold text-[13px] px-5 py-[11px] rounded-[12px] whitespace-nowrap transition-colors"
+            >
+              Request Access
+            </Link>
             <Button
               variant="ghost"
               size="icon"
-              className={`md:hidden h-9 w-9 cursor-pointer active:scale-95 ${usesCreamChrome ? "text-[#0d0c0b]" : "text-[var(--text-secondary)]"}`}
+              className={`lg:hidden h-9 w-9 cursor-pointer active:scale-95 ${usesCreamChrome || isDarkText ? "text-[#0d0c0b]" : "text-[var(--text-secondary)]"}`}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               <Menu className="h-5 w-5" />
@@ -238,41 +192,32 @@ export function Layout({ children, transparentNav = false, transparentNavDark = 
 
         {mobileMenuOpen && (
           <div
-            className={`md:hidden backdrop-blur-lg animate-in slide-in-from-top-2 duration-200 ${
+            className={`lg:hidden backdrop-blur-lg animate-in slide-in-from-top-2 duration-200 ${
               usesCreamChrome
                 ? "border-t border-[var(--cream-border)] bg-[rgba(247,244,239,0.98)]"
                 : "border-t border-[var(--line)] bg-[rgba(15,14,13,0.96)]"
             }`}
           >
-            <nav className="container mx-auto px-4 py-4 flex flex-col gap-2">
-              <Link
-                href="/properties"
-                onClick={() => setMobileMenuOpen(false)}
-                className={mobileNavLinkClass(location === "/properties")}
-              >
-                Marketplace
-              </Link>
-              <Link
-                href="/track-record"
-                onClick={() => setMobileMenuOpen(false)}
-                className={mobileNavLinkClass(location === "/track-record")}
-              >
-                Track Record
-              </Link>
-              <Link
-                href="/how-it-works"
-                onClick={() => setMobileMenuOpen(false)}
-                className={mobileNavLinkClass(location === "/how-it-works")}
-              >
-                How It Works
-              </Link>
-              <Link
-                href="/contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className={mobileNavLinkClass(location === "/contact")}
-              >
-                Contact
-              </Link>
+            <nav className="max-w-[1360px] mx-auto px-6 py-4 flex flex-col gap-1">
+              {[
+                ["/properties", "Deals"],
+                ["/track-record", "Track Record"],
+                ["/how-it-works", "How It Works"],
+                ["/about", "About"],
+                ["/development", "Development"],
+                ["/submit-a-deal", "Submit a Deal"],
+                ["/contact", "Contact"],
+                ["/qualify", "Request Access"],
+              ].map(([href, label]) => (
+                <Link
+                  key={href}
+                  href={href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={mobileNavLinkClass(location === href)}
+                >
+                  {label}
+                </Link>
+              ))}
               <div className={`my-2 ${usesCreamChrome ? "border-t border-[var(--cream-border)]" : "border-t border-[var(--line)]"}`} />
               {isAuthenticated ? (
                 <a href="/api/logout" className="w-full">
@@ -289,28 +234,17 @@ export function Layout({ children, transparentNav = false, transparentNavDark = 
                   </Button>
                 </a>
               ) : (
-                <div className="flex flex-col gap-2 w-full">
-                  <a href="/signin" className="w-full">
-                    <Button
-                      className={`w-full justify-center cursor-pointer active:scale-95 h-9 rounded-full px-5 bg-transparent text-[13px] font-medium transition-all ${
-                        usesCreamChrome
-                          ? "border border-[rgba(13,12,11,0.15)] text-[rgba(13,12,11,0.6)] hover:border-[rgba(13,12,11,0.3)] hover:text-[#0d0c0b]"
-                          : "border border-[var(--line-light)] text-[var(--text-secondary)] hover:border-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
-                      }`}
-                    >
-                      Sign in
-                    </Button>
-                  </a>
-                  <a href="/signup" className="w-full">
-                    <Button
-                      className={`w-full justify-center cursor-pointer active:scale-95 h-9 rounded-full px-5 text-[13px] font-semibold transition-all ${
-                        usesCreamChrome ? "bg-[#0d0c0b] text-[var(--cream-base)] hover:bg-[#e8432d]" : "bg-primary text-primary-foreground hover:bg-primary/90"
-                      }`}
-                    >
-                      Get started
-                    </Button>
-                  </a>
-                </div>
+                <a href="/signin" className="w-full">
+                  <Button
+                    className={`w-full justify-center cursor-pointer active:scale-95 h-9 rounded-[12px] px-5 bg-transparent text-[13px] font-medium transition-all ${
+                      usesCreamChrome
+                        ? "border border-[rgba(13,12,11,0.15)] text-[rgba(13,12,11,0.6)] hover:border-[rgba(13,12,11,0.3)] hover:text-[#0d0c0b]"
+                        : "border border-[var(--line-light)] text-[var(--text-secondary)] hover:border-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    Sign in
+                  </Button>
+                </a>
               )}
             </nav>
           </div>
@@ -319,53 +253,74 @@ export function Layout({ children, transparentNav = false, transparentNavDark = 
       <main className="flex-1 overflow-x-hidden">
         {children}
       </main>
-      <footer className="border-t border-[var(--line)] py-12 bg-[var(--bg-hex)]">
-        <div className="container mx-auto px-4 sm:px-8 flex flex-col md:flex-row justify-between gap-8">
-          <div>
-            <div className="mb-2">
-              <FooterLogo />
+      <footer className="bg-[#0f0e0d] px-6 pt-16 pb-10">
+        <div className="max-w-[1360px] mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] gap-10 pb-11 border-b border-[#2a2724]">
+            <div>
+              <div className="mb-[18px]">
+                <FooterLogo />
+              </div>
+              <p className="text-[14px] leading-[1.7] text-[#a89e91] m-0 mb-[18px] max-w-[340px] text-pretty">
+                A division of Southern Specialty Properties, LLC. National foreclosure acquisition and renovation.
+                Deal-by-deal joint ventures with accredited investors.
+              </p>
+              <p className="font-mono text-[10px] tracking-[0.1em] uppercase text-[#6b6158] m-0">Georgia LLC · Est. 2019</p>
             </div>
-            <p className="text-[10px] text-[var(--text-tertiary)] uppercase tracking-[0.1em] font-semibold mb-4">
-              A Division of Southern Specialty Properties
+            {[
+              {
+                title: "Invest",
+                links: [
+                  ["/properties", "Open Deals"],
+                  ["/track-record", "Track Record"],
+                  ["/how-it-works", "How It Works"],
+                  ["/qualify", "Request Access"],
+                ],
+              },
+              {
+                title: "Company",
+                links: [
+                  ["/about", "About SSP"],
+                  ["/development", "Development"],
+                  ["/contact", "Contact"],
+                ],
+              },
+              {
+                title: "Partners",
+                links: [
+                  ["/submit-a-deal", "Submit a Deal"],
+                  ["/contact", "Privacy Policy"],
+                  ["/contact", "Terms"],
+                ],
+              },
+            ].map((col) => (
+              <div key={col.title}>
+                <div className="text-[10px] font-semibold tracking-[0.12em] uppercase text-[#6b6158] mb-[18px]">
+                  {col.title}
+                </div>
+                <div className="flex flex-col gap-[11px] items-start">
+                  {col.links.map(([href, label]) => (
+                    <Link
+                      key={`${col.title}-${label}`}
+                      href={href}
+                      className="text-[14px] text-[#a89e91] hover:text-[#e8432d] transition-colors"
+                    >
+                      {label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="pt-7 flex justify-between gap-6 flex-wrap">
+            <p className="text-[12px] leading-[1.7] text-[#6b6158] m-0 max-w-[720px] text-pretty">
+              Past results are not indicative of future performance. Real estate investment involves risk, including loss
+              of principal. Nothing on this site is an offer to sell or a solicitation of an offer to buy any security.
+              Investment opportunities are available to verified accredited investors only.
             </p>
-            <p className="text-sm text-[var(--text-tertiary)] max-w-xs mb-4">
-              Premium real estate investment opportunities for accredited investors.
-            </p>
-            <p className="text-xs text-[var(--text-tertiary)]">
-              © 2026 Southern Specialty Properties. All Rights Reserved.
+            <p className="font-mono text-[10px] tracking-[0.1em] uppercase text-[#6b6158] m-0 whitespace-nowrap">
+              © 2026 Southern Specialty Properties
             </p>
           </div>
-          <div className="flex gap-12">
-            <div className="flex flex-col gap-3">
-              <span className="font-semibold text-[var(--text-primary)]">Platform</span>
-              <Link href="/properties" className="text-sm text-[var(--text-tertiary)] hover:text-primary transition-colors">
-                Browse Properties
-              </Link>
-              <Link href="/how-it-works" className="text-sm text-[var(--text-tertiary)] hover:text-primary transition-colors">
-                How it Works
-              </Link>
-              <a href="#" className="text-sm text-[var(--text-tertiary)] hover:text-primary transition-colors">
-                Pricing
-              </a>
-            </div>
-            <div className="flex flex-col gap-3">
-              <span className="font-semibold text-[var(--text-primary)]">Company</span>
-              <a href="#" className="text-sm text-[var(--text-tertiary)] hover:text-primary transition-colors">
-                About Us
-              </a>
-              <a href="#" className="text-sm text-[var(--text-tertiary)] hover:text-primary transition-colors">
-                Contact
-              </a>
-              <a href="#" className="text-sm text-[var(--text-tertiary)] hover:text-primary transition-colors">
-                Terms
-              </a>
-            </div>
-          </div>
-        </div>
-        <div className="container mx-auto px-4 sm:px-8 mt-12 pt-8 border-t border-[var(--line)] text-center">
-          <p className="text-sm text-[var(--text-tertiary)] font-medium italic">
-            Deal-by-deal joint venture partnerships. Not a Fund. No pooled capital
-          </p>
         </div>
       </footer>
     </div>
