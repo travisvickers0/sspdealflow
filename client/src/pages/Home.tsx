@@ -34,7 +34,19 @@ export default function Home() {
   });
 
   const openForFunding = sortedProperties.filter((p) => p.status === "needs_funding" || p.status === "AVAILABLE");
-  const heroProperty = sortedProperties.find((p) => p.mainPhotoUrl) ?? sortedProperties[0];
+  // Hero picks the newest deal with a photo automatically. Among deals added in the
+  // same newest batch (same day), prefer HERO_PREFERRED_SLUG if it's one of them.
+  const HERO_PREFERRED_SLUG = "1634-road-5102-cleveland-tx";
+  const newestWithPhoto = sortedProperties.find((p) => p.mainPhotoUrl);
+  const newestDay = newestWithPhoto?.createdAt ? String(newestWithPhoto.createdAt).slice(0, 10) : null;
+  const preferred = sortedProperties.find(
+    (p) =>
+      p.mainPhotoUrl &&
+      p.slug === HERO_PREFERRED_SLUG &&
+      p.createdAt &&
+      String(p.createdAt).slice(0, 10) === newestDay,
+  );
+  const heroProperty = preferred ?? newestWithPhoto ?? sortedProperties[0];
   const featuredProperties = openForFunding.slice(0, 3);
 
   const goToProperty = (property: { slug?: string | null; id: string }) => {
