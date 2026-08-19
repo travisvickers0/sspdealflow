@@ -1,5 +1,6 @@
 import baskinCreekPhoto from "@assets/DJI_0684_1787154396399.jpg";
 import powderMillPhoto from "@assets/IMG_2790_1787154574509.JPG";
+import franklinRidgePhoto from "@assets/20260728_134641_1787154760741.jpg";
 
 export const TRACK_RECORD_AS_OF = "Aug 18, 2026";
 
@@ -200,6 +201,7 @@ export const DEV_PROJECTS: readonly {
     addr: "811 Franklin, Sevier County, TN",
     detail: "Largest of the four projects, carried on a dedicated construction facility.",
     status: "In construction",
+    photo: franklinRidgePhoto,
   },
   {
     name: "The Hollies",
