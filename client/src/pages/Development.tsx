@@ -39,6 +39,8 @@ export default function Development() {
             <PhotoSlot
               aspect="21/9"
               label="Development photo — townhouse elevation"
+              src={DEV_PROJECTS[0].photo}
+              alt="Baskin Creek Townhomes — aerial view of the delivered townhouse community in Gatlinburg, TN"
               className="rounded-[24px]"
             />
           </div>
@@ -52,7 +54,13 @@ export default function Development() {
                   key={project.name}
                   className="bg-white border border-[rgba(13,12,11,0.06)] rounded-[20px] overflow-hidden shadow-[0_2px_8px_rgba(0,0,0,0.04)]"
                 >
-                  <PhotoSlot aspect="16/9" label="Photo" className="border-0 rounded-none" />
+                  <PhotoSlot
+                    aspect="16/9"
+                    label="Photo"
+                    src={project.photo}
+                    alt={`${project.name} — ${project.addr}`}
+                    className="border-0 rounded-none"
+                  />
                   <div className="p-6">
                     <div className="flex items-center justify-between gap-4 mb-2">
                       <div className="text-[19px] font-bold tracking-[-0.01em]">{project.name}</div>

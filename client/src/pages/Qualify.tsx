@@ -1,370 +1,279 @@
 import { Layout } from "@/components/Layout";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { useState } from "react";
-import { Shield, Loader2 } from "lucide-react";
+import { AccentPill, AccentWord, HairlinePill } from "@/components/marketing";
+import { ChangeEvent, FormEvent, useState } from "react";
+
+const fieldClass =
+  "w-full min-w-0 bg-[#f7f4ef] border border-[rgba(13,12,11,0.10)] rounded-[12px] px-[15px] py-[13px] text-[14px] text-[#0d0c0b] outline-none focus:border-[rgba(13,12,11,0.25)]";
+const labelClass =
+  "text-[10px] font-semibold tracking-[0.1em] uppercase text-[rgba(13,12,11,0.42)]";
+
+const CHECK_SIZES = [
+  "Under $50,000",
+  "$50,000 – $100,000",
+  "$100,000 – $250,000",
+  "Over $250,000",
+  "Depends on the deal",
+];
+
+const ACCREDITATION = [
+  "Income: over $200k individually for the last two years",
+  "Income: over $300k jointly for the last two years",
+  "Net worth over $1M, excluding primary residence",
+  "Series 7, 65, or 82 license holder",
+  "Entity with over $5M in assets",
+  "Not sure — I'd like to discuss it",
+];
+
+const TIMELINES = ["Ready now", "Next 30 days", "Next quarter", "Just watching for now"];
 
 export default function Qualify() {
-  const [formData, setFormData] = useState({
-    fullName: "",
+  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+  const [form, setForm] = useState({
+    name: "",
     email: "",
     phone: "",
-    isAccredited: false,
-    capitalRange: "",
-    investmentTimeline: "",
-    primaryInterest: "",
+    checkSize: CHECK_SIZES[0],
+    accreditation: ACCREDITATION[0],
+    timeline: TIMELINES[0],
+    referral: "",
   });
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const validateForm = () => {
-    const newErrors: Record<string, string> = {};
-
-    if (!formData.fullName.trim()) {
-      newErrors.fullName = "Full name is required";
-    }
-
-    if (!formData.email.trim()) {
-      newErrors.email = "Email is required";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = "Please enter a valid email address";
-    }
-
-    if (!formData.phone.trim()) {
-      newErrors.phone = "Phone number is required";
-    }
-
-    if (!formData.isAccredited) {
-      newErrors.isAccredited = "You must confirm accredited investor status";
-    }
-
-    if (!formData.capitalRange) {
-      newErrors.capitalRange = "Please select a capital range";
-    }
-
-    if (!formData.investmentTimeline) {
-      newErrors.investmentTimeline = "Please select an investment timeline";
-    }
-
-    if (!formData.primaryInterest) {
-      newErrors.primaryInterest = "Please select your primary interest";
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+  const set = (key: keyof typeof form) => (
+    e: ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+  ) => {
+    setError("");
+    setForm((prev) => ({ ...prev, [key]: e.target.value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-
-    if (!validateForm()) {
+    if (!form.name.trim() || !form.email.trim() || !form.accreditation) {
+      setError("Name, email, and accreditation basis are required.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      setError("Please enter a valid email address.");
       return;
     }
 
-    // Block submission if accreditation checkbox is unchecked
-    if (!formData.isAccredited) {
-      setErrors({ isAccredited: "You must confirm accredited investor status" });
-      return;
-    }
-
-    setIsSubmitting(true);
-
+    setSubmitting(true);
     try {
+      const unsure = form.accreditation.startsWith("Not sure");
       const response = await fetch("/api/qualify", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          fullName: formData.fullName.trim(),
-          email: formData.email.trim(),
-          phone: formData.phone.trim(),
-          isAccredited: formData.isAccredited,
-          capitalRange: formData.capitalRange,
-          investmentTimeline: formData.investmentTimeline,
-          primaryInterest: formData.primaryInterest,
+          fullName: form.name.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim(),
+          isAccredited: !unsure,
+          capitalRange: form.checkSize,
+          investmentTimeline: form.timeline,
+          primaryInterest: form.referral.trim()
+            ? `${form.accreditation} · Heard: ${form.referral.trim()}`
+            : form.accreditation,
         }),
       });
-
-      // Check if response is JSON
       const contentType = response.headers.get("content-type");
       if (!contentType || !contentType.includes("application/json")) {
-        const text = await response.text();
-        console.error("Non-JSON response received:", text.substring(0, 200));
         throw new Error("Server returned an invalid response. Please try again.");
       }
-
       if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.error || error.message || "Failed to submit form");
+        const data = await response.json();
+        throw new Error(data.error || "Failed to submit form");
       }
-
-      const result = await response.json();
-
-      // Redirect to Calendly immediately after successful submission
-      // Use replace to prevent back button from returning to form
-      // The redirect_url parameter will send users to /thank-you after booking
-      const baseUrl = window.location.origin;
-      const redirectUrl = encodeURIComponent(`${baseUrl}/thank-you`);
-      window.location.replace(`https://calendly.com/sspdealflow/30min?redirect_url=${redirectUrl}`);
-    } catch (error: any) {
-      console.error("Error submitting form:", error);
-      setErrors({ submit: error.message || "An error occurred. Please try again." });
+      setSubmitted(true);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "An error occurred. Please try again.");
     } finally {
-      setIsSubmitting(false);
+      setSubmitting(false);
     }
   };
 
   return (
-    <Layout transparentNavDark>
-      <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mx-auto">
-          {/* Header */}
-          <div className="text-center mb-8">
-            <div className="flex justify-center mb-4">
-              <div className="p-3 bg-primary/10 rounded-full">
-                <Shield className="w-8 h-8 text-primary" />
+    <Layout transparentNavDark creamShell>
+      <div className="bg-[#f7f4ef] text-[#0d0c0b]">
+        <section className="px-6 pt-[72px] pb-24">
+          <div className="max-w-[1160px] mx-auto grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-14 items-start">
+            <div>
+              <div className="mb-6">
+                <AccentPill />
+              </div>
+              <h1
+                className="font-bold tracking-[-0.03em] leading-[0.98] m-0 mb-5"
+                style={{ fontSize: "clamp(38px,4.2vw,54px)" }}
+              >
+                Request <AccentWord>access.</AccentWord>
+              </h1>
+              <p className="text-[16px] leading-[1.75] text-[rgba(13,12,11,0.62)] m-0 mb-7 text-pretty">
+                Verified investors see full underwriting on every open deal: purchase price, line-item rehab budget,
+                comparable sales, contractor bids, timeline, and exit math. Two minutes now, an answer within one
+                business day.
+              </p>
+              <div className="border-t border-[rgba(13,12,11,0.10)] pt-[22px] flex flex-col gap-3.5">
+                <div className="text-[14px] leading-[1.7] text-[rgba(13,12,11,0.62)]">
+                  No auto-approval. We read every request.
+                </div>
+                <div className="text-[14px] leading-[1.7] text-[rgba(13,12,11,0.62)]">
+                  No obligation, and no deal access until we speak.
+                </div>
+                <div className="text-[14px] leading-[1.7] text-[rgba(13,12,11,0.62)]">
+                  We never publish investor names.
+                </div>
               </div>
             </div>
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">
-              Investor Qualification
-            </h1>
-            <p className="text-gray-600">
-              Please complete this form to schedule your introductory call
-            </p>
-          </div>
 
-          {/* Form Card */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 sm:p-8">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              {/* Full Name */}
-              <div className="space-y-2">
-                <Label htmlFor="fullName">
-                  Full Name <span className="text-red-500">*</span>
-                </Label>
-                <Input
-                  id="fullName"
-                  type="text"
-                  value={formData.fullName}
-                  onChange={(e) =>
-                    setFormData({ ...formData, fullName: e.target.value })
-                  }
-                  className={errors.fullName ? "border-red-500" : ""}
-                  required
-                />
-                {errors.fullName && (
-                  <p className="text-sm text-red-500">{errors.fullName}</p>
-                )}
-              </div>
-
-              {/* Email */}
-              <div className="space-y-2">
-                <Label htmlFor="email">
-                  Email <span className="text-red-500">*</span>
-                </Label>
-                <Input
-                  id="email"
-                  type="email"
-                  value={formData.email}
-                  onChange={(e) =>
-                    setFormData({ ...formData, email: e.target.value })
-                  }
-                  className={errors.email ? "border-red-500" : ""}
-                  required
-                />
-                {errors.email && (
-                  <p className="text-sm text-red-500">{errors.email}</p>
-                )}
-              </div>
-
-              {/* Phone */}
-              <div className="space-y-2">
-                <Label htmlFor="phone">
-                  Phone <span className="text-red-500">*</span>
-                </Label>
-                <Input
-                  id="phone"
-                  type="tel"
-                  value={formData.phone}
-                  onChange={(e) =>
-                    setFormData({ ...formData, phone: e.target.value })
-                  }
-                  className={errors.phone ? "border-red-500" : ""}
-                  required
-                />
-                {errors.phone && (
-                  <p className="text-sm text-red-500">{errors.phone}</p>
-                )}
-              </div>
-
-              {/* Accredited Investor Checkbox */}
-              <div className="space-y-2">
-                <div className="flex items-start gap-3">
-                  <Checkbox
-                    id="isAccredited"
-                    checked={formData.isAccredited}
-                    onCheckedChange={(checked) =>
-                      setFormData({
-                        ...formData,
-                        isAccredited: checked === true,
-                      })
-                    }
-                    className={`mt-1 ${errors.isAccredited ? "border-red-500" : ""}`}
-                  />
-                  <Label
-                    htmlFor="isAccredited"
-                    className="text-sm leading-relaxed cursor-pointer"
-                  >
-                    I confirm that I am an accredited investor as defined by SEC
-                    Rule 501. <span className="text-red-500">*</span>
-                  </Label>
+            {submitted ? (
+              <div className="bg-white border border-[rgba(13,12,11,0.06)] rounded-[20px] p-11 shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
+                <div className="font-mono text-[10px] tracking-[0.12em] uppercase text-[#16a34a] mb-3.5">
+                  Request received
                 </div>
-                {errors.isAccredited && (
-                  <p className="text-sm text-red-500 ml-7">{errors.isAccredited}</p>
-                )}
+                <h2 className="text-[28px] font-bold tracking-[-0.02em] m-0 mb-3">We&apos;ll be in touch tomorrow.</h2>
+                <p className="text-[15px] leading-[1.75] text-[rgba(13,12,11,0.62)] m-0 mb-[22px] max-w-[520px] text-pretty">
+                  Someone reads every request personally. Expect a reply within one business day to verify accreditation
+                  and talk through what kind of deal fits. Access to the portal follows that conversation.
+                </p>
+                <HairlinePill href="/track-record" testId="button-read-track-record">
+                  Read the track record while you wait →
+                </HairlinePill>
               </div>
-
-              {/* Capital Range */}
-              <div className="space-y-2">
-                <Label htmlFor="capitalRange">
-                  Capital range per deal <span className="text-red-500">*</span>
-                </Label>
-                <Select
-                  value={formData.capitalRange}
-                  onValueChange={(value) =>
-                    setFormData({ ...formData, capitalRange: value })
-                  }
-                >
-                  <SelectTrigger
-                    id="capitalRange"
-                    className={errors.capitalRange ? "border-red-500" : ""}
-                  >
-                    <SelectValue placeholder="Select capital range" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="$150,000 – $200,000">
-                      $150,000 – $200,000
-                    </SelectItem>
-                    <SelectItem value="$200,000 – $250,000">
-                      $200,000 – $250,000
-                    </SelectItem>
-                    <SelectItem value="$250,000+">$250,000+</SelectItem>
-                    <SelectItem value="Flexible">Flexible</SelectItem>
-                  </SelectContent>
-                </Select>
-                {errors.capitalRange && (
-                  <p className="text-sm text-red-500">{errors.capitalRange}</p>
-                )}
-              </div>
-
-              {/* Investment Timeline */}
-              <div className="space-y-2">
-                <Label htmlFor="investmentTimeline">
-                  Investment timeline <span className="text-red-500">*</span>
-                </Label>
-                <Select
-                  value={formData.investmentTimeline}
-                  onValueChange={(value) =>
-                    setFormData({ ...formData, investmentTimeline: value })
-                  }
-                >
-                  <SelectTrigger
-                    id="investmentTimeline"
-                    className={errors.investmentTimeline ? "border-red-500" : ""}
-                  >
-                    <SelectValue placeholder="Select timeline" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="Immediately (within 30 days)">
-                      Immediately (within 30 days)
-                    </SelectItem>
-                    <SelectItem value="1–3 months">1–3 months</SelectItem>
-                    <SelectItem value="3–6 months">3–6 months</SelectItem>
-                    <SelectItem value="Exploring / learning">
-                      Exploring / learning
-                    </SelectItem>
-                  </SelectContent>
-                </Select>
-                {errors.investmentTimeline && (
-                  <p className="text-sm text-red-500">
-                    {errors.investmentTimeline}
-                  </p>
-                )}
-              </div>
-
-              {/* Primary Interest */}
-              <div className="space-y-2">
-                <Label>
-                  Primary interest <span className="text-red-500">*</span>
-                </Label>
-                <RadioGroup
-                  value={formData.primaryInterest}
-                  onValueChange={(value) =>
-                    setFormData({ ...formData, primaryInterest: value })
-                  }
-                  className={errors.primaryInterest ? "border-red-500" : ""}
-                >
-                  <div className="flex items-center space-x-2 py-2">
-                    <RadioGroupItem value="Structure & capital protection" id="interest1" />
-                    <Label htmlFor="interest1" className="font-normal cursor-pointer">
-                      Structure & capital protection
-                    </Label>
-                  </div>
-                  <div className="flex items-center space-x-2 py-2">
-                    <RadioGroupItem value="Short hold periods" id="interest2" />
-                    <Label htmlFor="interest2" className="font-normal cursor-pointer">
-                      Short hold periods
-                    </Label>
-                  </div>
-                  <div className="flex items-center space-x-2 py-2">
-                    <RadioGroupItem value="Deal-by-deal control" id="interest3" />
-                    <Label htmlFor="interest3" className="font-normal cursor-pointer">
-                      Deal-by-deal control
-                    </Label>
-                  </div>
-                  <div className="flex items-center space-x-2 py-2">
-                    <RadioGroupItem value="All of the above" id="interest4" />
-                    <Label htmlFor="interest4" className="font-normal cursor-pointer">
-                      All of the above
-                    </Label>
-                  </div>
-                </RadioGroup>
-                {errors.primaryInterest && (
-                  <p className="text-sm text-red-500">{errors.primaryInterest}</p>
-                )}
-              </div>
-
-              {/* Submit Error */}
-              {errors.submit && (
-                <div className="p-3 bg-red-50 border border-red-200 rounded-lg">
-                  <p className="text-sm text-red-600">{errors.submit}</p>
-                </div>
-              )}
-
-              {/* Submit Button */}
-              <Button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full h-12 text-base font-semibold"
+            ) : (
+              <form
+                onSubmit={onSubmit}
+                className="bg-white border border-[rgba(13,12,11,0.06)] rounded-[20px] p-8 shadow-[0_2px_8px_rgba(0,0,0,0.04)] grid grid-cols-1 md:grid-cols-2 gap-[18px]"
               >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Submitting...
-                  </>
-                ) : (
-                  "Continue to Schedule Intro Call"
-                )}
-              </Button>
-            </form>
+                <div className="flex flex-col gap-[7px] min-w-0">
+                  <label className={labelClass} htmlFor="input-q-name">
+                    Name
+                  </label>
+                  <input
+                    id="input-q-name"
+                    required
+                    data-testid="input-q-name"
+                    placeholder="Full name"
+                    className={fieldClass}
+                    value={form.name}
+                    onChange={set("name")}
+                  />
+                </div>
+                <div className="flex flex-col gap-[7px] min-w-0">
+                  <label className={labelClass} htmlFor="input-q-email">
+                    Email
+                  </label>
+                  <input
+                    id="input-q-email"
+                    required
+                    type="email"
+                    data-testid="input-q-email"
+                    placeholder="you@example.com"
+                    className={fieldClass}
+                    value={form.email}
+                    onChange={set("email")}
+                  />
+                </div>
+                <div className="flex flex-col gap-[7px] min-w-0">
+                  <label className={labelClass} htmlFor="input-q-phone">
+                    Phone
+                  </label>
+                  <input
+                    id="input-q-phone"
+                    data-testid="input-q-phone"
+                    placeholder="(478) 555-0142"
+                    className={fieldClass}
+                    value={form.phone}
+                    onChange={set("phone")}
+                  />
+                </div>
+                <div className="flex flex-col gap-[7px] min-w-0">
+                  <label className={labelClass} htmlFor="select-check-size">
+                    Typical check size
+                  </label>
+                  <select
+                    id="select-check-size"
+                    data-testid="select-check-size"
+                    className={fieldClass}
+                    value={form.checkSize}
+                    onChange={set("checkSize")}
+                  >
+                    {CHECK_SIZES.map((opt) => (
+                      <option key={opt}>{opt}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="md:col-span-2 flex flex-col gap-[7px] min-w-0">
+                  <label className={labelClass} htmlFor="select-accreditation">
+                    Accreditation basis
+                  </label>
+                  <select
+                    id="select-accreditation"
+                    required
+                    data-testid="select-accreditation"
+                    className={fieldClass}
+                    value={form.accreditation}
+                    onChange={set("accreditation")}
+                  >
+                    {ACCREDITATION.map((opt) => (
+                      <option key={opt}>{opt}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="flex flex-col gap-[7px] min-w-0">
+                  <label className={labelClass} htmlFor="select-timeline">
+                    Timeline
+                  </label>
+                  <select
+                    id="select-timeline"
+                    data-testid="select-timeline"
+                    className={fieldClass}
+                    value={form.timeline}
+                    onChange={set("timeline")}
+                  >
+                    {TIMELINES.map((opt) => (
+                      <option key={opt}>{opt}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="flex flex-col gap-[7px] min-w-0">
+                  <label className={labelClass} htmlFor="input-referral">
+                    How did you hear about us?
+                  </label>
+                  <input
+                    id="input-referral"
+                    data-testid="input-referral"
+                    placeholder="Referral, search, event"
+                    className={fieldClass}
+                    value={form.referral}
+                    onChange={set("referral")}
+                  />
+                </div>
+                {error ? (
+                  <p className="md:col-span-2 text-[13px] text-[#e8432d] m-0" role="alert">
+                    {error}
+                  </p>
+                ) : null}
+                <div className="md:col-span-2 flex items-center gap-[18px] flex-wrap">
+                  <button
+                    type="submit"
+                    data-testid="button-submit-qualify"
+                    disabled={submitting}
+                    className="bg-[#0d0c0b] hover:bg-[#e8432d] text-white font-semibold text-[14px] px-7 py-3.5 rounded-[12px] cursor-pointer transition-colors disabled:opacity-60"
+                  >
+                    {submitting ? "Sending…" : "Request Access →"}
+                  </button>
+                  <span className="text-[12px] text-[rgba(13,12,11,0.42)]">We respond within one business day.</span>
+                </div>
+                <p className="md:col-span-2 text-[11px] leading-[1.7] text-[rgba(13,12,11,0.42)] m-0 text-pretty">
+                  This is not an offer to sell or a solicitation of an offer to buy any security. Investment
+                  opportunities are available to verified accredited investors only. Past results are not indicative of
+                  future performance; real estate investment involves risk, including loss of principal.
+                </p>
+              </form>
+            )}
           </div>
-        </div>
+        </section>
       </div>
     </Layout>
   );
 }
-

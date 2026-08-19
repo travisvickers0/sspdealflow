@@ -974,9 +974,9 @@ export async function registerRoutes(
       const { fullName, email, phone, isAccredited, capitalRange, investmentTimeline, primaryInterest } = req.body;
 
       // Validate required fields
-      if (!fullName || !email || !phone || isAccredited === undefined || !capitalRange || !investmentTimeline || !primaryInterest) {
-        return res.status(400).json({ 
-          error: "All fields are required",
+      if (!fullName || !email || isAccredited === undefined || !capitalRange || !investmentTimeline || !primaryInterest) {
+        return res.status(400).json({
+          error: "Name, email, accreditation basis, check size, and timeline are required",
           received: { fullName: !!fullName, email: !!email, phone: !!phone, isAccredited, capitalRange: !!capitalRange, investmentTimeline: !!investmentTimeline, primaryInterest: !!primaryInterest }
         });
       }
@@ -986,10 +986,8 @@ export async function registerRoutes(
         return res.status(400).json({ error: "Invalid email format" });
       }
 
-      // Block if accreditation is not confirmed
-      if (!isAccredited) {
-        return res.status(400).json({ error: "Accredited investor confirmation is required" });
-      }
+      // Accreditation basis is collected as a dropdown; "not sure" is a valid request.
+      // Store the stated basis on the lead either way.
 
       // Save lead to database
       let lead;
@@ -997,8 +995,8 @@ export async function registerRoutes(
         lead = await storage.createLead({
           fullName: String(fullName).trim(),
           email: String(email).trim(),
-          phone: String(phone).trim(),
-          isAccredited: true,
+          phone: phone != null ? String(phone).trim() : "",
+          isAccredited: Boolean(isAccredited),
           capitalRange: String(capitalRange),
           investmentTimeline: String(investmentTimeline),
           primaryInterest: String(primaryInterest),

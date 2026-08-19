@@ -1,6 +1,7 @@
 import { Layout } from "@/components/Layout";
 import { AccentPill, AccentWord, HairlinePill, PhotoSlot } from "@/components/marketing";
 import {
+  DEV_PROJECTS,
   HOME_STEPS,
   MATH_ROWS,
   PAST_PERFORMANCE,
@@ -433,7 +434,13 @@ export default function Home() {
             </HairlinePill>
           </div>
           <div className="grid grid-cols-3 gap-3">
-            <div className="aspect-[3/4] rounded-[16px] bg-gradient-to-br from-[#e6e0d6] to-[#d5cec1] border border-[rgba(13,12,11,0.06)]" />
+            <div className="aspect-[3/4] rounded-[16px] overflow-hidden border border-[rgba(13,12,11,0.06)]">
+              <img
+                src={DEV_PROJECTS[0].photo}
+                alt="Baskin Creek Townhomes — Gatlinburg, TN"
+                className="w-full h-full object-cover"
+              />
+            </div>
             <div className="aspect-[3/4] rounded-[16px] bg-gradient-to-br from-[#ded7cb] to-[#cdc5b7] border border-[rgba(13,12,11,0.06)]" />
             <div className="aspect-[3/4] rounded-[16px] bg-gradient-to-br from-[#e6e0d6] to-[#d5cec1] border border-[rgba(13,12,11,0.06)]" />
           </div>

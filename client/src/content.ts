@@ -1,3 +1,5 @@
+import baskinCreekPhoto from "@assets/DJI_0684_1787154396399.jpg";
+
 export const TRACK_RECORD_AS_OF = "Aug 18, 2026";
 
 export const STATS = {
@@ -171,12 +173,19 @@ export const LEADERSHIP = [
   },
 ] as const;
 
-export const DEV_PROJECTS = [
+export const DEV_PROJECTS: readonly {
+  name: string;
+  addr: string;
+  detail: string;
+  status: string;
+  photo?: string;
+}[] = [
   {
     name: "Baskin Creek Townhomes",
     addr: "215 Circle Dr, Gatlinburg, TN",
     detail: "Multi-building townhouse community. Licensed GC partner, institutional construction facility.",
     status: "Delivered",
+    photo: baskinCreekPhoto,
   },
   {
     name: "812 Powder Mill",
@@ -195,5 +204,57 @@ export const DEV_PROJECTS = [
     addr: "Sevier County, TN",
     detail: "Townhouse development, same GC partner and delivery team.",
     status: "Planning",
+  },
+] as const;
+
+export const CAPITAL_FLOW = [
+  { n: "01", title: "Deal identified", body: "We bid and win a HUD, REO, or auction property against our own underwriting." },
+  { n: "02", title: "Numbers shared", body: "You receive the property, purchase price, rehab budget, comps, and exit math." },
+  { n: "03", title: "JV executed", body: "A written agreement names the property, your contribution, and the 50/50 split." },
+  { n: "04", title: "Funds to escrow", body: "Your capital goes to the closing attorney, not to us. Acquisition closes." },
+  { n: "05", title: "Renovation", body: "We manage scope, contractors, and draws. Photo updates until it lists." },
+  { n: "06", title: "Sale & split", body: "Capital and profit share are distributed off the settlement statement at closing." },
+] as const;
+
+export const COMPARE_ROWS = [
+  { label: "Hold period", a: "5–10 years", b: "Indefinite", c: "~3 months" },
+  { label: "Your capital", a: "Pooled, blind", b: "100% yours", c: "Deal-specific, named" },
+  { label: "Fees", a: "2/20 or similar", b: "None", c: "None" },
+  { label: "Who does the work", a: "Sponsor", b: "You", c: "SSP" },
+  { label: "Visibility", a: "Quarterly letter", b: "Total", c: "Live, per-deal" },
+] as const;
+
+export const FAQS = [
+  {
+    q: "What is the minimum check size?",
+    a: "It varies by deal. Equity gaps on our acquisitions have ranged from the mid five figures to roughly $150,000. We match partners to deals rather than setting a floor.",
+  },
+  {
+    q: "How long is my capital out?",
+    a: "Median hold across seventy-nine closed deals is 85 days; the average is 99. Capital returns at closing, not on a fund horizon.",
+  },
+  {
+    q: "What happens if a deal loses money?",
+    a: "The loss is shared on the same terms as the profit. Seven of our seventy-nine closed deals lost money. All seven are published in the track record with the amounts.",
+  },
+  {
+    q: "Who holds title?",
+    a: "Title is held by a single-purpose entity for the property. The joint-venture agreement records the capital contribution, the split, and the distribution mechanics at sale.",
+  },
+  {
+    q: "How is the JV documented?",
+    a: "A written joint-venture agreement per deal, executed before funds move, with the property, budget, and split named in the document. You receive the settlement statement at closing.",
+  },
+  {
+    q: "What if the house doesn't sell?",
+    a: "We reprice, and if the market will not clear it, we hold and rent it while we work the exit. You are informed at each decision point. Nothing about the timeline is guaranteed.",
+  },
+  {
+    q: "How am I kept informed?",
+    a: "Photo updates through renovation, notification at listing, and a copy of the closing statement. You can visit the property at any time.",
+  },
+  {
+    q: "How is this taxed?",
+    a: "Distributions are reported to you and your accountant. We do not give tax advice — ask your CPA how a short-hold real estate joint venture is treated in your situation.",
   },
 ] as const;
