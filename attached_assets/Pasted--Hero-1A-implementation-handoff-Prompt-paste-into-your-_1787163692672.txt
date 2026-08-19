@@ -1,0 +1,244 @@
+# Hero 1A — implementation handoff
+
+## Prompt (paste into your build tool)
+
+Replace the current hero section on the Range Co Property Services homepage with a full-bleed
+photo hero. Do not change any other section, and keep all existing copy verbatim.
+
+Structure, top to bottom, all inside one 100vw section that is `min-height: 760px` on desktop:
+
+1. A background photo of the finished cedar fence and white farmhouse, `object-fit: cover`,
+   filling the whole section. Focal point right of center so the house stays visible.
+2. A single scrim over the photo: a 100deg linear gradient, near-solid dark green on the left,
+   nearly clear at 82%, slightly darker again at the right edge. The left 40% must read as flat
+   dark green so white type sits on it at full contrast.
+3. Transparent nav on top of the photo, with a 1px hairline bottom border at 16% white:
+   logo mark (tan square, dark-green "R") + "RANGE CO" / "PROPERTY SERVICES" lockup on the left;
+   Services · How it works · Projects · Areas on the right, then a solid tan "GET AN ESTIMATE"
+   button. Nav links never wrap.
+4. Left-aligned hero copy block, max-width 820px, vertically centered in the remaining space:
+   tan letterspaced eyebrow "SERVING NORTH GEORGIA SINCE 2011"; H1 "One call covers more ground."
+   at 104px / 0.92 line-height / -0.035em tracking in Archivo 800; a 20px support paragraph capped
+   at 560px; then two buttons side by side — solid tan "REQUEST AN ESTIMATE" and an outlined
+   "(404) 536-7392".
+5. A four-column stat strip pinned to the bottom of the section, translucent dark green with a
+   blur and hairline dividers: 14 / years in North Georgia · 8 / services, one contact ·
+   48h / estimate turnaround · Licensed and insured / Lic. #RNG 884210. Numbers in tan Archivo 800.
+
+Type: Archivo (600–800) for headings, buttons, numerals; Karla for body and nav.
+Palette: green #123F37, deep green #0D302A, tan #D9B27F, cream #F8F6F0.
+
+Responsive: below 1024px drop the H1 to clamp(44px, 8vw, 76px), stack the stat strip to 2×2,
+collapse the nav links into a menu button, and raise the scrim to a near-solid vertical gradient
+so the copy stays legible. Buttons are minimum 48px tall on touch. All CTAs are real links:
+estimate button → #estimate form, phone → tel:+14045367392.
+
+## Code
+
+Framework-agnostic HTML + CSS. Swap `hero.jpg` for the real photo.
+
+```html
+<section class="hero">
+  <img class="hero__photo" src="/img/hero.jpg" alt="Cedar board fence installed along a North Georgia property" />
+  <div class="hero__scrim"></div>
+
+  <div class="hero__inner">
+    <header class="hero__nav">
+      <a class="brand" href="/">
+        <span class="brand__mark">R</span>
+        <span class="brand__text">
+          <span class="brand__name">RANGE CO</span>
+          <span class="brand__sub">PROPERTY SERVICES</span>
+        </span>
+      </a>
+      <nav class="hero__links">
+        <a href="#services">Services</a>
+        <a href="#how">How it works</a>
+        <a href="#projects">Projects</a>
+        <a href="#areas">Areas</a>
+        <a class="btn btn--tan btn--sm" href="#estimate">GET AN ESTIMATE</a>
+      </nav>
+    </header>
+
+    <div class="hero__copy">
+      <p class="eyebrow">SERVING NORTH GEORGIA SINCE 2011</p>
+      <h1>One call covers more ground.</h1>
+      <p class="lede">
+        Fencing, tree removal, cleanup, hauling, mobile home removal, light demolition, and repair
+        work coordinated across North Georgia. One scope, one schedule, one invoice.
+      </p>
+      <div class="hero__cta">
+        <a class="btn btn--tan" href="#estimate">REQUEST AN ESTIMATE</a>
+        <a class="btn btn--ghost" href="tel:+14045367392">(404) 536-7392</a>
+      </div>
+    </div>
+
+    <dl class="hero__stats">
+      <div><dt>14</dt><dd>years in North Georgia</dd></div>
+      <div><dt>8</dt><dd>services, one contact</dd></div>
+      <div><dt>48h</dt><dd>estimate turnaround</dd></div>
+      <div class="hero__stats-note"><dd>Licensed and insured</dd><dd class="strong">Lic. #RNG 884210</dd></div>
+    </dl>
+  </div>
+</section>
+```
+
+```css
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Karla:wght@400;500;600&display=swap');
+
+:root {
+  --green: #123F37;
+  --green-deep: #0D302A;
+  --tan: #D9B27F;
+  --cream: #F8F6F0;
+  --display: 'Archivo', system-ui, sans-serif;
+  --body: 'Karla', system-ui, sans-serif;
+}
+
+.hero {
+  position: relative;
+  min-height: 760px;
+  overflow: hidden;
+  background: var(--green-deep);
+  font-family: var(--body);
+}
+.hero__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% 45%;      /* keeps the house in the open right third */
+}
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg,
+    rgba(9,38,33,.97) 0%,
+    rgba(9,38,33,.92) 34%,
+    rgba(9,38,33,.55) 58%,
+    rgba(9,38,33,.12) 82%,
+    rgba(9,38,33,.30) 100%);
+}
+.hero__inner {
+  position: relative;
+  min-height: 760px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* nav */
+.hero__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 64px;
+  border-bottom: 1px solid rgba(245,242,234,.16);
+}
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+.brand__mark {
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  background: var(--tan); color: var(--green);
+  font: 800 24px/1 var(--display);
+}
+.brand__text { display: flex; flex-direction: column; gap: 2px; }
+.brand__name { font: 800 19px/1 var(--display); letter-spacing: .04em; color: #F5F2EA; }
+.brand__sub  { font-size: 10px; letter-spacing: .22em; color: rgba(245,242,234,.6); }
+
+.hero__links {
+  display: flex; align-items: center; gap: 34px;
+  font-size: 15px; white-space: nowrap;
+}
+.hero__links a { color: rgba(245,242,234,.82); text-decoration: none; }
+.hero__links a:hover { color: var(--cream); }
+
+/* copy */
+.hero__copy {
+  flex: 1;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 0 64px;
+  max-width: 820px;
+}
+.eyebrow {
+  margin: 0 0 28px;
+  font-size: 13px; font-weight: 600; letter-spacing: .2em; color: var(--tan);
+}
+.hero__copy h1 {
+  margin: 0;
+  font: 800 104px/.92 var(--display);
+  letter-spacing: -.035em;
+  color: var(--cream);
+  text-wrap: balance;
+}
+.lede {
+  margin: 30px 0 0;
+  max-width: 560px;
+  font-size: 20px; line-height: 1.55;
+  color: rgba(248,246,240,.8);
+  text-wrap: pretty;
+}
+.hero__cta { display: flex; gap: 14px; margin-top: 40px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-block;
+  padding: 20px 34px;
+  font: 700 14px/1 var(--display);
+  letter-spacing: .12em;
+  text-decoration: none;
+  transition: background .15s ease, color .15s ease;
+}
+.btn--sm { padding: 12px 22px; font-size: 13px; letter-spacing: .1em; }
+.btn--tan { background: var(--tan); color: var(--green); }
+.btn--tan:hover { background: #E6C494; }
+.btn--ghost { border: 1px solid rgba(248,246,240,.45); color: var(--cream); }
+.btn--ghost:hover { background: rgba(248,246,240,.1); }
+
+/* stats */
+.hero__stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: rgba(9,38,33,.82);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid rgba(245,242,234,.16);
+}
+.hero__stats > div {
+  padding: 26px 40px;
+  border-right: 1px solid rgba(245,242,234,.12);
+}
+.hero__stats > div:first-child { padding-left: 64px; }
+.hero__stats > div:last-child { border-right: 0; display: flex; flex-direction: column; justify-content: center; }
+.hero__stats dt { font: 800 34px/1 var(--display); color: var(--tan); }
+.hero__stats dd { margin: 6px 0 0; font-size: 14px; color: rgba(245,242,234,.7); }
+.hero__stats dd.strong { color: #F5F2EA; }
+
+/* responsive */
+@media (max-width: 1023px) {
+  .hero, .hero__inner { min-height: 640px; }
+  .hero__scrim {
+    background: linear-gradient(180deg, rgba(9,38,33,.92) 0%, rgba(9,38,33,.72) 45%, rgba(9,38,33,.9) 100%);
+  }
+  .hero__nav { padding: 20px 24px; }
+  .hero__links a:not(.btn) { display: none; }
+  .hero__copy { padding: 48px 24px; max-width: none; }
+  .hero__copy h1 { font-size: clamp(44px, 8vw, 76px); }
+  .lede { font-size: 17px; }
+  .btn { padding: 17px 26px; min-height: 48px; box-sizing: border-box; }
+  .hero__stats { grid-template-columns: 1fr 1fr; }
+  .hero__stats > div,
+  .hero__stats > div:first-child { padding: 20px 24px; border-bottom: 1px solid rgba(245,242,234,.12); }
+  .hero__stats > div:nth-child(2n) { border-right: 0; }
+}
+```
+
+### Notes for the developer
+
+- The scrim is one gradient, not two overlays — keep the stops. If the photo changes, the only
+  value that should need tuning is `object-position` on `.hero__photo`.
+- H1 is `font-weight: 800` with negative tracking; without Archivo loaded it collapses visually,
+  so keep the font link above the stylesheet.
+- Photo should be exported at 2560px wide, ~250KB WebP, with `loading="eager"` and
+  `fetchpriority="high"` — it is the LCP element.
+- `backdrop-filter` on the stat strip degrades gracefully; the 82% green fill carries it alone.
