@@ -1,4 +1,5 @@
 import baskinCreekPhoto from "@assets/DJI_0684_1787154396399.jpg";
+import powderMillPhoto from "@assets/IMG_2790_1787154574509.JPG";
 
 export const TRACK_RECORD_AS_OF = "Aug 18, 2026";
 
@@ -192,6 +193,7 @@ export const DEV_PROJECTS: readonly {
     addr: "Powder Mill Rd, Sevier County, TN",
     detail: "Townhouse development in the Gatlinburg short-term rental corridor.",
     status: "In construction",
+    photo: powderMillPhoto,
   },
   {
     name: "Franklin Ridge at the Glades",
