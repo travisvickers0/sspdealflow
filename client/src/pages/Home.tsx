@@ -63,15 +63,15 @@ export default function Home() {
   return (
     <Layout transparentNavDark creamShell>
       <div className="bg-[#f7f4ef] text-[#0d0c0b]">
-      <section className="px-6 pt-16 pb-14 sm:pt-16 sm:pb-14">
+      <section className="px-5 sm:px-6 pt-6 pb-14 sm:pt-16 sm:pb-14">
         <div className="max-w-[1360px] mx-auto grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-14 items-center">
           <div>
-            <div className="mb-7">
+            <div className="mb-5 sm:mb-7">
               <AccentPill />
             </div>
             <h1
               className="font-bold tracking-[-0.03em] text-[#0d0c0b] m-0 mb-[22px]"
-              style={{ fontSize: "clamp(52px,6vw,76px)", lineHeight: "0.88" }}
+              style={{ fontSize: "clamp(60px,13vw,76px)", lineHeight: "0.9" }}
             >
               We are an
               <br />
