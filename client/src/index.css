@@ -8,12 +8,40 @@
   --font-sans: 'DM Sans', system-ui, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
   --font-mono: 'DM Mono', 'Courier New', monospace;
+  --font-wordmark: 'Bebas Neue', sans-serif;
 
-  /* Radius (keep existing) */
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
+  /* Approved design tokens */
+  --color-paper: var(--paper);
+  --color-band: var(--band);
+  --color-ink: var(--ink);
+  --color-panel: var(--panel);
+  --color-panel-raised: var(--panel-raised);
+  --color-panel-cell: var(--panel-cell);
+  --color-hairline-dark: var(--hairline-dark);
+  --color-term-row: var(--term-row);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-accent-hover: var(--brand-accent-hover);
+  --color-cream: var(--cream);
+  --color-muted-dark: var(--muted-dark);
+  --color-dim-dark: var(--dim-dark);
+  --color-gain: var(--gain);
+  --color-gain-dark: var(--gain-dark);
+  --color-info: var(--info);
+  --color-warn: var(--warn);
+  --color-ink-body: var(--ink-body);
+  --color-ink-caption: var(--ink-caption);
+  --color-ink-micro: var(--ink-micro);
+  --color-ink-hairline: var(--ink-hairline);
+  --color-ink-cardline: var(--ink-cardline);
+  --color-photo-light-start: var(--photo-light-start);
+  --color-photo-light-end: var(--photo-light-end);
+  --color-photo-dark-start: var(--photo-dark-start);
+  --color-photo-dark-end: var(--photo-dark-end);
+
+  --radius-sm: var(--radius-button);
+  --radius-md: var(--radius-card-mobile);
+  --radius-lg: var(--radius-card);
+  --radius-xl: var(--radius-panel);
 
   /* Tailwind color utilities — all reference the HSL vars below */
   --color-background: hsl(var(--background));
@@ -51,28 +79,66 @@
 }
 
 :root {
+  --paper: #f7f4ef;
+  --band: #ede9e1;
+  --ink: #0d0c0b;
+  --panel: #0f0e0d;
+  --panel-raised: #181614;
+  --panel-cell: #201e1b;
+  --hairline-dark: #2a2724;
+  --term-row: #201e1c;
+  --brand-accent: #e8432d;
+  --brand-accent-hover: #d63520;
+  --cream: #f0ebe3;
+  --muted-dark: #a89e91;
+  --dim-dark: #6b6158;
+  --gain: #16a34a;
+  --gain-dark: #22c55e;
+  --info: #3b82f6;
+  --warn: #f59e0b;
+  --ink-body: rgba(13, 12, 11, 0.62);
+  --ink-caption: rgba(13, 12, 11, 0.42);
+  --ink-micro: rgba(13, 12, 11, 0.30);
+  --ink-hairline: rgba(13, 12, 11, 0.10);
+  --ink-cardline: rgba(13, 12, 11, 0.06);
+  --photo-light-start: #e6e0d6;
+  --photo-light-end: #d5cec1;
+  --photo-dark-start: #242019;
+  --photo-dark-end: #1a1714;
+  --radius-panel: 24px;
+  --radius-card: 20px;
+  --radius-card-mobile: 18px;
+  --radius-button: 12px;
+  --radius-input: 14px;
+  --radius-pill: 999px;
+  --radius-metric: 10px;
+  --radius-status: 5px;
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-card-hover: 0 20px 48px rgba(0, 0, 0, 0.10);
+  --shadow-hero: 0 2px 12px rgba(0, 0, 0, 0.05);
+
   /* ── Dark luxury palette ── */
-  --bg-hex: #0f0e0d;
-  --surface-hex: #181614;
-  --surface-2-hex: #201e1b;
+  --bg-hex: var(--panel);
+  --surface-hex: var(--panel-raised);
+  --surface-2-hex: var(--panel-cell);
   --surface-3-hex: #252220;
-  --cream-base: #f7f4ef;
-  --cream-alt: #ede9e1;
+  --cream-base: var(--paper);
+  --cream-alt: var(--band);
   --cream-surface: #fffcf7;
   --cream-border: rgba(13, 12, 11, 0.1);
   --cream-border-strong: rgba(13, 12, 11, 0.16);
-  --cream-ink: #0d0c0b;
-  --cream-ink-muted: rgba(13, 12, 11, 0.62);
-  --cream-ink-soft: rgba(13, 12, 11, 0.42);
+  --cream-ink: var(--ink);
+  --cream-ink-muted: var(--ink-body);
+  --cream-ink-soft: var(--ink-caption);
   --cream-accent-muted: rgba(232, 67, 45, 0.08);
-  --line: #2a2724;
+  --line: var(--hairline-dark);
   --line-light: #353129;
-  --text-primary: #f0ebe3;
-  --text-secondary: #a89e91;
-  --text-tertiary: #6b6158;
-  --accent-hex: #e8432d;
-  --accent-hover-hex: #d63520;
-  --green-hex: #22c55e;
+  --text-primary: var(--cream);
+  --text-secondary: var(--muted-dark);
+  --text-tertiary: var(--dim-dark);
+  --accent-hex: var(--brand-accent);
+  --accent-hover-hex: var(--brand-accent-hover);
+  --green-hex: var(--gain-dark);
   --green-muted: rgba(34,197,94,0.08);
   --green-border: rgba(34,197,94,0.18);
   --blue-hex: #3b82f6;
@@ -181,6 +247,10 @@
   }
   body {
     @apply font-sans antialiased bg-background text-foreground selection:bg-primary/20 selection:text-primary;
+    text-wrap: pretty;
+  }
+  button, a, input, select, textarea {
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
@@ -210,12 +280,91 @@
     to   { transform: translateX(-50%); }
   }
 
+  @keyframes drawer-in {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+
   .glass-panel {
     @apply bg-white/80 dark:bg-black/80 backdrop-blur-md border border-white/20 dark:border-white/10 shadow-sm;
   }
   
   .card-hover {
-    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+    transition: transform 240ms ease, box-shadow 240ms ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .ssp-pulse {
+    animation: ssp-pulse 2s ease-in-out infinite;
+  }
+
+  .ssp-ticker {
+    animation: tape-scroll-h 52s linear infinite;
+  }
+
+  .ticker-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+  }
+
+  .ssp-h1 {
+    font-size: clamp(44px, 5vw, 76px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 0.94;
+  }
+
+  .ssp-h2 {
+    font-size: clamp(28px, 4vw, 50px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.03;
+  }
+
+  .ssp-section {
+    padding: 80px 24px;
+  }
+
+  .ssp-container {
+    width: 100%;
+    max-width: 1360px;
+    margin-inline: auto;
+  }
+
+  .ssp-grid-light {
+    display: grid;
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--ink-hairline);
+    background: var(--ink-hairline);
+  }
+
+  .ssp-grid-dark {
+    display: grid;
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--hairline-dark);
+    background: var(--hairline-dark);
+  }
+
+  @media (max-width: 640px) {
+    .ssp-h1 {
+      font-size: 34px;
+      line-height: 0.95;
+    }
+
+    .ssp-h2 {
+      font-size: 26px;
+      line-height: 1.05;
+    }
+
+    .ssp-section {
+      padding: 44px 20px;
+    }
   }
 
   @keyframes ticker-left {

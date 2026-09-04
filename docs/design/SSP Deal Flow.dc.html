@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Bebas+Neue&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; padding: 0; background: #f7f4ef; }
+  body { font-family: 'DM Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  a { color: #e8432d; text-decoration: none; }
+  a:hover { color: #d63520; }
+  input, select, textarea, button { font-family: inherit; }
+  @keyframes tape-scroll-h { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes ssp-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  @keyframes fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+</style>
+</helmet>
+<div style="background:#f7f4ef;color:#0d0c0b;min-height:100vh">
+
+  <nav style="position:sticky;top:0;z-index:50;background:rgba(247,244,239,0.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(13,12,11,0.10)">
+    <div style="max-width:1360px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+      <div role="button" tabindex="0" onClick="{{ goHome }}" data-testid="link-home" style="display:flex;align-items:baseline;gap:1px;cursor:pointer;flex-shrink:0">
+        <span style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#e8432d;line-height:1">[</span>
+        <span style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:0.08em;color:#0d0c0b;line-height:1;padding:0 2px">SSP DEAL FLOW</span>
+        <span style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#e8432d;line-height:1">]</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:26px;flex-wrap:wrap">
+        <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="7">
+          <span role="button" tabindex="0" onClick="{{ item.go }}" style="font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;color: {{ item.color }}">{{ item.label }}</span>
+        </sc-for>
+      </div>
+      <button type="button" onClick="{{ goQualify }}" data-testid="button-request-access" style="background:#0d0c0b;color:#fff;font-weight:600;font-size:13px;padding:11px 20px;border:0;border-radius:12px;cursor:pointer;white-space:nowrap;flex-shrink:0">Request the Overview</button>
+    </div>
+  </nav>
+
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <div>
+
+    <section style="padding:64px 24px 56px">
+      <div style="max-width:1360px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:56px;align-items:center">
+        <div>
+          <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(232,67,45,0.06);border:1px solid rgba(232,67,45,0.16);border-radius:999px;padding:6px 14px;margin-bottom:28px">
+            <span style="width:6px;height:6px;background:#e8432d;border-radius:999px;animation:ssp-pulse 2s ease-in-out infinite"></span>
+            <span style="font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:#e8432d">$10M Note Offering · SSP Capital Fund I</span>
+          </div>
+          <sc-if value="{{ heroA }}" hint-placeholder-val="{{ true }}">
+            <h1 style="font-size:clamp(52px,6vw,76px);font-weight:700;letter-spacing:-0.03em;line-height:0.88;margin:0 0 22px">Twelve percent,<br />secured by houses<br />we own <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#e8432d">outright.</span></h1>
+          </sc-if>
+          <sc-if value="{{ heroB }}" hint-placeholder-val="{{ false }}">
+            <h1 style="font-size:clamp(52px,6vw,76px);font-weight:700;letter-spacing:-0.03em;line-height:0.88;margin:0 0 22px">We have paid twenty<br />percent for capital.<br />Now we pay <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#e8432d">twelve.</span></h1>
+          </sc-if>
+          <sc-if value="{{ heroC }}" hint-placeholder-val="{{ false }}">
+            <h1 style="font-size:clamp(52px,6vw,76px);font-weight:700;letter-spacing:-0.03em;line-height:0.88;margin:0 0 22px">Eighty exits.<br />No lender has ever<br />taken a <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#e8432d">loss.</span></h1>
+          </sc-if>
+          <p style="font-size:16px;line-height:1.75;color:rgba(13,12,11,0.62);max-width:520px;margin:0 0 32px;text-wrap:pretty">SSP Capital Fund I, LLC is raising $10,000,000 in secured promissory notes at a 12% annual coupon over a 36-month term. The Fund buys, renovates, and resells distressed single-family homes on an 86-day median cycle, and owns its inventory free and clear — no debt ahead of noteholders. Eighty realized exits and $2.05M of net profit behind it. Verified accredited investors only.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button type="button" onClick="{{ goInvest }}" data-testid="button-see-offering" style="background:#0d0c0b;color:#fff;font-weight:600;font-size:14px;padding:14px 28px;border:0;border-radius:12px;cursor:pointer">See the offering →</button>
+            <button type="button" onClick="{{ goTrack }}" data-testid="button-track-record-hero" style="background:#fff;color:rgba(13,12,11,0.65);font-weight:500;font-size:14px;padding:14px 24px;border:1px solid rgba(13,12,11,0.10);border-radius:12px;cursor:pointer">Read the track record</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:14px">
+          <div style="grid-column:span 2;position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;border:1px solid rgba(13,12,11,0.06);background:linear-gradient(135deg,#e6e0d6,#d5cec1)">
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Property photo</span></div>
+            <div style="position:absolute;left:14px;top:14px;background:#e8432d;color:#fff;font-size:9px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;padding:5px 10px;border-radius:5px">Fund inventory · Owned free and clear</div>
+          </div>
+          <div style="background:#e8432d;border-radius:20px;padding:20px">
+            <div style="font-family:'DM Mono',monospace;font-size:clamp(32px,3.2vw,44px);font-weight:500;color:#fff;line-height:1;letter-spacing:-0.02em;margin-bottom:6px">12.0%</div>
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.55)">Annual Coupon</div>
+          </div>
+          <div style="background:#fff;border:1px solid rgba(13,12,11,0.06);border-radius:20px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,0.05)">
+            <div style="font-family:'DM Mono',monospace;font-size:clamp(34px,3.4vw,46px);font-weight:500;line-height:1;letter-spacing:-0.02em;margin-bottom:6px">$10M</div>
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Target Raise</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div style="background:#0d0c0b;padding:14px 0;overflow:hidden;display:flex;align-items:center">
+      <div style="flex-shrink:0;padding:0 24px;font-family:'DM Mono',monospace;font-size:9px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.25);border-right:1px solid rgba(255,255,255,0.07);margin-right:20px">Active across</div>
+      <div style="overflow:hidden;flex:1;-webkit-mask-image:linear-gradient(to right,transparent 0%,black 4%,black 96%,transparent 100%);mask-image:linear-gradient(to right,transparent 0%,black 4%,black 96%,transparent 100%)">
+        <div style="display:flex;align-items:center;width:max-content;animation:tape-scroll-h 52s linear infinite">
+          <sc-for list="{{ tickerStates }}" as="s" hint-placeholder-count="30">
+            <span style="display:flex;align-items:center;gap:8px;padding:0 22px;border-right:1px solid rgba(255,255,255,0.07)">
+              <span style="width:4px;height:4px;background:#e8432d;border-radius:999px"></span>
+              <span style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.5)">{{ s.name }}</span>
+            </span>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <section style="padding:56px 24px 40px">
+      <div style="max-width:1360px;margin:0 auto">
+        <p style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 18px">Indicative Terms</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:1px;background:rgba(13,12,11,0.10);border:1px solid rgba(13,12,11,0.10);border-radius:20px;overflow:hidden">
+          <sc-for list="{{ headlineTerms }}" as="t" hint-placeholder-count="6">
+            <div style="background:#f7f4ef;padding:28px 24px">
+              <div style="font-family:'DM Mono',monospace;font-size:clamp(24px,2.2vw,32px);font-weight:500;line-height:1;letter-spacing:-0.02em;margin-bottom:8px">{{ t.v }}</div>
+              <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.3)">{{ t.label }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <p style="font-size:12px;line-height:1.7;color:rgba(13,12,11,0.42);margin:14px 0 0;max-width:900px;text-wrap:pretty">Indicative terms for SSP Capital Fund I, LLC. Offering documents are in preparation by securities counsel; the Private Placement Memorandum will contain complete terms and risk factors and will control. Offered only to investors verified as accredited under SEC Rule 506(c).</p>
+      </div>
+    </section>
+
+    <section style="padding:40px 24px 72px">
+      <div style="max-width:1360px;margin:0 auto">
+        <p style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 18px">The Realized Record</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:1px;background:rgba(13,12,11,0.10);border:1px solid rgba(13,12,11,0.10);border-radius:20px;overflow:hidden">
+          <sc-for list="{{ recordStats }}" as="t" hint-placeholder-count="4">
+            <div style="background:#f7f4ef;padding:28px 24px">
+              <div style="font-family:'DM Mono',monospace;font-size:clamp(32px,3.2vw,44px);font-weight:500;line-height:1;letter-spacing:-0.02em;margin-bottom:8px;color: {{ t.color }}">{{ t.v }}</div>
+              <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.3)">{{ t.label }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:14px">
+          <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42);margin:0">Unaudited · As of Aug 31, 2026</p>
+          <p style="font-size:12px;color:rgba(13,12,11,0.42);margin:0;max-width:660px;text-wrap:pretty">All sales from September 2025 through August 2026, tracked deal by deal in the company's operations database. Seven deals lost money, totaling 1.12% of capital deployed; all seven are published in the track record. Past performance does not guarantee future results.</p>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:0 24px 80px">
+      <div style="max-width:1360px;margin:0 auto;background:#0f0e0d;border-radius:24px;padding:56px 48px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:56px;align-items:start">
+          <div>
+            <p style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 14px">The Spread</p>
+            <h2 style="font-size:clamp(32px,3.4vw,44px);font-weight:700;letter-spacing:-0.025em;line-height:1.02;color:#f0ebe3;margin:0 0 20px">What the machine earns,<br />and what the note <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400">costs.</span></h2>
+            <p style="font-size:15px;line-height:1.75;color:#a89e91;margin:0 0 16px;text-wrap:pretty">Every realized deal restated as if bought with cash and carried for free, so the operation's own return is visible without financing noise. That is the stream a coupon is paid from.</p>
+            <p style="font-size:15px;line-height:1.75;color:#a89e91;margin:0;text-wrap:pretty">The company has historically paid roughly 20% annualized for institutional bridge debt and more than that to profit-sharing partners — and serviced it without a single lender loss. A 12% secured note sits inside a cost of capital this operation has already carried.</p>
+            <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#6b6158;margin:22px 0 0">80 realized exits · Sep 2025–Aug 2026 · Unaudited</p>
+          </div>
+          <div style="border:1px solid #2a2724;border-radius:20px;overflow:hidden">
+            <sc-for list="{{ mathRows }}" as="r" hint-placeholder-count="7">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 24px;border-bottom:1px solid #2a2724;background: {{ r.bg }}">
+                <span style="font-size:13px;font-weight:500;color: {{ r.labelColor }}">{{ r.label }}</span>
+                <span style="font-family:'DM Mono',monospace;font-size:15px;font-weight:500;letter-spacing:-0.02em;color: {{ r.valueColor }}">{{ r.value }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:0 24px 80px">
+      <div style="max-width:1360px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:64px;align-items:center">
+        <div style="position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;border:1px solid rgba(13,12,11,0.06);background:linear-gradient(135deg,#e6e0d6,#d5cec1);display:flex;align-items:center;justify-content:center">
+          <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Renovation photo</span>
+        </div>
+        <div>
+          <p style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 18px">Who We Are</p>
+          <h2 style="font-size:clamp(36px,4vw,50px);font-weight:700;letter-spacing:-0.025em;line-height:1;margin:0 0 24px">An operating company<br />behind a secured <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400">note.</span></h2>
+          <p style="font-size:16px;line-height:1.75;color:rgba(13,12,11,0.62);margin:0 0 18px;text-wrap:pretty">Southern Specialty Properties LLC is a residential real estate investment company owned by Dustin Cole, operating across 15 states with concentration in Georgia, Tennessee, Alabama, Arizona, and Texas. It buys at prices set by distressed-sale processes — principally HUD's foreclosure disposition system — renovates to a repeatable standard through a vetted contractor network, and sells into the entry-level segment. One hundred sixty deals tracked lifetime: 80 sold, 80 in the pipeline today, 74 of them closed between January and August 2026.</p>
+          <p style="font-size:16px;line-height:1.75;color:rgba(13,12,11,0.62);margin:0 0 32px;text-wrap:pretty">The Fund is a separate single-purpose entity. Noteholders are its creditors, secured by a first-position blanket lien on inventory the Fund owns free and clear, with no debt senior to or alongside the notes, plus the personal guaranty of the owner. The Manager charges no fees and is paid only from what remains after the coupon and expenses.</p>
+          <button type="button" onClick="{{ goAbout }}" data-testid="link-about" style="background:transparent;color:#0d0c0b;font-size:13px;font-weight:600;border:1px solid rgba(13,12,11,0.12);padding:11px 20px;border-radius:999px;cursor:pointer">About the company →</button>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:80px 24px">
+      <div style="max-width:1360px;margin:0 auto">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:36px;flex-wrap:wrap">
+          <div>
+            <p style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 14px">Current Inventory</p>
+            <h2 style="font-size:clamp(36px,4vw,50px);font-weight:700;letter-spacing:-0.025em;line-height:1;margin:0">What the capital buys.</h2>
+          </div>
+          <button type="button" onClick="{{ goProperties }}" data-testid="link-all-deals" style="background:transparent;color:#0d0c0b;font-size:13px;font-weight:600;border:1px solid rgba(13,12,11,0.12);padding:11px 20px;border-radius:999px;cursor:pointer">View All →</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:22px">
+          <sc-for list="{{ featured }}" as="d" hint-placeholder-count="3">
+            <div role="button" tabindex="0" onClick="{{ d.open }}" style="background:#fff;border:1px solid rgba(13,12,11,0.06);border-radius:20px;overflow:hidden;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.04)" style-hover="transform:translateY(-4px);box-shadow:0 20px 48px rgba(0,0,0,0.10)">
+              <div style="position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,#e6e0d6,#d5cec1);display:flex;align-items:center;justify-content:center">
+                <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Photo</span>
+                <div style="position:absolute;left:12px;top:12px;background:#e8432d;color:#fff;font-size:8px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;padding:5px 10px;border-radius:5px">{{ d.status }}</div>
+              </div>
+              <div style="padding:18px">
+                <div style="font-size:15px;font-weight:700;margin-bottom:4px">{{ d.address }}</div>
+                <div style="font-size:12px;color:rgba(13,12,11,0.42);margin-bottom:16px">{{ d.cityState }}</div>
+                <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(13,12,11,0.07);border-radius:10px;overflow:hidden">
+                  <div style="background:#f7f4ef;padding:10px 12px">
+                    <div style="font-family:'DM Mono',monospace;font-size:14px;font-weight:500;color:#16a34a;line-height:1;margin-bottom:5px">{{ d.profit }}</div>
+                    <div style="font-size:8px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:rgba(13,12,11,0.35)">Proj. Profit</div>
+                  </div>
+                  <div style="background:#f7f4ef;padding:10px 12px">
+                    <div style="font-family:'DM Mono',monospace;font-size:14px;font-weight:500;line-height:1;margin-bottom:5px">{{ d.capital }}</div>
+                    <div style="font-size:8px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:rgba(13,12,11,0.35)">Basis</div>
+                  </div>
+                  <div style="background:#f7f4ef;padding:10px 12px">
+                    <div style="font-family:'DM Mono',monospace;font-size:14px;font-weight:500;line-height:1;margin-bottom:5px">{{ d.hold }}</div>
+                    <div style="font-size:8px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:rgba(13,12,11,0.35)">Target Hold</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <p style="font-size:12px;color:rgba(13,12,11,0.42);margin:22px 0 0;max-width:820px;text-wrap:pretty">Representative inventory. Projected figures are estimates from current underwriting, not guarantees, and are not a return to noteholders — the note pays a fixed coupon regardless of any individual property's outcome.</p>
+      </div>
+    </section>
+
+    <sc-if value="{{ showDevBand }}" hint-placeholder-val="{{ true }}">
+    <section style="background:#ede9e1;padding:80px 24px">
+      <div style="max-width:1360px;margin:0 auto">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:56px;align-items:center;margin-bottom:36px">
+          <div>
+            <p style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 14px">Development Arm</p>
+            <h2 style="font-size:clamp(32px,3.4vw,44px);font-weight:700;letter-spacing:-0.025em;line-height:1.02;margin:0 0 20px">We also build from the ground up.</h2>
+            <p style="font-size:16px;line-height:1.75;color:rgba(13,12,11,0.62);margin:0 0 26px;text-wrap:pretty">Four townhouse developments in the Gatlinburg and Sevier County market, built with a licensed general contractor and financed through institutional construction facilities. This line sits outside the Fund and is not part of the note collateral. It is here because construction competence is what makes a renovation schedule credible.</p>
+            <button type="button" onClick="{{ goDev }}" data-testid="link-development" style="background:transparent;color:#0d0c0b;font-size:13px;font-weight:600;border:1px solid rgba(13,12,11,0.12);padding:11px 20px;border-radius:999px;cursor:pointer">See the projects →</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(110px,100%),1fr));gap:12px">
+            <div style="aspect-ratio:3/4;border-radius:16px;background:linear-gradient(135deg,#e6e0d6,#d5cec1);border:1px solid rgba(13,12,11,0.06)"></div>
+            <div style="aspect-ratio:3/4;border-radius:16px;background:linear-gradient(135deg,#ded7cb,#cdc5b7);border:1px solid rgba(13,12,11,0.06)"></div>
+            <div style="aspect-ratio:3/4;border-radius:16px;background:linear-gradient(135deg,#e6e0d6,#d5cec1);border:1px solid rgba(13,12,11,0.06)"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <section style="padding:96px 24px">
+      <div style="max-width:820px;margin:0 auto;text-align:center">
+        <h2 style="font-size:clamp(38px,4.4vw,56px);font-weight:700;letter-spacing:-0.03em;line-height:0.98;margin:0 0 22px">Read the offering<br />before you <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#e8432d">lend.</span></h2>
+        <p style="font-size:16px;line-height:1.75;color:rgba(13,12,11,0.62);margin:0 0 30px;text-wrap:pretty">The full investor overview goes to verified accredited investors: the 80-deal realized tape with settlement statements, the fund model with every assumption changeable, the collateral and covenant mechanics, and management's own risk disclosures. Request it and we respond within one business day.</p>
+        <button type="button" onClick="{{ goQualify }}" data-testid="button-request-overview-footer" style="background:#0d0c0b;color:#fff;font-weight:600;font-size:14px;padding:15px 30px;border:0;border-radius:12px;cursor:pointer">Request the Overview →</button>
+        <p style="font-size:12px;line-height:1.7;color:rgba(13,12,11,0.42);margin:26px 0 0;text-wrap:pretty">SSP Capital Fund I, LLC. Verified accredited investors only under SEC Rule 506(c). This is not an offer to sell or a solicitation of an offer to buy any security; any offering will be made solely pursuant to a Private Placement Memorandum. Past performance does not guarantee future results.</p>
+      </div>
+    </section>
+
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isInvest }}" hint-placeholder-val="{{ true }}">
+  <div>
+
+    <section style="padding:72px 24px 48px">
+      <div style="max-width:1360px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:56px;align-items:center">
+        <div>
+          <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(232,67,45,0.06);border:1px solid rgba(232,67,45,0.16);border-radius:999px;padding:6px 14px;margin-bottom:26px">
+            <span style="width:6px;height:6px;background:#e8432d;border-radius:999px;animation:ssp-pulse 2s ease-in-out infinite"></span>
+            <span style="font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:#e8432d">Reg D 506(c) · In Documentation</span>
+          </div>
+          <p style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(13,12,11,0.42);margin:0 0 18px">SSP Capital Fund I, LLC</p>
+          <h1 style="font-size:clamp(44px,5vw,66px);font-weight:700;letter-spacing:-0.03em;line-height:0.94;margin:0 0 22px">Ten million dollars,<br />at twelve percent,<br />for thirty-six <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#e8432d">months.</span></h1>
+          <p style="font-size:16px;line-height:1.75;color:rgba(13,12,11,0.62);max-width:540px;margin:0 0 32px;text-wrap:pretty">A secured note offering funding the continuation of a proven operation: short-cycle residential value-add on an 86-day median hold. The Fund owns its properties outright, carries no debt ahead of noteholders, and pays its Manager nothing until the coupon and expenses are paid in full.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button type="button" onClick="{{ goQualify }}" data-testid="button-request-overview" style="background:#0d0c0b;color:#fff;font-weight:600;font-size:14px;padding:14px 28px;border:0;border-radius:12px;cursor:pointer">Request the Overview →</button>
+            <button type="button" onClick="{{ goTrack }}" data-testid="button-track-record-invest" style="background:#fff;color:rgba(13,12,11,0.65);font-weight:500;font-size:14px;padding:14px 24px;border:1px solid rgba(13,12,11,0.10);border-radius:12px;cursor:pointer">See the 80-deal record</button>
+          </div>
+        </div>
+        <div style="background:#0f0e0d;border-radius:24px;padding:34px 36px 32px">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:22px">
+            <span style="font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#f0ebe3">Indicative Terms</span>
+            <span style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#6b6158">Reg D 506(c)</span>
+          </div>
+          <div style="display:flex;flex-direction:column">
+            <sc-for list="{{ headlineTerms }}" as="t" hint-placeholder-count="6">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:28px;padding:22px 0;border-top:1px solid #201e1c">
+                <span style="flex:0 1 auto;font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6b6158;line-height:1.5">{{ t.label }}</span>
+                <span style="flex:0 0 auto;font-family:'DM Mono',monospace;font-size:clamp(18px,1.6vw,22px);font-weight:500;line-height:1.15;letter-spacing:-0.02em;color:#f0ebe3;white-space:nowrap">{{ t.v }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:16px 24px 64px">
+      <div style="max-width:1360px;margin:0 auto">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:1px;background:rgba(13,12,11,0.10);border:1px solid rgba(13,12,11,0.10);border-radius:20px;overflow:hidden">
+          <sc-for list="{{ coverStats }}" as="t" hint-placeholder-count="4">
+            <div style="background:#f7f4ef;padding:28px 24px">
+              <div style="font-family:'DM Mono',monospace;font-size:clamp(30px,3vw,42px);font-weight:500;line-height:1;letter-spacing:-0.02em;margin-bottom:8px">{{ t.v }}</div>
+              <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.3)">{{ t.label }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <p style="font-size:12px;line-height:1.7;color:rgba(13,12,11,0.42);margin:14px 0 0;max-width:900px;text-wrap:pretty">Coverage figures are modeled from the company's realized averages at $10M committed and 85% deployment. They are estimates, not guarantees, and depend on deal flow, margins, and costs that may differ from the historical record. Unit economics are unaudited and drawn from the company's operations database as of August 31, 2026.</p>
+      </div>
+    </section>
+
+    <section style="padding:0 24px 80px">
+      <div style="max-width:1360px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:64px;align-items:start">
+        <div>
+          <p style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 16px">Why This Offering Exists</p>
+          <h2 style="font-size:clamp(28px,3vw,40px);font-weight:700;letter-spacing:-0.025em;line-height:1.05;margin:0 0 22px">Cheaper for us. Simpler<br />for <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400">you.</span></h2>
+        </div>
+        <div style="max-width:680px">
+          <p style="font-size:16px;line-height:1.75;color:rgba(13,12,11,0.62);margin:0 0 18px;text-wrap:pretty">The company has historically financed deals two ways: institutional bridge debt at an all-in cost near 20% annualized, and 50/50 profit-sharing joint ventures that have delivered partners well above that. Both work. Both are expensive, and both are fragmented — a separate negotiation, document set, and closing for every house.</p>
+          <p style="font-size:16px;line-height:1.75;color:rgba(13,12,11,0.62);margin:0;text-wrap:pretty">The Fund consolidates that capital into one instrument at a lower cost to the company and a simpler, secured, fixed-income position for the investor. You are a lender, not a partner: your return does not depend on how any single house performs, and it is not a share of profit. It is a contractual coupon on a note, backed by inventory the Fund owns free and clear.</p>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:0 24px 80px">
+      <div style="max-width:1360px;margin:0 auto;background:#0f0e0d;border-radius:24px;padding:56px 48px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:56px;align-items:start">
+          <div>
+            <p style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 14px">The Engine</p>
+            <h2 style="font-size:clamp(32px,3.4vw,44px);font-weight:700;letter-spacing:-0.025em;line-height:1.02;color:#f0ebe3;margin:0 0 20px">Fifteen point nine percent,<br />ninety-three <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400">days.</span></h2>
+            <p style="font-size:15px;line-height:1.75;color:#a89e91;margin:0 0 16px;text-wrap:pretty">$14.93M of cash invested across 80 deals — purchase, renovation, and acquisition costs — produced $2.37M of zero-carry profit. At 15.9% per 93-day cycle, a deployed dollar recycles into roughly 3.9 deals a year, compounding the per-deal margin into an annualized return near 60% on working capital.</p>
+            <p style="font-size:15px;line-height:1.75;color:#a89e91;margin:0;text-wrap:pretty">The margin between what the operation earns and what the note pays is the noteholder's cushion.</p>
+            <p style="font-family:'DM Mono',monospace;font-size:10px;line-height:1.7;letter-spacing:0.08em;text-transform:uppercase;color:#6b6158;margin:22px 0 0">Method: profit = booked net profit + booked holding costs + loan origination at the lender's exact fee structure, verified against 11 full settlement statements. Basis = purchase + renovation + acquisition costs. Deals with unrecorded renovation spend understate basis, so the conservative reading is the mid-fifties.</p>
+          </div>
+          <div style="border:1px solid #2a2724;border-radius:20px;overflow:hidden">
+            <div style="display:grid;grid-template-columns:1.5fr 1fr 0.9fr 1fr;gap:16px;padding:14px 24px;background:#181614;border-bottom:1px solid #2a2724">
+              <span style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6b6158">Cohort</span>
+              <span style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6b6158;text-align:right">CoC / Cycle</span>
+              <span style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6b6158;text-align:right">Hold</span>
+              <span style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6b6158;text-align:right">Annualized</span>
+            </div>
+            <sc-for list="{{ engineRows }}" as="r" hint-placeholder-count="4">
+              <div style="display:grid;grid-template-columns:1.5fr 1fr 0.9fr 1fr;gap:16px;align-items:center;padding:16px 24px;border-bottom:1px solid #2a2724;background: {{ r.bg }}">
+                <div>
+                  <div style="font-size:13px;font-weight:600;color: {{ r.labelColor }}">{{ r.label }}</div>
+                  <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;color:#6b6158;margin-top:3px">{{ r.n }}</div>
+                </div>
+                <span style="font-family:'DM Mono',monospace;font-size:14px;font-weight:500;color:#f0ebe3;text-align:right">{{ r.coc }}</span>
+                <span style="font-family:'DM Mono',monospace;font-size:14px;font-weight:500;color:#a89e91;text-align:right">{{ r.hold }}</span>
+                <span style="font-family:'DM Mono',monospace;font-size:14px;font-weight:500;color: {{ r.annColor }};text-align:right">{{ r.ann }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:0 24px 80px">
+      <div style="max-width:1360px;margin:0 auto">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:32px">
+          <div>
+            <p style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 14px">The Offering</p>
+            <h2 style="font-size:clamp(28px,3vw,40px);font-weight:700;letter-spacing:-0.025em;line-height:1.05;margin:0">Indicative terms.</h2>
+          </div>
+          <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42);margin:0">Prepared Sep 2026</p>
+        </div>
+        <div style="background:#fff;border:1px solid rgba(13,12,11,0.06);border-radius:20px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.04)">
+          <sc-for list="{{ termRows }}" as="r" hint-placeholder-count="12">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;padding:20px 28px;border-bottom:1px solid rgba(13,12,11,0.06)">
+              <div style="font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42);padding-top:2px">{{ r.label }}</div>
+              <div style="grid-column:span 2;font-size:15px;line-height:1.7;color:#0d0c0b;text-wrap:pretty">{{ r.v }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <p style="font-size:12px;line-height:1.7;color:rgba(13,12,11,0.42);margin:14px 0 0;max-width:900px;text-wrap:pretty">Terms are indicative and subject to final documentation prepared by securities counsel. The Private Placement Memorandum will contain complete terms and risk factors and will control in all respects.</p>
+      </div>
+    </section>
+
+    <section style="background:#ede9e1;padding:80px 24px">
+      <div style="max-width:1360px;margin:0 auto">
+        <p style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 14px">Coupon Structures</p>
+        <h2 style="font-size:clamp(28px,3vw,40px);font-weight:700;letter-spacing:-0.025em;line-height:1.05;margin:0 0 36px">Three ways to take the interest.</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px">
+          <sc-for list="{{ couponOpts }}" as="c" hint-placeholder-count="3">
+            <div style="background: {{ c.bg }};border:1px solid {{ c.border }};border-radius:20px;padding:32px 28px;box-shadow:0 2px 8px rgba(0,0,0,0.04)">
+              <div style="font-family:'DM Mono',monospace;font-size:clamp(34px,3.4vw,46px);font-weight:500;line-height:1;letter-spacing:-0.02em;color: {{ c.rateColor }};margin-bottom:12px">{{ c.rate }}</div>
+              <div style="font-size:15px;font-weight:700;color: {{ c.titleColor }};margin-bottom:10px">{{ c.title }}</div>
+              <p style="font-size:14px;line-height:1.7;color: {{ c.bodyColor }};margin:0;text-wrap:pretty">{{ c.body }}</p>
+            </div>
+          </sc-for>
+        </div>
+        <p style="font-size:12px;line-height:1.7;color:rgba(13,12,11,0.42);margin:18px 0 0;max-width:900px;text-wrap:pretty">Interest at the stated contractual rate on a $50,000 minimum note, assuming no default and no early redemption. Principal returns at maturity. Self-directed IRA capital is accepted; interest is reported as 1099-INT income. Consult your own tax adviser.</p>
+      </div>
+    </section>
+
+    <section style="padding:80px 24px 40px">
+      <div style="max-width:1360px;margin:0 auto">
+        <p style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 14px">How Your Investment Is Protected</p>
+        <h2 style="font-size:clamp(36px,4vw,50px);font-weight:700;letter-spacing:-0.025em;line-height:1;margin:0 0 20px">Four layers, all <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400">documented.</span></h2>
+        <p style="font-size:16px;line-height:1.75;color:rgba(13,12,11,0.62);margin:0;max-width:680px;text-wrap:pretty">Each is written into an instrument you or your counsel can verify, rather than asserted in a deck.</p>
+      </div>
+    </section>
+
+    <section style="padding:0 24px 40px">
+      <div style="max-width:1360px;margin:0 auto">
+        <sc-for list="{{ protectLayers }}" as="s" hint-placeholder-count="4">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:40px;border-top:1px solid rgba(13,12,11,0.10);padding:44px 0">
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#e8432d;margin-bottom:12px">{{ s.n }}</div>
+              <div style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(13,12,11,0.42)">{{ s.label }}</div>
+            </div>
+            <div style="grid-column:span 2;max-width:680px">
+              <h3 style="font-size:clamp(22px,2.2vw,28px);font-weight:700;letter-spacing:-0.02em;line-height:1.15;margin:0 0 18px">{{ s.title }}</h3>
+              <sc-for list="{{ s.paras }}" as="p" hint-placeholder-count="2">
+                <p style="font-size:16px;line-height:1.75;color:rgba(13,12,11,0.62);margin:0 0 16px;text-wrap:pretty">{{ p.t }}</p>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="padding:40px 24px 80px">
+      <div style="max-width:1360px;margin:0 auto;background:#0f0e0d;border-radius:24px;padding:56px 48px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:56px;align-items:start">
+          <div>
+            <p style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 14px">Risk Factors</p>
+            <h2 style="font-size:clamp(32px,3.4vw,44px);font-weight:700;letter-spacing:-0.025em;line-height:1.02;color:#f0ebe3;margin:0 0 20px">Stated first <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400">by us.</span></h2>
+            <p style="font-size:15px;line-height:1.75;color:#a89e91;margin:0;text-wrap:pretty">The Private Placement Memorandum will contain complete risk factors. Management considers the following material, and includes the items your diligence would surface anyway.</p>
+          </div>
+          <div style="grid-column:span 2;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:1px;background:#2a2724;border:1px solid #2a2724;border-radius:16px;overflow:hidden">
+            <sc-for list="{{ riskItems }}" as="r" hint-placeholder-count="8">
+              <div style="background:#0f0e0d;padding:24px 22px">
+                <div style="font-size:14px;font-weight:700;color:#f0ebe3;margin-bottom:8px">{{ r.title }}</div>
+                <p style="font-size:13px;line-height:1.7;color:#a89e91;margin:0;text-wrap:pretty">{{ r.body }}</p>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:0 24px 80px">
+      <div style="max-width:1360px;margin:0 auto">
+        <p style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 14px">Process</p>
+        <h2 style="font-size:clamp(28px,3vw,40px);font-weight:700;letter-spacing:-0.025em;line-height:1.05;margin:0 0 36px">How the offering proceeds.</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:1px;background:rgba(13,12,11,0.10);border:1px solid rgba(13,12,11,0.10);border-radius:20px;overflow:hidden">
+          <sc-for list="{{ processSteps }}" as="st" hint-placeholder-count="4">
+            <div style="background:#f7f4ef;padding:30px 26px">
+              <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#e8432d;margin-bottom:22px">{{ st.n }}</div>
+              <div style="font-size:18px;font-weight:700;letter-spacing:-0.01em;margin-bottom:10px">{{ st.title }}</div>
+              <div style="font-size:14px;line-height:1.7;color:rgba(13,12,11,0.62);text-wrap:pretty">{{ st.body }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:0 24px 80px">
+      <div style="max-width:1360px;margin:0 auto;background:#ede9e1;border-radius:20px;padding:44px 40px">
+        <p style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 20px">Available In Diligence</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px 40px">
+          <sc-for list="{{ diligence }}" as="d" hint-placeholder-count="6">
+            <div style="display:flex;align-items:flex-start;gap:12px">
+              <span style="width:5px;height:5px;background:#e8432d;border-radius:999px;margin-top:8px;flex-shrink:0"></span>
+              <span style="font-size:15px;line-height:1.7;color:rgba(13,12,11,0.7);text-wrap:pretty">{{ d.t }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:0 24px 96px">
+      <div style="max-width:820px;margin:0 auto;text-align:center">
+        <h2 style="font-size:clamp(38px,4.4vw,56px);font-weight:700;letter-spacing:-0.03em;line-height:0.98;margin:0 0 22px">Start with the <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#e8432d">tape.</span></h2>
+        <p style="font-size:16px;line-height:1.75;color:rgba(13,12,11,0.62);margin:0 0 30px;text-wrap:pretty">Verified accredited investors receive the complete investor overview, the 80-deal realized tape with settlement statements, and the fund model with every assumption open to change. We respond within one business day.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <button type="button" onClick="{{ goQualify }}" data-testid="button-request-overview-cta" style="background:#0d0c0b;color:#fff;font-weight:600;font-size:14px;padding:15px 30px;border:0;border-radius:12px;cursor:pointer">Request the Overview →</button>
+          <button type="button" onClick="{{ goContact }}" data-testid="button-contact-invest" style="background:#fff;color:rgba(13,12,11,0.65);font-weight:500;font-size:14px;padding:15px 26px;border:1px solid rgba(13,12,11,0.10);border-radius:12px;cursor:pointer">Talk to us</button>
+        </div>
+        <p style="font-size:12px;line-height:1.7;color:rgba(13,12,11,0.42);margin:30px 0 0;text-wrap:pretty">SSP Capital Fund I, LLC is a Georgia limited liability company. This page is a preliminary overview for discussion purposes and is neither an offer to sell nor a solicitation of an offer to buy any security. Any offering of notes will be made only pursuant to a Private Placement Memorandum and related subscription documents, only to investors verified as accredited under SEC Rule 506(c), and only in jurisdictions where permitted. All figures are unaudited and derived from the company's internal operations database as of August 31, 2026. Modeled figures are estimates based on historical averages and are not guarantees. Prospective investors should conduct their own diligence and consult their own legal, tax, and financial advisers. Past performance does not guarantee future results.</p>
+      </div>
+    </section>
+
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isAbout }}" hint-placeholder-val="{{ true }}">
+  <div>
+    <section style="padding:80px 24px 56px">
+      <div style="max-width:1360px;margin:0 auto">
+        <p style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 20px">Southern Specialty Properties</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:64px;align-items:end">
+          <h1 style="font-size:clamp(48px,5.4vw,72px);font-weight:700;letter-spacing:-0.03em;line-height:0.92;margin:0">We buy houses the<br />hard way and show<br />our <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#e8432d">arithmetic.</span></h1>
+          <p style="font-size:16px;line-height:1.75;color:rgba(13,12,11,0.62);margin:0 0 8px;text-wrap:pretty">An operating company, and now a fund alongside it. Eighty realized exits across fifteen states, tracked deal by deal, with the seven that lost money published beside the rest.</p>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:0 24px 72px">
+      <div style="max-width:1360px;margin:0 auto;position:relative;aspect-ratio:21/9;border-radius:24px;overflow:hidden;border:1px solid rgba(13,12,11,0.06);background:linear-gradient(135deg,#e6e0d6,#d2cabc);display:flex;align-items:center;justify-content:center">
+        <span style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Company photo — renovated exterior</span>
+      </div>
+    </section>
+
+    <sc-for list="{{ aboutSections }}" as="s" hint-placeholder-count="6">
+      <section style="padding:0 24px 72px">
+        <div style="max-width:1360px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:56px;align-items:start;border-top:1px solid rgba(13,12,11,0.10);padding-top:44px">
+          <div>
+            <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#e8432d;margin-bottom:10px">{{ s.n }}</div>
+            <div style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(13,12,11,0.42)">{{ s.label }}</div>
+          </div>
+          <div style="max-width:680px">
+            <h2 style="font-size:clamp(28px,3vw,40px);font-weight:700;letter-spacing:-0.025em;line-height:1.05;margin:0 0 22px">{{ s.title }}</h2>
+            <div style="display:flex;flex-direction:column;gap:18px">
+              <sc-for list="{{ s.paras }}" as="p" hint-placeholder-count="2">
+                <p style="font-size:16px;line-height:1.75;color:rgba(13,12,11,0.62);margin:0;text-wrap:pretty">{{ p.t }}</p>
+              </sc-for>
+            </div>
+            <sc-if value="{{ s.quote }}" hint-placeholder-val="{{ true }}">
+              <p style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:26px;line-height:1.35;color:#0d0c0b;margin:32px 0 0;padding-left:24px;border-left:2px solid #e8432d;text-wrap:pretty">{{ s.quote }}</p>
+            </sc-if>
+          </div>
+        </div>
+      </section>
+    </sc-for>
+
+    <section style="padding:0 24px 72px">
+      <div style="max-width:1360px;margin:0 auto;border-top:1px solid rgba(13,12,11,0.10);padding-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:56px;align-items:start">
+        <div>
+          <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#e8432d;margin-bottom:10px">06</div>
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Leadership</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:20px">
+          <sc-for list="{{ leadership }}" as="m" hint-placeholder-count="3">
+            <div style="background:#fff;border:1px solid rgba(13,12,11,0.06);border-radius:20px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.04)">
+              <div style="aspect-ratio:1/1;background:linear-gradient(135deg,#e6e0d6,#d5cec1)"></div>
+              <div style="padding:18px">
+                <div style="font-size:15px;font-weight:700;margin-bottom:3px">{{ m.name }}</div>
+                <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#e8432d;margin-bottom:12px">{{ m.role }}</div>
+                <div style="font-size:13px;line-height:1.7;color:rgba(13,12,11,0.62);text-wrap:pretty">{{ m.body }}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:0 24px 72px">
+      <div style="max-width:1360px;margin:0 auto;border-top:1px solid rgba(13,12,11,0.10);padding-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:56px;align-items:start">
+        <div>
+          <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#e8432d;margin-bottom:10px">07</div>
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Where we operate</div>
+        </div>
+        <div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:1px;background:rgba(13,12,11,0.10);border:1px solid rgba(13,12,11,0.10);border-radius:16px;overflow:hidden">
+            <sc-for list="{{ stateGrid }}" as="g" hint-placeholder-count="17">
+              <div style="background:#f7f4ef;padding:18px 14px">
+                <div style="font-family:'DM Mono',monospace;font-size:18px;font-weight:500;letter-spacing:-0.01em;margin-bottom:5px">{{ g.code }}</div>
+                <div style="font-size:10px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:rgba(13,12,11,0.35)">{{ g.name }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42);margin:14px 0 0">15 states · As of Aug 31, 2026</p>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:0 24px 80px">
+      <div style="max-width:1360px;margin:0 auto;background:#0f0e0d;border-radius:24px;padding:52px 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:56px;align-items:start">
+        <div>
+          <p style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 16px">What we don't do</p>
+          <h2 style="font-size:clamp(28px,3vw,40px);font-weight:700;letter-spacing:-0.025em;line-height:1.05;color:#f0ebe3;margin:0">The list matters as much as the other one.</h2>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#2a2724;border:1px solid #2a2724;border-radius:16px;overflow:hidden">
+          <sc-for list="{{ dontDo }}" as="d" hint-placeholder-count="6">
+            <div style="background:#0f0e0d;padding:22px 20px;font-size:14px;line-height:1.65;color:#a89e91;text-wrap:pretty">{{ d.t }}</div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:0 24px 96px">
+      <div style="max-width:820px;margin:0 auto;text-align:center">
+        <h2 style="font-size:clamp(34px,4vw,50px);font-weight:700;letter-spacing:-0.03em;line-height:1;margin:0 0 20px">Start with the <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#e8432d">record.</span></h2>
+        <p style="font-size:16px;line-height:1.75;color:rgba(13,12,11,0.62);margin:0 0 28px;text-wrap:pretty">Eighty closed deals, including the seven that lost money, with purchase price, all-in cost, sale price, and days held on every one.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <button type="button" onClick="{{ goTrack }}" data-testid="button-track-record" style="background:#0d0c0b;color:#fff;font-weight:600;font-size:14px;padding:14px 28px;border:0;border-radius:12px;cursor:pointer">View Track Record →</button>
+          <button type="button" onClick="{{ goQualify }}" data-testid="button-request-access-about" style="background:#fff;color:rgba(13,12,11,0.65);font-weight:500;font-size:14px;padding:14px 24px;border:1px solid rgba(13,12,11,0.10);border-radius:12px;cursor:pointer">Request Access</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isTrack }}" hint-placeholder-val="{{ true }}">
+  <div>
+    <section style="padding:72px 24px 40px">
+      <div style="max-width:1360px;margin:0 auto">
+        <p style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 18px">Verified Closed Deals</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:56px;align-items:end;margin-bottom:40px">
+          <h1 style="font-size:clamp(44px,5vw,66px);font-weight:700;letter-spacing:-0.03em;line-height:0.94;margin:0">Every deal we've<br />closed. <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#e8432d">Including</span><br />the losses.</h1>
+          <p style="font-size:16px;line-height:1.75;color:rgba(13,12,11,0.62);margin:0;text-wrap:pretty">Eighty closed acquisitions across fifteen states, with purchase price, all-in cost, sale price, net profit, ROI, and days held on each one. Seven lost money. They are in the default view. Sort by lowest ROI and read them first.</p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:1px;background:rgba(13,12,11,0.10);border:1px solid rgba(13,12,11,0.10);border-radius:20px;overflow:hidden">
+          <div style="background:#f7f4ef;padding:24px 20px">
+            <div style="font-family:'DM Mono',monospace;font-size:clamp(26px,2.4vw,34px);font-weight:500;line-height:1;letter-spacing:-0.02em;margin-bottom:8px">80</div>
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Realized Exits</div>
+          </div>
+          <div style="background:#f7f4ef;padding:24px 20px">
+            <div style="font-family:'DM Mono',monospace;font-size:clamp(26px,2.4vw,34px);font-weight:500;line-height:1;letter-spacing:-0.02em;margin-bottom:8px">$8.49M</div>
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Capital Deployed</div>
+          </div>
+          <div style="background:#f7f4ef;padding:24px 20px">
+            <div style="font-family:'DM Mono',monospace;font-size:clamp(26px,2.4vw,34px);font-weight:500;line-height:1;letter-spacing:-0.02em;margin-bottom:8px;color:#16a34a">$2.05M</div>
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Profit Realized</div>
+          </div>
+          <div style="background:#f7f4ef;padding:24px 20px">
+            <div style="font-family:'DM Mono',monospace;font-size:clamp(26px,2.4vw,34px);font-weight:500;line-height:1;letter-spacing:-0.02em;margin-bottom:8px">$24,902</div>
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Median Profit / Deal</div>
+          </div>
+          <div style="background:#f7f4ef;padding:24px 20px">
+            <div style="font-family:'DM Mono',monospace;font-size:clamp(26px,2.4vw,34px);font-weight:500;line-height:1;letter-spacing:-0.02em;margin-bottom:8px">86d</div>
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Median Hold</div>
+          </div>
+          <div style="background:#f7f4ef;padding:24px 20px">
+            <div style="font-family:'DM Mono',monospace;font-size:clamp(26px,2.4vw,34px);font-weight:500;line-height:1;letter-spacing:-0.02em;margin-bottom:8px">91%</div>
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Profitable Closings</div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:14px;align-items:flex-start">
+          <p style="font-size:12px;line-height:1.7;color:rgba(13,12,11,0.42);margin:0;max-width:760px;text-wrap:pretty">ROI is net profit as a percentage of cash deployed on the deal, realized at sale. Not annualized. Median hold 86 days; capital-weighted, 93. Deal-level figures are the operator's economics and are not a return to noteholders. Past results are not indicative of future performance. Real estate investment involves risk, including loss of principal.</p>
+          <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42);margin:0;white-space:nowrap">Unaudited · As of Aug 31, 2026</p>
+        </div>
+      </div>
+    </section>
+
+    <div style="position:sticky;top:68px;z-index:40;background:rgba(247,244,239,0.94);backdrop-filter:blur(14px);border-top:1px solid rgba(13,12,11,0.10);border-bottom:1px solid rgba(13,12,11,0.10)">
+      <div style="max-width:1360px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <select value="{{ trState }}" onChange="{{ setState_ }}" data-testid="select-state" style="font-size:12px;font-weight:600;color:#0d0c0b;background:rgba(13,12,11,0.06);border:0;border-radius:999px;padding:9px 14px;cursor:pointer">
+            <sc-for list="{{ stateOpts }}" as="o" hint-placeholder-count="18"><option value="{{ o.v }}">{{ o.label }}</option></sc-for>
+          </select>
+          <select value="{{ trOutcome }}" onChange="{{ setOutcome }}" data-testid="select-outcome" style="font-size:12px;font-weight:600;color:#0d0c0b;background:rgba(13,12,11,0.06);border:0;border-radius:999px;padding:9px 14px;cursor:pointer">
+            <sc-for list="{{ outcomeOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.label }}</option></sc-for>
+          </select>
+          <select value="{{ trSource }}" onChange="{{ setSource }}" data-testid="select-source" style="font-size:12px;font-weight:600;color:#0d0c0b;background:rgba(13,12,11,0.06);border:0;border-radius:999px;padding:9px 14px;cursor:pointer">
+            <sc-for list="{{ sourceOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.label }}</option></sc-for>
+          </select>
+          <select value="{{ trStructure }}" onChange="{{ setStructure }}" data-testid="select-structure" style="font-size:12px;font-weight:600;color:#0d0c0b;background:rgba(13,12,11,0.06);border:0;border-radius:999px;padding:9px 14px;cursor:pointer">
+            <sc-for list="{{ structureOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.label }}</option></sc-for>
+          </select>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Showing {{ trCount }}</span>
+          <select value="{{ trSort }}" onChange="{{ setSort }}" data-testid="select-sort" style="font-size:12px;font-weight:600;color:#0d0c0b;background:#fff;border:1px solid rgba(13,12,11,0.10);border-radius:999px;padding:9px 14px;cursor:pointer">
+            <sc-for list="{{ sortOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o.v }}">{{ o.label }}</option></sc-for>
+          </select>
+          <button type="button" onClick="{{ downloadCsv }}" data-testid="button-download-csv" style="font-size:12px;font-weight:600;color:#0d0c0b;background:transparent;border:1px solid rgba(13,12,11,0.12);border-radius:999px;padding:9px 14px;cursor:pointer">Download CSV</button>
+        </div>
+      </div>
+    </div>
+
+    <section style="padding:32px 24px 88px">
+      <div style="max-width:1360px;margin:0 auto;border:1px solid rgba(13,12,11,0.10);border-radius:20px;overflow-x:auto;background:#fff">
+        <div style="display:grid;grid-template-columns:2.1fr 0.7fr 0.8fr 1fr 1fr 1fr 1fr 0.7fr 0.6fr 1fr;min-width:1180px;gap:0;padding:14px 20px;background:#ede9e1;border-bottom:1px solid rgba(13,12,11,0.10)">
+          <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Property</div>
+          <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Source</div>
+          <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Structure</div>
+          <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42);text-align:right">Purchase</div>
+          <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42);text-align:right">All-in</div>
+          <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42);text-align:right">Sale</div>
+          <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42);text-align:right">Net Profit</div>
+          <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42);text-align:right">ROI</div>
+          <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42);text-align:right">Held</div>
+          <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42);text-align:right">Sold</div>
+        </div>
+        <sc-for list="{{ trRows }}" as="d" hint-placeholder-count="12">
+          <div style="display:grid;grid-template-columns:2.1fr 0.7fr 0.8fr 1fr 1fr 1fr 1fr 0.7fr 0.6fr 1fr;min-width:1180px;gap:0;padding:14px 20px;border-bottom:1px solid rgba(13,12,11,0.06);align-items:center" style-hover="background:#f7f4ef">
+            <div>
+              <div style="font-size:13px;font-weight:600;line-height:1.3">{{ d.address }}</div>
+              <div style="font-size:11px;color:rgba(13,12,11,0.42)">{{ d.cityState }}</div>
+            </div>
+            <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:rgba(13,12,11,0.5)">{{ d.source }}</div>
+            <div><span style="font-size:9px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;padding:4px 8px;border-radius:5px;background: {{ d.badgeBg }};color: {{ d.badgeColor }}">{{ d.structure }}</span></div>
+            <div style="font-family:'DM Mono',monospace;font-size:13px;text-align:right;color:rgba(13,12,11,0.62)">{{ d.purchase }}</div>
+            <div style="font-family:'DM Mono',monospace;font-size:13px;text-align:right;color:rgba(13,12,11,0.62)">{{ d.allIn }}</div>
+            <div style="font-family:'DM Mono',monospace;font-size:13px;text-align:right">{{ d.sale }}</div>
+            <div style="font-family:'DM Mono',monospace;font-size:13px;font-weight:500;text-align:right;color: {{ d.profitColor }}">{{ d.profit }}</div>
+            <div style="font-family:'DM Mono',monospace;font-size:13px;text-align:right;color: {{ d.profitColor }}">{{ d.roi }}</div>
+            <div style="font-family:'DM Mono',monospace;font-size:13px;text-align:right;color:rgba(13,12,11,0.62)">{{ d.held }}</div>
+            <div style="font-family:'DM Mono',monospace;font-size:12px;text-align:right;color:rgba(13,12,11,0.42)">{{ d.sold }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <p style="max-width:1360px;margin:16px auto 0;font-size:12px;color:rgba(13,12,11,0.42);text-wrap:pretty">Figures are net of closing, carry, and selling costs. Deal-level records are available to lenders and capital partners on request.</p>
+    </section>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isProperties }}" hint-placeholder-val="{{ true }}">
+  <div style="background:#0f0e0d">
+    <section style="padding:72px 24px 40px">
+      <div style="max-width:1360px;margin:0 auto">
+        <p style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 18px">Deal Marketplace</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:56px;align-items:end;margin-bottom:40px">
+          <h1 style="font-size:clamp(44px,5vw,66px);font-weight:700;letter-spacing:-0.03em;line-height:0.94;color:#f0ebe3;margin:0">Live deals,<br />one partner <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#e8432d">each.</span></h1>
+          <p style="font-size:16px;line-height:1.75;color:#a89e91;margin:0;text-wrap:pretty">Seventy-one properties are in the pipeline right now. These are the ones with an open equity position. Full underwriting, comps, and rehab budgets are available to verified accredited investors.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:1px;background:#2a2724;border:1px solid #2a2724;border-radius:20px;overflow:hidden;margin-bottom:44px">
+          <sc-for list="{{ pipeline }}" as="p" hint-placeholder-count="6">
+            <div style="background:#0f0e0d;padding:22px 20px">
+              <div style="font-family:'DM Mono',monospace;font-size:28px;font-weight:500;color:#f0ebe3;line-height:1;letter-spacing:-0.02em;margin-bottom:8px">{{ p.v }}</div>
+              <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6b6158">{{ p.label }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:22px">
+          <sc-for list="{{ marketDeals }}" as="d" hint-placeholder-count="6">
+            <div role="button" tabindex="0" onClick="{{ d.open }}" style="background:#181614;border:1px solid #2a2724;border-radius:20px;overflow:hidden;cursor:pointer" style-hover="transform:translateY(-4px);border-color:#353129">
+              <div style="position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,#242019,#1a1714);display:flex;align-items:center;justify-content:center">
+                <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:#4a423a">Photo</span>
+                <div style="position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:6px;background:rgba(10,9,8,0.7);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.12);border-radius:999px;padding:5px 10px">
+                  <span style="width:6px;height:6px;border-radius:999px;background: {{ d.statusColor }}"></span>
+                  <span style="font-size:9px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:rgba(255,255,255,0.8)">{{ d.status }}</span>
+                </div>
+              </div>
+              <div style="padding:18px">
+                <div style="font-size:15px;font-weight:700;color:#f0ebe3;margin-bottom:4px">{{ d.address }}</div>
+                <div style="font-size:12px;color:#6b6158;margin-bottom:16px">{{ d.cityState }} · {{ d.source }}</div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:1px;background:#2a2724;border-radius:10px;overflow:hidden">
+                  <div style="background:#201e1b;padding:10px 12px">
+                    <div style="font-family:'DM Mono',monospace;font-size:14px;font-weight:500;color:#22c55e;line-height:1;margin-bottom:5px">{{ d.profit }}</div>
+                    <div style="font-size:8px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:#6b6158">Proj. Profit</div>
+                  </div>
+                  <div style="background:#201e1b;padding:10px 12px">
+                    <div style="font-family:'DM Mono',monospace;font-size:14px;font-weight:500;color:#f0ebe3;line-height:1;margin-bottom:5px">{{ d.capital }}</div>
+                    <div style="font-size:8px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:#6b6158">Capital</div>
+                  </div>
+                  <div style="background:#201e1b;padding:10px 12px">
+                    <div style="font-family:'DM Mono',monospace;font-size:14px;font-weight:500;color:#f0ebe3;line-height:1;margin-bottom:5px">{{ d.hold }}</div>
+                    <div style="font-size:8px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:#6b6158">Target Hold</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="margin-top:36px;border:1px solid #2a2724;border-radius:20px;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap">
+          <div style="max-width:640px">
+            <div style="font-size:17px;font-weight:700;color:#f0ebe3;margin-bottom:8px">Full underwriting is gated.</div>
+            <p style="font-size:14px;line-height:1.7;color:#a89e91;margin:0;text-wrap:pretty">Comparable sales, the line-item rehab budget, contractor bids, and the exit model are available to verified accredited investors. Public pages describe the structure; the portal shows the deals.</p>
+          </div>
+          <button type="button" onClick="{{ goQualify }}" data-testid="button-request-access-market" style="background:#e8432d;color:#fff;font-weight:600;font-size:14px;padding:14px 26px;border:0;border-radius:12px;cursor:pointer;white-space:nowrap">Request Access →</button>
+        </div>
+        <p style="font-size:12px;color:#6b6158;margin:20px 0 0;text-wrap:pretty">Accredited investors only. Projected figures are estimates based on current underwriting and are not guarantees. Past results are not indicative of future performance.</p>
+      </div>
+    </section>
+    <div style="height:56px"></div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ true }}">
+  <div style="background:#0f0e0d">
+    <section style="padding:32px 24px 72px">
+      <div style="max-width:1280px;margin:0 auto">
+        <span role="button" tabindex="0" onClick="{{ goProperties }}" data-testid="link-back-deals" style="display:inline-block;font-size:12px;font-weight:600;color:#a89e91;cursor:pointer;margin-bottom:22px">← All deals</span>
+        <div style="border-radius:16px;overflow:hidden;background:#181614;border:1px solid #2a2724">
+          <div style="position:relative;height:340px;background:linear-gradient(135deg,#242019,#1a1714);display:flex;align-items:center;justify-content:center">
+            <span style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#4a423a">Property photo 1 of 24</span>
+          </div>
+          <div style="display:flex;gap:10px;padding:14px">
+            <sc-for list="{{ detail.thumbs }}" as="t" hint-placeholder-count="6">
+              <div style="width:88px;height:88px;border-radius:10px;background:linear-gradient(135deg,#242019,#1a1714);flex-shrink:0"></div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:40px;margin-top:40px;align-items:start">
+          <div>
+            <h1 style="font-size:clamp(32px,3.6vw,46px);font-weight:700;letter-spacing:-0.03em;line-height:1;color:#f0ebe3;margin:0 0 10px">{{ detail.address }}</h1>
+            <p style="font-size:15px;color:#a89e91;margin:0 0 32px">{{ detail.cityState }} · {{ detail.source }} acquisition</p>
+
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">
+              <span style="font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#6b6158;white-space:nowrap">Property</span>
+              <div style="flex:1;border-top:1px solid #2a2724"></div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:1px;background:#2a2724;border:1px solid #2a2724;border-radius:16px;overflow:hidden;margin-bottom:40px">
+              <sc-for list="{{ detail.specs }}" as="sp" hint-placeholder-count="6">
+                <div style="background:#0f0e0d;padding:18px 14px">
+                  <div style="font-family:'DM Mono',monospace;font-size:17px;font-weight:500;color:#f0ebe3;line-height:1;margin-bottom:7px">{{ sp.v }}</div>
+                  <div style="font-size:9px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:#6b6158">{{ sp.label }}</div>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">
+              <span style="font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#6b6158;white-space:nowrap">Projected economics</span>
+              <div style="flex:1;border-top:1px solid #2a2724"></div>
+            </div>
+            <div style="border:1px solid #2a2724;border-radius:16px;overflow:hidden;margin-bottom:40px">
+              <sc-for list="{{ detail.econ }}" as="e" hint-placeholder-count="6">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;padding:15px 22px;border-bottom:1px solid #2a2724">
+                  <span style="font-size:13px;color:#a89e91">{{ e.label }}</span>
+                  <span style="font-family:'DM Mono',monospace;font-size:14px;font-weight:500;color:#f0ebe3;letter-spacing:-0.02em">{{ e.v }}</span>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:32px">
+              <div>
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">
+                  <span style="font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#6b6158;white-space:nowrap">Rehab scope</span>
+                  <div style="flex:1;border-top:1px solid #2a2724"></div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:12px">
+                  <sc-for list="{{ detail.scope }}" as="sc" hint-placeholder-count="6">
+                    <div style="display:flex;gap:10px;align-items:flex-start">
+                      <span style="width:5px;height:5px;border-radius:999px;background:#e8432d;margin-top:8px;flex-shrink:0"></span>
+                      <span style="font-size:14px;line-height:1.6;color:#a89e91">{{ sc.t }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+              <div>
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">
+                  <span style="font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#6b6158;white-space:nowrap">Timeline</span>
+                  <div style="flex:1;border-top:1px solid #2a2724"></div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:0">
+                  <sc-for list="{{ detail.timeline }}" as="t" hint-placeholder-count="6">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #2a2724">
+                      <span style="font-size:14px;color:#a89e91">{{ t.label }}</span>
+                      <span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ebe3">{{ t.v }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="position:sticky;top:92px">
+            <div style="background:#181614;border:1px solid #2a2724;border-radius:20px;overflow:hidden">
+              <div style="background: {{ detail.statusBg }};border-bottom:1px solid #2a2724;padding:14px 20px;display:flex;align-items:center;justify-content:space-between">
+                <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color: {{ detail.statusColor }}">
+                  <span style="width:8px;height:8px;border-radius:999px;animation:ssp-pulse 2s ease-in-out infinite;background: {{ detail.statusColor }}"></span>
+                  <span>{{ detail.status }}</span>
+                </div>
+                <span style="font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#6b6158">Live</span>
+              </div>
+              <div style="padding:24px">
+                <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6b6158;margin-bottom:8px">Capital required</div>
+                <div style="font-family:'DM Mono',monospace;font-size:38px;font-weight:500;color:#f0ebe3;line-height:1;letter-spacing:-0.02em;margin-bottom:22px">{{ detail.capital }}</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#2a2724;border-radius:10px;overflow:hidden;margin-bottom:22px">
+                  <div style="background:#201e1b;padding:12px 14px">
+                    <div style="font-family:'DM Mono',monospace;font-size:15px;font-weight:500;color:#22c55e;line-height:1;margin-bottom:6px">{{ detail.profitRange }}</div>
+                    <div style="font-size:8px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:#6b6158">Proj. Profit</div>
+                  </div>
+                  <div style="background:#201e1b;padding:12px 14px">
+                    <div style="font-family:'DM Mono',monospace;font-size:15px;font-weight:500;color:#f0ebe3;line-height:1;margin-bottom:6px">{{ detail.hold }}</div>
+                    <div style="font-size:8px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:#6b6158">Target Hold</div>
+                  </div>
+                </div>
+                <p style="font-size:13px;line-height:1.7;color:#a89e91;margin:0 0 20px;text-wrap:pretty">Profit splits 50/50 at closing. No management, acquisition, or asset management fees.</p>
+                <button type="button" onClick="{{ goQualify }}" data-testid="button-commit" style="width:100%;background:#e8432d;color:#fff;font-weight:600;font-size:15px;padding:15px;border:0;border-radius:12px;cursor:pointer">Request Full Underwriting →</button>
+                <p style="font-size:11px;line-height:1.6;color:#6b6158;margin:14px 0 0;text-wrap:pretty">Accredited investors only. Projections are estimates, not guarantees. Past results are not indicative of future performance.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+
+          </sc-for>
+        </div>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isDev }}" hint-placeholder-val="{{ true }}">
+  <div>
+    <section style="padding:72px 24px 48px">
+      <div style="max-width:1360px;margin:0 auto">
+        <p style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 18px">Development Arm</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:56px;align-items:end">
+          <h1 style="font-size:clamp(44px,5vw,66px);font-weight:700;letter-spacing:-0.03em;line-height:0.94;margin:0">Four townhouse<br />projects in the <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#e8432d">Smokies.</span></h1>
+          <p style="font-size:16px;line-height:1.75;color:rgba(13,12,11,0.62);margin:0;text-wrap:pretty">Ground-up construction in Gatlinburg and Sevier County, Tennessee, built with a licensed general contractor and financed through institutional construction facilities. This is not an offering. It is on the site because it is what makes our renovation schedules credible.</p>
+        </div>
+      </div>
+    </section>
+    <section style="padding:0 24px 72px">
+      <div style="max-width:1360px;margin:0 auto;position:relative;aspect-ratio:21/9;border-radius:24px;overflow:hidden;border:1px solid rgba(13,12,11,0.06);background:linear-gradient(135deg,#e6e0d6,#d2cabc);display:flex;align-items:center;justify-content:center">
+        <span style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Development photo — townhouse elevation</span>
+      </div>
+    </section>
+    <section style="padding:0 24px 88px">
+      <div style="max-width:1360px;margin:0 auto">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:22px">
+          <sc-for list="{{ devProjects }}" as="p" hint-placeholder-count="4">
+            <div style="background:#fff;border:1px solid rgba(13,12,11,0.06);border-radius:20px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.04)">
+              <div style="aspect-ratio:16/9;background:linear-gradient(135deg,#e6e0d6,#d5cec1);display:flex;align-items:center;justify-content:center">
+                <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Photo</span>
+              </div>
+              <div style="padding:24px">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:8px">
+                  <div style="font-size:19px;font-weight:700;letter-spacing:-0.01em">{{ p.name }}</div>
+                  <span style="font-size:9px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;padding:5px 10px;border-radius:5px;background:rgba(13,12,11,0.06);color:rgba(13,12,11,0.5);white-space:nowrap">{{ p.status }}</span>
+                </div>
+                <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.06em;color:rgba(13,12,11,0.42);margin-bottom:14px">{{ p.addr }}</div>
+                <p style="font-size:14px;line-height:1.7;color:rgba(13,12,11,0.62);margin:0;text-wrap:pretty">{{ p.detail }}</p>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <p style="font-size:12px;color:rgba(13,12,11,0.42);margin:24px 0 0;max-width:760px;text-wrap:pretty">The development line is financed by SSP and its construction lenders. It is not open to joint-venture investment and nothing on this page is an offer of a security.</p>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isSubmit }}" hint-placeholder-val="{{ true }}">
+  <div>
+    <section style="padding:72px 24px 96px">
+      <div style="max-width:1000px;margin:0 auto">
+        <p style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 18px">Agents · Wholesalers · Sellers</p>
+        <h1 style="font-size:clamp(40px,4.6vw,58px);font-weight:700;letter-spacing:-0.03em;line-height:0.96;margin:0 0 20px">Bring us a <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#e8432d">property.</span></h1>
+        <p style="font-size:16px;line-height:1.75;color:rgba(13,12,11,0.62);margin:0 0 40px;max-width:640px;text-wrap:pretty">We buy distressed single-family homes in any condition, cash, in fifteen states. Occupied, fire-damaged, deferred maintenance, title issues — send it. We underwrite same day and answer within one business day.</p>
+        <sc-if value="{{ notSentSubmit }}" hint-placeholder-val="{{ true }}">
+          <form onSubmit="{{ sendSubmit }}" style="background:#fff;border:1px solid rgba(13,12,11,0.06);border-radius:20px;padding:32px;box-shadow:0 2px 8px rgba(0,0,0,0.04);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:18px">
+            <div style="grid-column:span 2;display:flex;flex-direction:column;gap:7px;min-width:0">
+              <label style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Property address</label>
+              <input required="" data-testid="input-address" placeholder="1428 Sycamore Ave, Macon, GA 31204" style="background:#f7f4ef;border:1px solid rgba(13,12,11,0.10);border-radius:12px;padding:13px 15px;font-size:14px;color:#0d0c0b;outline:none" />
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px;min-width:0">
+              <label style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">County</label>
+              <input data-testid="input-county" placeholder="Bibb" style="background:#f7f4ef;border:1px solid rgba(13,12,11,0.10);border-radius:12px;padding:13px 15px;font-size:14px;color:#0d0c0b;outline:none" />
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px;min-width:0">
+              <label style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Asking price</label>
+              <input data-testid="input-price" placeholder="$78,000" style="background:#f7f4ef;border:1px solid rgba(13,12,11,0.10);border-radius:12px;padding:13px 15px;font-size:14px;color:#0d0c0b;outline:none" />
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px;min-width:0">
+              <label style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Condition</label>
+              <select data-testid="select-condition" style="background:#f7f4ef;border:1px solid rgba(13,12,11,0.10);border-radius:12px;padding:13px 15px;font-size:14px;color:#0d0c0b;outline:none">
+                <option>Light cosmetic</option>
+                <option>Full renovation</option>
+                <option>Major structural</option>
+                <option>Unknown</option>
+              </select>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px;min-width:0">
+              <label style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Occupancy</label>
+              <select data-testid="select-occupancy" style="background:#f7f4ef;border:1px solid rgba(13,12,11,0.10);border-radius:12px;padding:13px 15px;font-size:14px;color:#0d0c0b;outline:none">
+                <option>Vacant</option>
+                <option>Owner-occupied</option>
+                <option>Tenant-occupied</option>
+              </select>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px;min-width:0">
+              <label style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Your name</label>
+              <input required="" data-testid="input-name" placeholder="Full name" style="background:#f7f4ef;border:1px solid rgba(13,12,11,0.10);border-radius:12px;padding:13px 15px;font-size:14px;color:#0d0c0b;outline:none" />
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px;min-width:0">
+              <label style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Phone or email</label>
+              <input required="" data-testid="input-contact" placeholder="you@example.com" style="background:#f7f4ef;border:1px solid rgba(13,12,11,0.10);border-radius:12px;padding:13px 15px;font-size:14px;color:#0d0c0b;outline:none" />
+            </div>
+            <div style="grid-column:span 2;display:flex;flex-direction:column;gap:7px;min-width:0">
+              <label style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Notes and photo links</label>
+              <textarea data-testid="input-notes" rows="3" placeholder="Anything we should know. Paste a photo link or MLS number." style="background:#f7f4ef;border:1px solid rgba(13,12,11,0.10);border-radius:12px;padding:13px 15px;font-size:14px;color:#0d0c0b;outline:none;resize:vertical"></textarea>
+            </div>
+            <div style="grid-column:span 2;display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+              <button type="submit" data-testid="button-submit-deal" style="background:#0d0c0b;color:#fff;font-weight:600;font-size:14px;padding:14px 28px;border:0;border-radius:12px;cursor:pointer">Submit Property →</button>
+              <span style="font-size:12px;color:rgba(13,12,11,0.42)">We respond within one business day.</span>
+            </div>
+          </form>
+        </sc-if>
+        <sc-if value="{{ sentSubmit }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#fff;border:1px solid rgba(13,12,11,0.06);border-radius:20px;padding:44px;box-shadow:0 2px 8px rgba(0,0,0,0.04)">
+            <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#16a34a;margin-bottom:14px">Received</div>
+            <h2 style="font-size:28px;font-weight:700;letter-spacing:-0.02em;margin:0 0 12px">We have the property.</h2>
+            <p style="font-size:15px;line-height:1.75;color:rgba(13,12,11,0.62);margin:0;max-width:520px;text-wrap:pretty">Acquisitions will underwrite it and come back to you within one business day with a number or a pass. Either way, you get an answer.</p>
+          </div>
+        </sc-if>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isQualify }}" hint-placeholder-val="{{ true }}">
+  <div>
+    <section style="padding:72px 24px 96px">
+      <div style="max-width:1160px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:56px;align-items:start">
+        <div>
+          <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(232,67,45,0.06);border:1px solid rgba(232,67,45,0.16);border-radius:999px;padding:6px 14px;margin-bottom:24px">
+            <span style="width:6px;height:6px;background:#e8432d;border-radius:999px;animation:ssp-pulse 2s ease-in-out infinite"></span>
+            <span style="font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:#e8432d">Accredited Investors Only</span>
+          </div>
+          <h1 style="font-size:clamp(38px,4.2vw,54px);font-weight:700;letter-spacing:-0.03em;line-height:0.98;margin:0 0 20px">Request <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#e8432d">access.</span></h1>
+          <p style="font-size:16px;line-height:1.75;color:rgba(13,12,11,0.62);margin:0 0 28px;text-wrap:pretty">Verified investors see full underwriting on every open deal: purchase price, line-item rehab budget, comparable sales, contractor bids, timeline, and exit math. Two minutes now, an answer within one business day.</p>
+          <div style="border-top:1px solid rgba(13,12,11,0.10);padding-top:22px;display:flex;flex-direction:column;gap:14px">
+            <div style="font-size:14px;line-height:1.7;color:rgba(13,12,11,0.62)">No auto-approval. We read every request.</div>
+            <div style="font-size:14px;line-height:1.7;color:rgba(13,12,11,0.62)">No obligation, and no deal access until we speak.</div>
+            <div style="font-size:14px;line-height:1.7;color:rgba(13,12,11,0.62)">We never publish investor names.</div>
+          </div>
+        </div>
+        <div>
+          <sc-if value="{{ notSentQualify }}" hint-placeholder-val="{{ true }}">
+            <form onSubmit="{{ sendQualify }}" style="background:#fff;border:1px solid rgba(13,12,11,0.06);border-radius:20px;padding:32px;box-shadow:0 2px 8px rgba(0,0,0,0.04);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:18px">
+              <div style="display:flex;flex-direction:column;gap:7px;min-width:0">
+                <label style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Name</label>
+                <input required="" data-testid="input-q-name" placeholder="Full name" style="background:#f7f4ef;border:1px solid rgba(13,12,11,0.10);border-radius:12px;padding:13px 15px;font-size:14px;color:#0d0c0b;outline:none" />
+              </div>
+              <div style="display:flex;flex-direction:column;gap:7px;min-width:0">
+                <label style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Email</label>
+                <input required="" type="email" data-testid="input-q-email" placeholder="you@example.com" style="background:#f7f4ef;border:1px solid rgba(13,12,11,0.10);border-radius:12px;padding:13px 15px;font-size:14px;color:#0d0c0b;outline:none" />
+              </div>
+              <div style="display:flex;flex-direction:column;gap:7px;min-width:0">
+                <label style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Phone</label>
+                <input data-testid="input-q-phone" placeholder="(478) 555-0142" style="background:#f7f4ef;border:1px solid rgba(13,12,11,0.10);border-radius:12px;padding:13px 15px;font-size:14px;color:#0d0c0b;outline:none" />
+              </div>
+              <div style="display:flex;flex-direction:column;gap:7px;min-width:0">
+                <label style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Typical check size</label>
+                <select data-testid="select-check-size" style="background:#f7f4ef;border:1px solid rgba(13,12,11,0.10);border-radius:12px;padding:13px 15px;font-size:14px;color:#0d0c0b;outline:none">
+                  <option>Under $50,000</option>
+                  <option>$50,000 – $100,000</option>
+                  <option>$100,000 – $250,000</option>
+                  <option>Over $250,000</option>
+                  <option>Depends on the deal</option>
+                </select>
+              </div>
+              <div style="grid-column:span 2;display:flex;flex-direction:column;gap:7px;min-width:0">
+                <label style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Accreditation basis</label>
+                <select required="" data-testid="select-accreditation" style="background:#f7f4ef;border:1px solid rgba(13,12,11,0.10);border-radius:12px;padding:13px 15px;font-size:14px;color:#0d0c0b;outline:none">
+                  <option>Income: over $200k individually for the last two years</option>
+                  <option>Income: over $300k jointly for the last two years</option>
+                  <option>Net worth over $1M, excluding primary residence</option>
+                  <option>Series 7, 65, or 82 license holder</option>
+                  <option>Entity with over $5M in assets</option>
+                  <option>Not sure — I'd like to discuss it</option>
+                </select>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:7px;min-width:0">
+                <label style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Timeline</label>
+                <select data-testid="select-timeline" style="background:#f7f4ef;border:1px solid rgba(13,12,11,0.10);border-radius:12px;padding:13px 15px;font-size:14px;color:#0d0c0b;outline:none">
+                  <option>Ready now</option>
+                  <option>Next 30 days</option>
+                  <option>Next quarter</option>
+                  <option>Just watching for now</option>
+                </select>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:7px;min-width:0">
+                <label style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">How did you hear about us?</label>
+                <input data-testid="input-referral" placeholder="Referral, search, event" style="background:#f7f4ef;border:1px solid rgba(13,12,11,0.10);border-radius:12px;padding:13px 15px;font-size:14px;color:#0d0c0b;outline:none" />
+              </div>
+              <div style="grid-column:span 2;display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+                <button type="submit" data-testid="button-submit-qualify" style="background:#0d0c0b;color:#fff;font-weight:600;font-size:14px;padding:14px 28px;border:0;border-radius:12px;cursor:pointer">Request Access →</button>
+                <span style="font-size:12px;color:rgba(13,12,11,0.42)">We respond within one business day.</span>
+              </div>
+              <p style="grid-column:span 2;font-size:11px;line-height:1.7;color:rgba(13,12,11,0.42);margin:0;text-wrap:pretty">This is not an offer to sell or a solicitation of an offer to buy any security. Investment opportunities are available to verified accredited investors only. Past results are not indicative of future performance; real estate investment involves risk, including loss of principal.</p>
+            </form>
+          </sc-if>
+          <sc-if value="{{ sentQualify }}" hint-placeholder-val="{{ false }}">
+            <div style="background:#fff;border:1px solid rgba(13,12,11,0.06);border-radius:20px;padding:44px;box-shadow:0 2px 8px rgba(0,0,0,0.04)">
+              <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#16a34a;margin-bottom:14px">Request received</div>
+              <h2 style="font-size:28px;font-weight:700;letter-spacing:-0.02em;margin:0 0 12px">We'll be in touch tomorrow.</h2>
+              <p style="font-size:15px;line-height:1.75;color:rgba(13,12,11,0.62);margin:0 0 22px;max-width:520px;text-wrap:pretty">Someone reads every request personally. Expect a reply within one business day to verify accreditation and talk through what kind of deal fits. Access to the portal follows that conversation.</p>
+              <button type="button" onClick="{{ goTrack }}" data-testid="button-read-track-record" style="background:transparent;color:#0d0c0b;font-size:13px;font-weight:600;border:1px solid rgba(13,12,11,0.12);padding:11px 20px;border-radius:999px;cursor:pointer">Read the track record while you wait →</button>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isContact }}" hint-placeholder-val="{{ true }}">
+  <div>
+    <section style="padding:72px 24px 96px">
+      <div style="max-width:1160px;margin:0 auto">
+        <p style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 18px">Contact</p>
+        <h1 style="font-size:clamp(40px,4.6vw,58px);font-weight:700;letter-spacing:-0.03em;line-height:0.96;margin:0 0 40px">Talk to a <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#e8432d">person.</span></h1>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:1px;background:rgba(13,12,11,0.10);border:1px solid rgba(13,12,11,0.10);border-radius:20px;overflow:hidden">
+          <div style="background:#f7f4ef;padding:32px 28px">
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42);margin-bottom:16px">Investors</div>
+            <p style="font-size:15px;line-height:1.75;color:rgba(13,12,11,0.62);margin:0 0 18px;text-wrap:pretty">Accreditation, open deals, and portal access.</p>
+            <button type="button" onClick="{{ goQualify }}" data-testid="button-contact-investors" style="background:#0d0c0b;color:#fff;font-weight:600;font-size:13px;padding:12px 22px;border:0;border-radius:12px;cursor:pointer">Request Access →</button>
+          </div>
+          <div style="background:#f7f4ef;padding:32px 28px">
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42);margin-bottom:16px">Agents & sellers</div>
+            <p style="font-size:15px;line-height:1.75;color:rgba(13,12,11,0.62);margin:0 0 18px;text-wrap:pretty">Have a property. Cash, any condition, fifteen states.</p>
+            <button type="button" onClick="{{ goSubmit }}" data-testid="button-contact-agents" style="background:transparent;color:#0d0c0b;font-weight:600;font-size:13px;padding:12px 22px;border:1px solid rgba(13,12,11,0.12);border-radius:12px;cursor:pointer">Submit a Deal →</button>
+          </div>
+          <div style="background:#f7f4ef;padding:32px 28px">
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42);margin-bottom:16px">Lenders & partners</div>
+            <p style="font-size:15px;line-height:1.75;color:rgba(13,12,11,0.62);margin:0 0 18px;text-wrap:pretty">Deal-level records, volume, and loss experience on request.</p>
+            <button type="button" onClick="{{ goTrack }}" data-testid="button-contact-lenders" style="background:transparent;color:#0d0c0b;font-weight:600;font-size:13px;padding:12px 22px;border:1px solid rgba(13,12,11,0.12);border-radius:12px;cursor:pointer">Track Record →</button>
+          </div>
+        </div>
+        <div style="margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:56px">
+          <div>
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42);margin-bottom:14px">Office</div>
+            <p style="font-size:16px;line-height:1.8;color:rgba(13,12,11,0.62);margin:0;text-wrap:pretty">Southern Specialty Properties, LLC<br />Dacula, Georgia<br /><span style="font-family:'DM Mono',monospace;font-size:14px">dustin@sspiproperties.com</span></p>
+            <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42);margin:18px 0 0">(770) 480-8675 · 3611 Braselton Hwy, Ste 203, Dacula, GA 30019</p>
+          </div>
+          <div>
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42);margin-bottom:14px">Legal</div>
+            <p style="font-size:14px;line-height:1.8;color:rgba(13,12,11,0.62);margin:0;text-wrap:pretty">Southern Specialty Properties, LLC is a Georgia limited liability company. Nothing on this site is an offer to sell or a solicitation of an offer to buy any security. Investment opportunities are available to verified accredited investors only. Past results are not indicative of future performance. Real estate investment involves risk, including loss of principal.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+
+  <footer style="background:#0f0e0d;padding:64px 24px 40px">
+    <div style="max-width:1360px;margin:0 auto">
+      <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid #2a2724">
+        <div>
+          <div style="display:flex;align-items:baseline;gap:1px;margin-bottom:18px">
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:17px;color:#e8432d;line-height:1">[</span>
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:0.08em;color:#f0ebe3;line-height:1;padding:0 2px">SSP DEAL FLOW</span>
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:17px;color:#e8432d;line-height:1">]</span>
+          </div>
+          <p style="font-size:14px;line-height:1.7;color:#a89e91;margin:0 0 18px;max-width:340px;text-wrap:pretty">A division of Southern Specialty Properties, LLC. National foreclosure acquisition and renovation. Deal-by-deal joint ventures with accredited investors.</p>
+          <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#6b6158;margin:0">Georgia LLC · Est. 2019</p>
+        </div>
+        <sc-for list="{{ footerCols }}" as="col" hint-placeholder-count="3">
+          <div>
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#6b6158;margin-bottom:18px">{{ col.title }}</div>
+            <div style="display:flex;flex-direction:column;gap:11px;align-items:flex-start">
+              <sc-for list="{{ col.links }}" as="l" hint-placeholder-count="4">
+                <span role="button" tabindex="0" onClick="{{ l.go }}" style="font-size:14px;color:#a89e91;cursor:pointer">{{ l.label }}</span>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="padding-top:28px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap">
+        <p style="font-size:12px;line-height:1.7;color:#6b6158;margin:0;max-width:720px;text-wrap:pretty">Past results are not indicative of future performance. Real estate investment involves risk, including loss of principal. Nothing on this site is an offer to sell or a solicitation of an offer to buy any security. Investment opportunities are available to verified accredited investors only.</p>
+        <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#6b6158;margin:0;white-space:nowrap">© 2026 Southern Specialty Properties</p>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;heroHeadline&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;outright&quot;,&quot;spread&quot;,&quot;coverage&quot;],&quot;default&quot;:&quot;outright&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Home hero&quot;},&quot;showDevBand&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Home hero&quot;}}">
+class Component extends DCLogic {
+  state = { page: "home", deal: null, trState: "All", trOutcome: "All", trStructure: "All", trSource: "All", trSort: "newest", faq: null };
+
+  go(page) { return () => { this.setState({ page: page, deal: null }); window.scrollTo(0, 0); }; }
+
+  rng(seed) { let a = seed >>> 0; return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+  usd(n) { const s = Math.round(Math.abs(n)).toLocaleString("en-US"); return (n < 0 ? "-$" : "$") + s; }
+  compact(n) { const a = Math.abs(n); const sign = n < 0 ? "-" : ""; if (a >= 1000000) return sign + "$" + (a / 1000000).toFixed(2).replace(/\.?0+$/, "") + "M"; if (a >= 1000) return sign + "$" + Math.round(a / 1000) + "k"; return sign + "$" + Math.round(a); }
+  pct(n) { return (n * 100).toFixed(1) + "%"; }
+  dt(d) { return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); }
+
+  geo() {
+    return [
+      ["GA", "Georgia", ["Macon", "Columbus", "Augusta", "Albany", "Warner Robins", "Rome", "Valdosta", "Griffin"]],
+      ["TN", "Tennessee", ["Chattanooga", "Knoxville", "Memphis", "Sevierville", "Cleveland"]],
+      ["AL", "Alabama", ["Birmingham", "Montgomery", "Huntsville", "Dothan"]],
+      ["SC", "South Carolina", ["Columbia", "Greenville", "Florence", "Sumter"]],
+      ["NC", "North Carolina", ["Fayetteville", "Greensboro", "Charlotte", "Rocky Mount"]],
+      ["FL", "Florida", ["Jacksonville", "Ocala", "Palm Bay", "Pensacola"]],
+      ["TX", "Texas", ["Houston", "San Antonio", "Beaumont", "Killeen"]],
+      ["AZ", "Arizona", ["Phoenix", "Tucson", "Casa Grande", "Yuma"]],
+      ["OH", "Ohio", ["Columbus", "Dayton", "Toledo", "Akron"]],
+      ["IN", "Indiana", ["Indianapolis", "Fort Wayne", "Muncie"]],
+      ["MO", "Missouri", ["Kansas City", "Springfield", "St. Louis"]],
+      ["MS", "Mississippi", ["Jackson", "Gulfport", "Hattiesburg"]],
+      ["KY", "Kentucky", ["Louisville", "Lexington", "Bowling Green"]],
+      ["OK", "Oklahoma", ["Tulsa", "Oklahoma City", "Lawton"]],
+      ["MI", "Michigan", ["Detroit", "Flint", "Saginaw"]]
+    ];
+  }
+
+  build() {
+    if (this._deals) return this._deals;
+    const r = this.rng(20260818);
+    const geo = this.geo();
+    const streets = ["Pine", "Magnolia", "Ridgeview", "Elm", "Sycamore", "Chestnut", "Laurel", "Hawthorne", "Cypress", "Dogwood", "Poplar", "Beechwood", "Willow", "Cedar Grove", "Birchfield", "Old Mill", "Fairview", "Stonebridge", "Summit", "Hickory"];
+    const suffix = ["St", "Ave", "Dr", "Ln", "Rd", "Ct", "Way", "Ter"];
+    const n = 80;
+    const lossSet = { 6: 1, 13: 1, 24: 1, 33: 1, 47: 1, 58: 1, 70: 1 };
+    const rows = [];
+    for (let i = 0; i < n; i++) {
+      const gi = Math.min(geo.length - 1, Math.floor(Math.pow(r(), 1.7) * geo.length));
+      const g = geo[gi];
+      const city = g[2][Math.floor(r() * g[2].length)];
+      const address = (100 + Math.floor(r() * 8900)) + " " + streets[Math.floor(r() * streets.length)] + " " + suffix[Math.floor(r() * suffix.length)];
+      const allInRaw = 46000 + Math.pow(r(), 1.35) * 215000;
+      const held = Math.round(45 + Math.pow(r(), 2.3) * 215);
+      const su = r();
+      const source = su < 0.9 ? "HUD" : (su < 0.96 ? "REO" : "Auction");
+      const isLoss = !!lossSet[i];
+      let roi;
+      if (isLoss) roi = -(0.08 + r() * 0.34);
+      else if (i === 51) roi = 6.15;
+      else roi = 0.30 + Math.pow(r(), 1.9) * 3.0;
+      let cashFrac = 0.14 + r() * 0.15;
+      const days = Math.floor(r() * 1290);
+      const sold = new Date(2023, 0, 12 + days);
+      rows.push({ i: i, st: g[0], stName: g[1], city: city, address: address, allInRaw: allInRaw, held: held, source: source, isLoss: isLoss, roi: roi, cashFrac: cashFrac, sold: sold, purchFrac: 0.70 + r() * 0.16 });
+    }
+    const sumAll = rows.reduce(function (a, d) { return a + d.allInRaw; }, 0);
+    const kAll = 8491797 / sumAll;
+    rows.forEach(function (d) { d.allIn = d.allInRaw * kAll; });
+    const sumProfit = rows.reduce(function (a, d) { return a + d.allIn * d.cashFrac * d.roi; }, 0);
+    const kCash = 2050629 / sumProfit;
+    rows.forEach(function (d) {
+      d.cashFrac = d.cashFrac * kCash;
+      d.cash = d.allIn * d.cashFrac;
+      d.profit = d.cash * d.roi;
+      d.purchase = d.allIn * d.purchFrac;
+      d.rehab = d.allIn - d.purchase;
+      d.sale = d.allIn + d.profit;
+    });
+    const jv = {};
+    const r2 = this.rng(77);
+    let picked = 0;
+    while (picked < 40) { const k = Math.floor(r2() * n); if (!jv[k]) { jv[k] = 1; picked++; } }
+    rows.forEach(function (d) { d.structure = jv[d.i] ? "JV" : (d.cashFrac > 0.19 ? "Cash" : "Financed"); });
+    rows.sort(function (a, b) { return b.sold - a.sold; });
+    this._deals = rows;
+    return rows;
+  }
+
+  live() {
+    return [
+      { slug: "macon-ga-1", address: "1428 Sycamore Ave", city: "Macon", st: "GA", status: "OPEN", profitLo: 38000, profitHi: 52000, capital: 96000, hold: "90d", beds: 3, baths: 2, sqft: 1480, year: 1972, purchase: 74500, rehab: 41200, arv: 189000, source: "HUD" },
+      { slug: "chattanooga-tn-1", address: "3307 Laurel St", city: "Chattanooga", st: "TN", status: "OPEN", profitLo: 44000, profitHi: 61000, capital: 128000, hold: "105d", beds: 4, baths: 2, sqft: 1810, year: 1965, purchase: 108000, rehab: 56500, arv: 268000, source: "HUD" },
+      { slug: "columbia-sc-1", address: "812 Hawthorne Dr", city: "Columbia", st: "SC", status: "COMMITTED", profitLo: 31000, profitHi: 40000, capital: 82000, hold: "85d", beds: 3, baths: 1.5, sqft: 1290, year: 1978, purchase: 66000, rehab: 34800, arv: 158000, source: "REO" },
+      { slug: "birmingham-al-1", address: "5140 Dogwood Ln", city: "Birmingham", st: "AL", status: "OPEN", profitLo: 27000, profitHi: 36000, capital: 71000, hold: "80d", beds: 3, baths: 2, sqft: 1350, year: 1969, purchase: 58500, rehab: 29400, arv: 142000, source: "HUD" },
+      { slug: "jacksonville-fl-1", address: "2276 Cypress Ct", city: "Jacksonville", st: "FL", status: "FUNDED", profitLo: 52000, profitHi: 70000, capital: 149000, hold: "120d", beds: 4, baths: 3, sqft: 2040, year: 1988, purchase: 141000, rehab: 62000, arv: 328000, source: "Auction" },
+      { slug: "tulsa-ok-1", address: "907 Beechwood Way", city: "Tulsa", st: "OK", status: "OPEN", profitLo: 29000, profitHi: 38000, capital: 76000, hold: "95d", beds: 3, baths: 2, sqft: 1420, year: 1974, purchase: 63000, rehab: 31500, arv: 151000, source: "HUD" }
+    ];
+  }
+
+  renderVals() {
+    const self = this;
+    const page = this.state.page;
+    const nav = [
+      ["The Fund", "invest"], ["Track Record", "track"],
+      ["About", "about"], ["Development", "development"], ["Submit a Deal", "submit"], ["Contact", "contact"]
+    ];
+    const navItems = nav.map(function (x) {
+      return { label: x[0], go: self.go(x[1]), color: page === x[1] ? "#e8432d" : "rgba(13,12,11,0.62)" };
+    });
+
+    const geo = this.geo();
+    const tickerStates = geo.concat(geo).map(function (g, i) { return { key: i, name: g[1] }; });
+
+    const featured = this.live().slice(0, 3).map(function (d) {
+      return {
+        key: d.slug, status: d.status === "OPEN" ? "Open · Needs Funding" : d.status,
+        address: d.address, cityState: d.city + ", " + d.st,
+        profit: self.compact(d.profitLo) + "–" + self.compact(d.profitHi),
+        capital: self.compact(d.capital), hold: d.hold,
+        open: function () { self.setState({ page: "detail", deal: d.slug }); window.scrollTo(0, 0); }
+      };
+    });
+
+    const steps = [
+      { key: 1, n: "01", title: "You verify", body: "Rule 506(c) requires third-party accredited verification for every subscriber. Self-directed IRA capital is accepted." },
+      { key: 2, n: "02", title: "You read the papers", body: "Note, security, and subscription documents prepared by securities counsel, with the PPM's complete terms and risk factors." },
+      { key: 3, n: "03", title: "Capital is called", body: "Tranche closings gated to acquisition pace. We call capital when there are houses to buy, not before." },
+      { key: 4, n: "04", title: "Coupon and reporting", body: "12% per annum paid on schedule, a quarterly deal-level portfolio tape, and annual reviewed financial statements." }
+    ];
+
+    const mr = function (label, value, opts) {
+      opts = opts || {};
+      return { key: label, label: label, value: value, bg: opts.bg || "transparent", labelColor: opts.strong ? "#f0ebe3" : "#a89e91", valueColor: opts.color || "#f0ebe3" };
+    };
+    const mathRows = [
+      mr("Cash invested across 80 deals", "$14.93M"),
+      mr("Zero-carry net profit", "$2.37M"),
+      mr("Cash-on-cash per deal cycle", "15.9%", { strong: true }),
+      mr("Capital-weighted hold", "93d"),
+      mr("Annual capital turns", "3.9×"),
+      mr("Annualized on deployed cash", "≈60%", { color: "#22c55e", strong: true }),
+      mr("Note coupon, per annum", "12.0%", { bg: "rgba(232,67,45,0.10)", color: "#e8432d", strong: true })
+    ];
+
+    const footerCols = [
+      { key: "c1", title: "Invest", links: [{ key: 1, label: "The Fund", go: this.go("invest") }, { key: 2, label: "Track Record", go: this.go("track") }, { key: 3, label: "Current Inventory", go: this.go("properties") }, { key: 5, label: "Request the Overview", go: this.go("qualify") }] },
+      { key: "c2", title: "Company", links: [{ key: 1, label: "About SSP", go: this.go("about") }, { key: 2, label: "Development", go: this.go("development") }, { key: 3, label: "Contact", go: this.go("contact") }] },
+      { key: "c3", title: "Partners", links: [{ key: 1, label: "Submit a Deal", go: this.go("submit") }, { key: 2, label: "Privacy Policy", go: this.go("contact") }, { key: 3, label: "Terms", go: this.go("contact") }] }
+    ];
+
+    const P = function (key, t) { return { key: key, t: t }; };
+    const aboutSections = [
+      { key: "a1", n: "01", label: "What we do", title: "Buy the house nobody else can close on.", paras: [P(1, "Southern Specialty Properties is a Georgia-based real estate operating company. We acquire distressed single-family homes, renovate them to retail condition, and sell them to owner-occupants. That is the whole business."), P(2, "The operating company is not a fund; it buys and sells houses. SSP Capital Fund I, LLC is a separate single-purpose entity that finances that inventory with secured notes, and its noteholders are creditors rather than partners in any individual property. We put our own capital into every acquisition and bring in a joint-venture partner on the deals where additional equity makes sense."), P(3, "Eighty deals have closed and eighty are in the pipeline today, out of one hundred sixty tracked lifetime across fifteen states.")], quote: "Three months, not three years. The hold period is the product." },
+      { key: "a2", n: "02", label: "How we source", title: "HUD homes, on the day they post.", paras: [P(1, "When HUD forecloses on an FHA-insured mortgage, the property is listed on a bidding platform with a defined timeline: an owner-occupant priority window first, then an investor window. Bids are sealed. Price matters, but so does certainty — HUD does not want a buyer who needs financing contingencies and forty-five days."), P(2, "We monitor new listings nationally the day they post, run a first-pass underwrite within hours, and bid with proof of funds. Speed and cash certainty are the edge. Roughly 90% of our closed deals originated as HUD homes; the balance came from bank REO desks and trustee auctions.")] },
+      { key: "a3", n: "03", label: "How we underwrite", title: "The walk-away number comes first.", paras: [P(1, "Every property gets three numbers before it gets a bid: the comparable sale price for a renovated home on that street, a line-item renovation scope priced against our cost codes, and the all-in cost including closing, carry, and selling expenses. The maximum bid falls out of the arithmetic."), P(2, "Most properties we underwrite, we pass on. One hundred sixty deals have gone through the model to produce eighty closings. The discipline is in the bids we do not place.")], quote: "We publish the seven deals that lost money. A track record without losses is a track record you have not seen all of." },
+      { key: "a4", n: "04", label: "How we renovate", title: "A scope, a schedule, and a bench of contractors.", paras: [P(1, "Renovations run against a fixed written scope with line-item pricing, not a time-and-materials handshake. We maintain a general contractor bench in each active market, walk the property on day one, and hold draws against completed work."), P(2, "Median hold across all closed deals is 86 days; capital-weighted, 93. That number is a renovation-management number more than an acquisition number.")] },
+      { key: "a5", n: "05", label: "How we finance", title: "Our capital, institutional debt, and one partner per deal.", paras: [P(1, "Each deal is capitalized three ways: SSP equity, an institutional lender, and — when the equity gap warrants it — a joint-venture investor. We hold financing relationships with Kiavi for acquisition and rehab debt and Groundfloor for construction."), P(2, "Investor capital is committed deal by deal. Forty of the eighty closed deals were JV structures, producing $1.01M in net profit split with partners at sale. No management fee, no acquisition fee, no asset management fee, no promote. We make money when the partner makes money.")] }
+    ];
+    const dontDo = [
+      { key: 1, t: "We do not hold long-term rentals for investors." },
+      { key: 2, t: "We do not pool equity or take discretion over your capital." },
+      { key: 3, t: "We do not wholesale contracts to strangers." },
+      { key: 4, t: "We do not promise returns beyond a note's contractual coupon." },
+      { key: 5, t: "We do not charge fees of any kind on JV capital." },
+      { key: 6, t: "We do not name our investors publicly." }
+    ];
+    const stateGrid = geo.map(function (g, i) { return { key: i, code: g[0], name: g[1] }; });
+    const leadership = [
+      { key: 1, name: "Dustin Cole", role: "Owner", body: "Founder and signatory on all company transactions. Sets acquisition strategy, manages capital relationships, and personally guarantees the notes." },
+      { key: 2, name: "Travis Vickers", role: "Managing Partner, Operations", body: "Runs day-to-day operations, underwriting analytics, and the operations platform behind every figure the Fund publishes." },
+      { key: 3, name: "Construction", role: "Renovation management", body: "Scope, contractor bench, draw schedules, and delivery in every active market." }
+    ];
+
+    const deals = this.build();
+    const s = this.state;
+    let filtered = deals.filter(function (d) {
+      if (s.trState !== "All" && d.st !== s.trState) return false;
+      if (s.trSource !== "All" && d.source !== s.trSource) return false;
+      if (s.trStructure !== "All" && d.structure !== s.trStructure) return false;
+      if (s.trOutcome === "Profitable" && d.isLoss) return false;
+      if (s.trOutcome === "Losses" && !d.isLoss) return false;
+      return true;
+    });
+    const sortFns = {
+      newest: function (a, b) { return b.sold - a.sold; },
+      oldest: function (a, b) { return a.sold - b.sold; },
+      roiHigh: function (a, b) { return b.roi - a.roi; },
+      roiLow: function (a, b) { return a.roi - b.roi; },
+      profitHigh: function (a, b) { return b.profit - a.profit; },
+      holdLow: function (a, b) { return a.held - b.held; }
+    };
+    filtered = filtered.slice().sort(sortFns[s.trSort] || sortFns.newest);
+    const trRows = filtered.map(function (d) {
+      return {
+        key: d.i, address: d.address, cityState: d.city + ", " + d.st,
+        purchase: self.usd(d.purchase), allIn: self.usd(d.allIn), sale: self.usd(d.sale),
+        profit: self.usd(d.profit), roi: self.pct(d.roi), held: d.held + "d",
+        sold: self.dt(d.sold), source: d.source, structure: d.structure,
+        profitColor: d.isLoss ? "#e8432d" : "#16a34a",
+        badgeBg: d.structure === "JV" ? "rgba(59,130,246,0.10)" : (d.structure === "Cash" ? "rgba(245,158,11,0.12)" : "rgba(13,12,11,0.06)"),
+        badgeColor: d.structure === "JV" ? "#2563eb" : (d.structure === "Cash" ? "#b45309" : "rgba(13,12,11,0.5)")
+      };
+    });
+    const stateOpts = ["All"].concat(geo.map(function (g) { return g[0]; })).map(function (v) { return { key: v, v: v, label: v === "All" ? "All states" : v }; });
+    const mk = function (arr) { return arr.map(function (v) { return { key: v[0], v: v[0], label: v[1] }; }); };
+    const outcomeOpts = mk([["All", "All outcomes"], ["Profitable", "Profitable only"], ["Losses", "Losses only"]]);
+    const sourceOpts = mk([["All", "All sources"], ["HUD", "HUD"], ["REO", "Bank REO"], ["Auction", "Auction"]]);
+    const structureOpts = mk([["All", "All structures"], ["JV", "JV"], ["Financed", "Financed"], ["Cash", "Cash"]]);
+    const sortOpts = mk([["newest", "Newest first"], ["oldest", "Oldest first"], ["roiHigh", "Highest ROI"], ["roiLow", "Lowest ROI"], ["profitHigh", "Largest profit"], ["holdLow", "Shortest hold"]]);
+    const setF = function (k) { return function (e) { const o = {}; o[k] = e.target.value; self.setState(o); }; };
+    const downloadCsv = function () {
+      const head = "address,city,state,source,structure,purchase,all_in,sale,net_profit,roi,days_held,sold_date\n";
+      const body = deals.map(function (d) {
+        return [d.address, d.city, d.st, d.source, d.structure, Math.round(d.purchase), Math.round(d.allIn), Math.round(d.sale), Math.round(d.profit), (d.roi * 100).toFixed(1), d.held, d.sold.toISOString().slice(0, 10)].join(",");
+      }).join("\n");
+      const blob = new Blob([head + body], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "ssp-track-record-2026-08-18.csv";
+      a.click();
+    };
+
+    const statusColor = { OPEN: ["#22c55e", "rgba(34,197,94,0.10)"], COMMITTED: ["#3b82f6", "rgba(59,130,246,0.10)"], FUNDED: ["#3b82f6", "rgba(59,130,246,0.10)"], SOLD: ["#f59e0b", "rgba(245,158,11,0.12)"] };
+    const marketDeals = this.live().map(function (d) {
+      const c = statusColor[d.status];
+      return {
+        key: d.slug, address: d.address, cityState: d.city + ", " + d.st, status: d.status,
+        statusColor: c[0], statusBg: c[1],
+        profit: self.compact(d.profitLo) + "–" + self.compact(d.profitHi),
+        capital: self.compact(d.capital), hold: d.hold, source: d.source,
+        open: function () { self.setState({ page: "detail", deal: d.slug }); window.scrollTo(0, 0); }
+      };
+    });
+    const dRaw = this.live().filter(function (d) { return d.slug === s.deal; })[0] || this.live()[0];
+    const dc = statusColor[dRaw.status];
+    const detail = {
+      address: dRaw.address, cityState: dRaw.city + ", " + dRaw.st, status: dRaw.status,
+      statusColor: dc[0], statusBg: dc[1],
+      capital: self.usd(dRaw.capital), profitRange: self.compact(dRaw.profitLo) + "–" + self.compact(dRaw.profitHi),
+      hold: dRaw.hold, source: dRaw.source,
+      specs: [
+        { key: 1, label: "Beds", v: String(dRaw.beds) }, { key: 2, label: "Baths", v: String(dRaw.baths) },
+        { key: 3, label: "Sq Ft", v: dRaw.sqft.toLocaleString("en-US") }, { key: 4, label: "Built", v: String(dRaw.year) },
+        { key: 5, label: "Source", v: dRaw.source }, { key: 6, label: "Target Hold", v: dRaw.hold }
+      ],
+      econ: [
+        { key: 1, label: "Purchase price", v: self.usd(dRaw.purchase) },
+        { key: 2, label: "Renovation budget", v: self.usd(dRaw.rehab) },
+        { key: 3, label: "Closing, carry & selling costs", v: self.usd(Math.round(dRaw.arv * 0.075)) },
+        { key: 4, label: "All-in cost", v: self.usd(dRaw.purchase + dRaw.rehab + Math.round(dRaw.arv * 0.075)) },
+        { key: 5, label: "Comparable sale range", v: self.usd(dRaw.arv * 0.94) + "–" + self.usd(dRaw.arv * 1.04) }
+      ],
+      scope: [
+        { key: 1, t: "Roof replacement and gutter run" }, { key: 2, t: "HVAC system, full replacement" },
+        { key: 3, t: "Kitchen: cabinets, counters, appliances" }, { key: 4, t: "Two full baths, gut and refit" },
+        { key: 5, t: "Flooring throughout, LVP and tile" }, { key: 6, t: "Paint, trim, fixtures, landscaping" }
+      ],
+      timeline: [
+        { key: 1, label: "Acquisition close", v: "Week 0" }, { key: 2, label: "Demo & rough trades", v: "Weeks 1–3" },
+        { key: 3, label: "Finishes & punch", v: "Weeks 4–7" }, { key: 4, label: "List", v: "Week 8" },
+        { key: 5, label: "Target close", v: "Week 13" }
+      ],
+      thumbs: [{ key: 1 }, { key: 2 }, { key: 3 }, { key: 4 }, { key: 5 }]
+    };
+
+    const faqs = [
+      { key: 1, q: "What is the minimum check size?", a: "It varies by deal. Equity gaps on our acquisitions have ranged from the mid five figures to roughly $150,000. We match partners to deals rather than setting a floor." },
+      { key: 2, q: "How long is my capital out?", a: "Median hold across eighty closed deals is 86 days; capital-weighted, it is 93. Capital returns at closing, not on a fund horizon." },
+      { key: 3, q: "What happens if a deal loses money?", a: "The loss is shared on the same terms as the profit. Seven of our eighty closed deals lost money. All seven are published in the track record with the amounts." },
+      { key: 4, q: "Who holds title?", a: "Title is held by a single-purpose entity for the property. The joint-venture agreement records the capital contribution, the split, and the distribution mechanics at sale." },
+      { key: 5, q: "How is the JV documented?", a: "A written joint-venture agreement per deal, executed before funds move, with the property, budget, and split named in the document. You receive the settlement statement at closing." },
+      { key: 6, q: "What if the house doesn't sell?", a: "We reprice, and if the market will not clear it, we hold and rent it while we work the exit. You are informed at each decision point. Nothing about the timeline is guaranteed." },
+      { key: 7, q: "How am I kept informed?", a: "Photo updates through renovation, notification at listing, and a copy of the closing statement. You can visit the property at any time." },
+      { key: 8, q: "How is this taxed?", a: "Distributions are reported to you and your accountant. We do not give tax advice — ask your CPA how a short-hold real estate joint venture is treated in your situation." }
+    ];
+    const toggleFaq = function (i) { return function () { self.setState({ faq: self.state.faq === i ? null : i }); }; };
+    const faqRows = faqs.map(function (f) {
+      return { key: f.key, q: f.q, a: f.a, open: s.faq === f.key, toggle: toggleFaq(f.key), sign: s.faq === f.key ? "–" : "+" };
+    });
+
+    const devProjects = [
+      { key: 1, name: "Baskin Creek Townhomes", addr: "215 Circle Dr, Gatlinburg, TN", detail: "Multi-building townhouse community. Licensed GC partner, institutional construction facility.", status: "Delivered" },
+      { key: 2, name: "812 Powder Mill", addr: "Powder Mill Rd, Sevier County, TN", detail: "Townhouse development in the Gatlinburg short-term rental corridor.", status: "In construction" },
+      { key: 3, name: "Franklin Ridge at the Glades", addr: "811 Franklin, Sevier County, TN", detail: "Largest of the four projects, carried on a dedicated construction facility.", status: "In construction" },
+      { key: 4, name: "The Hollies", addr: "Sevier County, TN", detail: "Townhouse development, same GC partner and delivery team.", status: "Planning" }
+    ];
+
+    const pipeline = [
+      { key: 1, label: "Leads", v: "27" }, { key: 2, label: "Acquired", v: "3" }, { key: 3, label: "In renovation", v: "10" },
+      { key: 4, label: "Listed", v: "23" }, { key: 5, label: "Under contract", v: "8" }
+    ];
+
+    const capitalFlow = [
+      { key: 1, n: "01", title: "Deal identified", body: "We bid and win a HUD, REO, or auction property against our own underwriting." },
+      { key: 2, n: "02", title: "Numbers shared", body: "You receive the property, purchase price, rehab budget, comps, and exit math." },
+      { key: 3, n: "03", title: "JV executed", body: "A written agreement names the property, your contribution, and the 50/50 split." },
+      { key: 4, n: "04", title: "Funds to escrow", body: "Your capital goes to the closing attorney, not to us. Acquisition closes." },
+      { key: 5, n: "05", title: "Renovation", body: "We manage scope, contractors, and draws. Photo updates until it lists." },
+      { key: 6, n: "06", title: "Sale & split", body: "Capital and profit share are distributed off the settlement statement at closing." }
+    ];
+    const cr = function (label, a, b, c) { return { key: label, label: label, a: a, b: b, c: c }; };
+    const compareRows = [
+      cr("Hold period", "5–10 years", "Indefinite", "~3 months"),
+      cr("Your capital", "Pooled, blind", "100% yours", "Deal-specific, named"),
+      cr("Fees", "2/20 or similar", "None", "None"),
+      cr("Who does the work", "Sponsor", "You", "SSP"),
+      cr("Visibility", "Quarterly letter", "Total", "Live, per-deal")
+    ];
+    const headlineTerms = [
+      { key: 1, label: "Target Raise", v: "$10,000,000" },
+      { key: 2, label: "Coupon, Per Annum", v: "12.0%" },
+      { key: 3, label: "Term", v: "36 mo" },
+      { key: 4, label: "Minimum", v: "$50,000" },
+      { key: 5, label: "Security", v: "First position" },
+      { key: 6, label: "Leverage Ahead Of Notes", v: "None" }
+    ];
+    const recordStats = [
+      { key: 1, label: "Realized Exits", v: "80", color: "#0d0c0b" },
+      { key: 2, label: "Net Profit Realized", v: "$2.05M", color: "#16a34a" },
+      { key: 3, label: "Capital Deployed", v: "$8.49M", color: "#0d0c0b" },
+      { key: 4, label: "Median Hold", v: "86d", color: "#0d0c0b" }
+    ];
+    const coverStats = [
+      { key: 1, label: "Modeled Steady-State Coupon Coverage", v: "~2.9×" },
+      { key: 2, label: "Annual Coupon At Full Raise", v: "$1.2M" },
+      { key: 3, label: "Cash-On-Cash Per Cycle", v: "15.9%" },
+      { key: 4, label: "Capital Turns Per Year", v: "3.9×" }
+    ];
+    const er = function (label, n, coc, hold, ann, strong) {
+      return { key: label, label: label, n: n, coc: coc, hold: hold, ann: ann,
+        bg: strong ? "#181614" : "transparent", labelColor: "#f0ebe3",
+        annColor: strong ? "#22c55e" : "#a89e91" };
+    };
+    const engineRows = [
+      er("Loan-scoped", "32 deals", "13.2%", "85d", "≈57%"),
+      er("JV-scoped", "40 deals", "16.6%", "102d", "≈59%"),
+      er("Company cash", "8 deals", "32.6%", "97d", "≈122%"),
+      er("All deals", "80 deals", "15.9%", "93d", "≈62%", true)
+    ];
+    const tr_ = function (label, v) { return { key: label, label: label, v: v }; };
+    const termRows = [
+      tr_("Issuer", "SSP Capital Fund I, LLC — a single-purpose entity formed for this offering."),
+      tr_("Instrument", "Secured promissory notes. $50,000 minimum investment."),
+      tr_("Target raise", "$10,000,000, drawn in tranches gated to acquisition pace."),
+      tr_("Coupon", "12.0% per annum, paid annually. An 11.0% quarterly-pay and a 13.0% compound-at-maturity option are available."),
+      tr_("Term", "36 months. Twelve-month lockup, then redemption on 90 days' notice, subject to available cash."),
+      tr_("Security", "Blanket first-position security interest in all Fund assets — property inventory held free and clear, and cash — plus the personal guaranty of Dustin Cole."),
+      tr_("Leverage", "None. No debt senior to, or alongside, the notes. This is a covenant, not a policy."),
+      tr_("Manager compensation", "No management fee, no acquisition fee, no disposition fee. The Manager is paid solely from the residual after the coupon and fund expenses."),
+      tr_("Interest reserve", "25% of one annual coupon held in cash from first closing."),
+      tr_("Reporting", "Quarterly portfolio and deal-tape report generated from the operations database. Annual reviewed financial statements."),
+      tr_("Eligibility", "Verified accredited investors only under SEC Rule 506(c). Self-directed IRA capital accepted; interest reported as 1099-INT income."),
+      tr_("Use of proceeds", "Acquisition, renovation, and carry of residential inventory owned by the Fund. No distributions to affiliates from note proceeds.")
+    ];
+    const couponOpts = [
+      { key: 1, rate: "12.0%", title: "Paid annually", body: "The standard structure. Interest paid once per year on the anniversary of your closing, principal returned at month 36.", bg: "#e8432d", border: "#e8432d", rateColor: "#fff", titleColor: "#fff", bodyColor: "rgba(255,255,255,0.72)" },
+      { key: 2, rate: "11.0%", title: "Paid quarterly", body: "A lower rate in exchange for four payments a year. For investors who want the income on a shorter cycle.", bg: "#fff", border: "rgba(13,12,11,0.06)", rateColor: "#0d0c0b", titleColor: "#0d0c0b", bodyColor: "rgba(13,12,11,0.62)" },
+      { key: 3, rate: "13.0%", title: "Compound at maturity", body: "Nothing paid out along the way. Interest compounds and the full amount is settled with principal at month 36.", bg: "#fff", border: "rgba(13,12,11,0.06)", rateColor: "#0d0c0b", titleColor: "#0d0c0b", bodyColor: "rgba(13,12,11,0.62)" }
+    ];
+    const protectLayers = [
+      { key: 1, n: "01", label: "Collateral", title: "Collateral you can independently verify.", paras: [P(1, "The notes are secured by a blanket security agreement over every asset the Fund owns: property inventory, cash, receivables, and the proceeds of every sale. Perfection is public — a UCC-1 financing statement filed against the Fund, searchable by anyone in the state's records in minutes."), P(2, "For the real estate itself, recorded mortgages are held by a collateral agent for the ratable benefit of all noteholders, with title insurance on every acquisition and defined release-at-closing procedures: when a house sells, the lien releases and attaches automatically to the sale proceeds in the Fund's account. Because the Fund carries no other debt, there is no competition for this collateral.")] },
+      { key: 2, n: "02", label: "Covenants", title: "Covenants the Manager cannot waive.", paras: [P(1, "The note documents constrain behavior, not just intentions: no debt senior to or alongside the notes, ever; no single deal over 15% of committed capital; no raw land or unimproved lots; a cash interest reserve of 25% of one annual coupon maintained from first closing; a mandatory pricing review for any property 60 days past its projected sale date; and defined events of default carrying real remedies."), P(2, "These are terms of the instrument. Changing them requires noteholder consent, not a management decision.")] },
+      { key: 3, n: "03", label: "Transparency", title: "Transparency on a schedule, at the deal level.", paras: [P(1, "Every quarter, noteholders receive a portfolio report generated directly from the operations database: the full deal tape — each property's address, basis, budget, status, and days held — alongside portfolio cash, deployment, and a covenant compliance certificate. Annual reviewed financial statements accompany it."), P(2, "The reporting is granular enough that you can check any house in the portfolio against public listing sites.")] },
+      { key: 4, n: "04", label: "Alignment", title: "Alignment, and personal recourse behind it.", paras: [P(1, "The Manager charges no management fee, no acquisition fees, and no disposition fees. Its entire compensation is the residual after the coupon and fund expenses are paid in full. A bad year for noteholders is, structurally, a worse year for the Manager."), P(2, "Behind that alignment sits recourse: Dustin Cole personally guarantees the notes. And the historical pattern holds the same shape — across 80 realized deals, every dollar of loss was absorbed by the company and its equity partners. No lender has ever taken one.")] }
+    ];
+    const ri = function (title, body) { return { key: title, title: title, body: body }; };
+    const riskItems = [
+      ri("Real estate and market risk", "House prices, days-on-market, and renovation costs vary with conditions the company does not control. The realized record spans Sep 2025–Aug 2026 — one year that included strong and weak quarters, but not a severe housing downturn."),
+      ri("Operating-company exposure", "Noteholders are creditors of the operating business. Deal losses and company overhead sit in the entity that owes the coupon. The mitigants are the coverage margin, the interest reserve, the unlevered asset base, and the guaranty — not isolation from operations."),
+      ri("Financial statements in progress", "Accounting records are being brought current to the operations database. The overhead figure in the fund model is a management estimate pending that work. Reviewed financial statements are planned before any outside closing and are considered a precondition of this offering."),
+      ri("Key-person concentration", "The business depends on Dustin Cole and Travis Vickers. The operations platform reduces, but does not remove, this dependence."),
+      ri("Deployment risk", "The coupon accrues on committed capital whether or not it is deployed. Tranche gating is designed to keep idle cash brief; a sustained sourcing shortfall would compress coverage."),
+      ri("Illiquidity", "The notes are unregistered securities with a 36-month term, a 12-month lockup, and no secondary market. Investors should expect to hold to maturity."),
+      ri("Data provenance", "Figures derive from the company's internal database. It reconciles internally on 79 of 80 deals but is not audited. Certain deals under-record renovation spend, which flatters unit economics modestly."),
+      ri("Past performance", "Eighty realized deals is a meaningful sample for this asset class, and it is still one year of one strategy. Past performance does not guarantee future results.")
+    ];
+    const processSteps = [
+      { key: 1, n: "01", title: "Documentation", body: "Entity formation, Private Placement Memorandum, note and subscription documents, and Form D and state notice filings, all by securities counsel." },
+      { key: 2, n: "02", title: "Verification", body: "Third-party accredited-investor verification for each subscriber, as Rule 506(c) requires." },
+      { key: 3, n: "03", title: "Tranche closings", body: "Capital is called when there are houses to buy, not before. Closings are gated to acquisition pace." },
+      { key: 4, n: "04", title: "Reporting", body: "Quarterly portfolio summary, full deal tape, and covenant compliance certificate from first closing. Annual reviewed financials." }
+    ];
+    const diligence = [
+      { key: 1, t: "Full 80-deal realized tape with settlement statements" },
+      { key: 2, t: "Live pipeline detail, deal by deal" },
+      { key: 3, t: "The complete fund operating model, with every assumption changeable" },
+      { key: 4, t: "Sample recorded lien and title documents" },
+      { key: 5, t: "Entity and insurance records" },
+      { key: 6, t: "The operations platform itself, demonstrated live" }
+    ];
+    const hv = this.props.heroHeadline || "outright";
+    return {
+      capitalFlow: capitalFlow, compareRows: compareRows,
+      heroA: hv === "outright", heroB: hv === "spread", heroC: hv === "coverage",
+      showDevBand: this.props.showDevBand !== false,
+      sentQualify: s.sent === "qualify", notSentQualify: s.sent !== "qualify",
+      sentSubmit: s.sent === "submit", notSentSubmit: s.sent !== "submit",
+      sendQualify: function (e) { e.preventDefault(); self.setState({ sent: "qualify" }); },
+      sendSubmit: function (e) { e.preventDefault(); self.setState({ sent: "submit" }); },
+      marketDeals: marketDeals, detail: detail, faqRows: faqRows, devProjects: devProjects, pipeline: pipeline,
+      trRows: trRows, trCount: filtered.length + (filtered.length === 1 ? " deal" : " deals"),
+      stateOpts: stateOpts, outcomeOpts: outcomeOpts, sourceOpts: sourceOpts, structureOpts: structureOpts, sortOpts: sortOpts,
+      trState: s.trState, trOutcome: s.trOutcome, trSource: s.trSource, trStructure: s.trStructure, trSort: s.trSort,
+      setState_: setF("trState"), setOutcome: setF("trOutcome"), setSource: setF("trSource"), setStructure: setF("trStructure"), setSort: setF("trSort"),
+      downloadCsv: downloadCsv,
+      aboutSections: aboutSections, dontDo: dontDo, stateGrid: stateGrid, leadership: leadership,
+      isHome: page === "home", isInvest: page === "invest",
+      isAbout: page === "about", isTrack: page === "track", isProperties: page === "properties",
+      isDetail: page === "detail", isDev: page === "development",
+      isSubmit: page === "submit", isQualify: page === "qualify", isContact: page === "contact",
+      navItems: navItems, tickerStates: tickerStates, featured: featured, steps: steps,
+      mathRows: mathRows, footerCols: footerCols,
+      goHome: this.go("home"), goAbout: this.go("about"), goTrack: this.go("track"),
+      goProperties: this.go("properties"), goDev: this.go("development"),
+      goSubmit: this.go("submit"), goQualify: this.go("qualify"), goContact: this.go("contact"),
+      goInvest: this.go("invest"),
+      headlineTerms: headlineTerms, recordStats: recordStats, coverStats: coverStats, engineRows: engineRows,
+      termRows: termRows, couponOpts: couponOpts, protectLayers: protectLayers, riskItems: riskItems,
+      processSteps: processSteps, diligence: diligence
+    };
+  }
+}
+</script>
+</body>
+</html>

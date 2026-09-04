@@ -1,39 +1,24 @@
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Button } from "@/components/ui/button";
-import { LogOut, Menu } from "lucide-react";
-import { useState, useEffect } from "react";
+import { DISCLAIMERS, OFFERING } from "@/content";
 import { useAuth } from "@/hooks/useAuth";
 import { posthog } from "@/lib/posthog";
 
-function NavLogo({ dark = false }: { dark?: boolean }) {
-  const textColor = dark ? "#0d0c0b" : "#f0ebe3";
-  const letter = {
-    fontFamily: "'Bebas Neue', sans-serif",
-    fontSize: "22px",
-    fontWeight: "400",
-    lineHeight: "1",
-  } as const;
-  return (
-    <span className="flex items-baseline gap-0 flex-shrink-0" data-testid="link-home">
-      <span style={{ ...letter, color: "#e8432d" }}>[</span>
-      <span style={{ ...letter, color: textColor, letterSpacing: "0.08em", padding: "0 2px" }}>SSP DEAL FLOW</span>
-      <span style={{ ...letter, color: "#e8432d" }}>]</span>
-    </span>
-  );
-}
+const NAV_ITEMS = [
+  ["/fund", "The Fund"],
+  ["/track-record", "Track Record"],
+  ["/about", "About"],
+  ["/development", "Development"],
+  ["/submit-a-deal", "Submit a Deal"],
+  ["/contact", "Contact"],
+] as const;
 
-function FooterLogo() {
-  const letter = {
-    fontFamily: "'Bebas Neue', sans-serif",
-    fontSize: "17px",
-    fontWeight: "400",
-    lineHeight: "1",
-  } as const;
+function Wordmark({ footer = false }: { footer?: boolean }) {
   return (
-    <span className="flex items-baseline gap-0 flex-shrink-0">
-      <span style={{ ...letter, color: "#e8432d" }}>[</span>
-      <span style={{ ...letter, color: "#f0ebe3", letterSpacing: "0.08em", padding: "0 2px" }}>SSP DEAL FLOW</span>
-      <span style={{ ...letter, color: "#e8432d" }}>]</span>
+    <span className={`inline-flex items-baseline font-wordmark leading-none tracking-[0.08em] ${footer ? "text-[17px]" : "text-[22px]"}`}>
+      <span className="text-brand-accent">[</span>
+      <span className={`px-0.5 ${footer ? "text-cream" : "text-ink"}`}>SSP DEAL FLOW</span>
+      <span className="text-brand-accent">]</span>
     </span>
   );
 }
@@ -45,264 +30,145 @@ interface LayoutProps {
   creamShell?: boolean;
 }
 
-export function Layout({ children, transparentNav = false, transparentNavDark = false, creamShell = false }: LayoutProps) {
+export function Layout({ children, creamShell = true }: LayoutProps) {
   const [location] = useLocation();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [navScrolled, setNavScrolled] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const { user, isAuthenticated, isAdmin, isLoading } = useAuth();
 
   useEffect(() => {
-    posthog.capture("$pageview", {
-      $current_url: window.location.href,
-    });
-
+    posthog.capture("$pageview", { $current_url: window.location.href });
     if (typeof window.gtag !== "undefined") {
       window.gtag("event", "page_view", {
         page_path: window.location.pathname,
         page_title: document.title,
       });
     }
-
     window.scrollTo(0, 0);
+    setDrawerOpen(false);
   }, [location]);
 
   useEffect(() => {
     if (!isLoading && isAuthenticated && user) {
       posthog.identify(user.id, {
         email: user.email ?? undefined,
-        name: user.firstName
-          ? `${user.firstName} ${user.lastName ?? ""}`.trim()
-          : undefined,
+        name: user.firstName ? `${user.firstName} ${user.lastName ?? ""}`.trim() : undefined,
         is_admin: isAdmin,
       });
-    }
-    if (!isLoading && !isAuthenticated) {
+    } else if (!isLoading) {
       posthog.reset();
     }
   }, [isLoading, isAuthenticated, user, isAdmin]);
 
   useEffect(() => {
-    if (!transparentNav && !transparentNavDark) {
-      setNavScrolled(false);
-      return;
-    }
-    const onScroll = () => {
-      setNavScrolled(window.scrollY > 60);
+    if (!drawerOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setDrawerOpen(false);
     };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("keydown", closeOnEscape);
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      setNavScrolled(false);
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
     };
-  }, [transparentNav, transparentNavDark]);
+  }, [drawerOpen]);
 
-  const isDarkText = transparentNavDark && !navScrolled;
-  const usesCreamChrome = isDarkText || creamShell || transparentNavDark;
-
-  const navLinkClass = (active: boolean) =>
-    `inline-flex items-center text-[13px] font-semibold transition-colors whitespace-nowrap ${
-      usesCreamChrome
-        ? active
-          ? "text-[#e8432d]"
-          : "text-[rgba(13,12,11,0.62)] hover:text-[#0d0c0b]"
-        : active
-          ? "text-[#e8432d]"
-          : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-    }`;
-
-  const mobileNavLinkClass = (active: boolean) =>
-    `text-sm font-medium py-3 px-4 rounded-full transition-all ${
-      active
-        ? "bg-[#e8432d] text-white shadow-[0_8px_24px_rgba(232,67,45,0.22)]"
-        : usesCreamChrome
-          ? "text-[rgba(13,12,11,0.5)] hover:text-[#0d0c0b]"
-          : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-    }`;
+  const isActive = (href: string) => location === href || (href !== "/" && location.startsWith(`${href}/`));
 
   return (
-    <div
-      className={`min-h-screen flex flex-col font-sans overflow-x-hidden ${
-        creamShell ? "bg-[var(--cream-base)] text-[var(--cream-ink)]" : "bg-background text-foreground"
-      }`}
-    >
-      <header
-        className={`sticky top-0 z-50 w-full pt-[env(safe-area-inset-top)] ${
-          (transparentNav || transparentNavDark) && !navScrolled
-            ? transparentNavDark
-              ? "border-b border-[rgba(13,12,11,0.10)] bg-[rgba(247,244,239,0.92)] backdrop-blur-[14px]"
-              : "border-b border-transparent bg-transparent"
-            : creamShell || transparentNavDark
-              ? "border-b border-[rgba(13,12,11,0.10)] bg-[rgba(247,244,239,0.92)] backdrop-blur-[14px]"
-            : "border-b border-[var(--line)] bg-[rgba(15,14,13,0.92)] backdrop-blur-[16px]"
-        }`}
-        style={{ transition: "background 0.5s, border-color 0.5s, backdrop-filter 0.5s" }}
-      >
-        <div className="max-w-[1360px] mx-auto relative flex h-[68px] items-center justify-between px-6 gap-6">
-          <div className="flex-shrink-0">
-            <Link href="/" className="flex items-center gap-0 flex-shrink-0">
-              <NavLogo dark={isDarkText || usesCreamChrome} />
-            </Link>
-          </div>
-          <div className="hidden lg:flex items-center gap-[26px] absolute left-1/2 -translate-x-1/2">
-            {[
-              ["/properties", "Deals"],
-              ["/track-record", "Track Record"],
-              ["/how-it-works", "How It Works"],
-              ["/about", "About"],
-              ["/development", "Development"],
-              ["/submit-a-deal", "Submit a Deal"],
-              ["/contact", "Contact"],
-            ].map(([href, label]) => (
-              <Link key={href} href={href} className={navLinkClass(location === href || location.startsWith(`${href}/`))}>
+    <div className={`flex min-h-screen flex-col overflow-x-hidden font-sans ${creamShell ? "bg-paper text-ink" : "bg-panel text-cream"}`}>
+      <header className="sticky top-0 z-50 border-b border-ink-hairline bg-paper/92 backdrop-blur-[14px]">
+        <div className="ssp-container flex h-[60px] items-center justify-between gap-5 px-5 lg:h-[68px] lg:px-6">
+          <Link href="/" data-testid="link-home" aria-label="SSP Deal Flow home">
+            <Wordmark />
+          </Link>
+
+          <nav className="hidden items-center gap-[26px] lg:flex" aria-label="Primary navigation">
+            {NAV_ITEMS.map(([href, label]) => (
+              <Link
+                key={href}
+                href={href}
+                data-testid={`link-${label.toLowerCase().replaceAll(" ", "-")}`}
+                className={`whitespace-nowrap text-[13px] font-semibold transition-colors ${isActive(href) ? "text-brand-accent" : "text-ink-body hover:text-ink"}`}
+              >
                 {label}
               </Link>
             ))}
-          </div>
-          <div className="flex-shrink-0 flex items-center gap-2 sm:gap-3 ml-auto">
-            {!isLoading && isAuthenticated ? (
-              <a href="/api/logout" className="hidden sm:block">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className={`cursor-pointer gap-2 transition-colors ${usesCreamChrome ? "text-[rgba(13,12,11,0.6)] hover:text-[#0d0c0b]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}
-                >
-                  <LogOut className="h-4 w-4" />
-                  Log out
-                </Button>
-              </a>
-            ) : null}
-            <Link
-              href="/qualify"
-              data-testid="button-request-access"
-              className="hidden sm:inline-flex bg-[#0d0c0b] hover:bg-[#e8432d] text-white font-semibold text-[13px] px-5 py-[11px] rounded-[12px] whitespace-nowrap transition-colors"
-            >
-              Request Access
-            </Link>
-            <Button
-              variant="ghost"
-              size="icon"
-              className={`lg:hidden h-9 w-9 cursor-pointer active:scale-95 ${usesCreamChrome || isDarkText ? "text-[#0d0c0b]" : "text-[var(--text-secondary)]"}`}
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            >
-              <Menu className="h-5 w-5" />
-            </Button>
-          </div>
-        </div>
+          </nav>
 
-        {mobileMenuOpen && (
-          <div
-            className={`lg:hidden backdrop-blur-lg animate-in slide-in-from-top-2 duration-200 ${
-              usesCreamChrome
-                ? "border-t border-[var(--cream-border)] bg-[rgba(247,244,239,0.98)]"
-                : "border-t border-[var(--line)] bg-[rgba(15,14,13,0.96)]"
-            }`}
+          <Link
+            href="/qualify"
+            data-testid="button-request-overview-nav"
+            className="hidden min-h-11 items-center rounded-[var(--radius-button)] bg-ink px-5 py-[11px] text-[13px] font-semibold text-white transition-colors hover:bg-brand-accent lg:inline-flex"
           >
-            <nav className="max-w-[1360px] mx-auto px-6 py-4 flex flex-col gap-1">
-              {[
-                ["/properties", "Deals"],
-                ["/track-record", "Track Record"],
-                ["/how-it-works", "How It Works"],
-                ["/about", "About"],
-                ["/development", "Development"],
-                ["/submit-a-deal", "Submit a Deal"],
-                ["/contact", "Contact"],
-                ["/qualify", "Request Access"],
-              ].map(([href, label]) => (
-                <Link
-                  key={href}
-                  href={href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={mobileNavLinkClass(location === href)}
-                >
-                  {label}
-                </Link>
-              ))}
-              <div className={`my-2 ${usesCreamChrome ? "border-t border-[var(--cream-border)]" : "border-t border-[var(--line)]"}`} />
-              {isAuthenticated ? (
-                <a href="/api/logout" className="w-full">
-                  <Button
-                    variant="ghost"
-                    className={`w-full justify-center cursor-pointer active:scale-95 gap-2 ${
-                      usesCreamChrome
-                        ? "text-[rgba(13,12,11,0.6)] hover:text-[#0d0c0b]"
-                        : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                    }`}
-                  >
-                    <LogOut className="h-4 w-4" />
-                    Log out
-                  </Button>
-                </a>
-              ) : (
-                <a href="/signin" className="w-full">
-                  <Button
-                    className={`w-full justify-center cursor-pointer active:scale-95 h-9 rounded-[12px] px-5 bg-transparent text-[13px] font-medium transition-all ${
-                      usesCreamChrome
-                        ? "border border-[rgba(13,12,11,0.15)] text-[rgba(13,12,11,0.6)] hover:border-[rgba(13,12,11,0.3)] hover:text-[#0d0c0b]"
-                        : "border border-[var(--line-light)] text-[var(--text-secondary)] hover:border-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
-                    }`}
-                  >
-                    Sign in
-                  </Button>
-                </a>
-              )}
-            </nav>
-          </div>
-        )}
+            Request the Overview
+          </Link>
+
+          <button
+            type="button"
+            data-testid="button-menu"
+            aria-label={drawerOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={drawerOpen}
+            onClick={() => setDrawerOpen((open) => !open)}
+            className="relative flex size-11 flex-col items-center justify-center gap-[6px] lg:hidden"
+          >
+            <span className={`h-px w-5 bg-ink transition-transform duration-200 ${drawerOpen ? "translate-y-[3.5px] rotate-45" : ""}`} />
+            <span className={`h-px w-5 bg-ink transition-transform duration-200 ${drawerOpen ? "-translate-y-[3.5px] -rotate-45" : ""}`} />
+          </button>
+        </div>
       </header>
-      <main className="flex-1 overflow-x-hidden">
-        {children}
-      </main>
-      <footer className="bg-[#0f0e0d] px-6 pt-16 pb-10">
-        <div className="max-w-[1360px] mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] gap-10 pb-11 border-b border-[#2a2724]">
+
+      {drawerOpen ? (
+        <div className="fixed inset-0 z-40 flex animate-[drawer-in_240ms_ease-out] flex-col bg-panel px-5 pb-[max(24px,env(safe-area-inset-bottom))] pt-[calc(60px+env(safe-area-inset-top))] lg:hidden">
+          <nav className="flex flex-1 flex-col justify-center" aria-label="Mobile navigation">
+            {NAV_ITEMS.map(([href, label], index) => (
+              <Link
+                key={href}
+                href={href}
+                data-testid={`mobile-link-${label.toLowerCase().replaceAll(" ", "-")}`}
+                className={`flex min-h-14 items-center gap-5 border-b border-hairline-dark text-[22px] font-bold ${isActive(href) ? "text-brand-accent" : "text-cream"}`}
+              >
+                <span className="w-7 font-mono text-[10px] font-normal tracking-[0.1em] text-dim-dark">{String(index + 1).padStart(2, "0")}</span>
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <Link
+            href="/qualify"
+            data-testid="button-request-overview-drawer"
+            className="flex min-h-[52px] w-full items-center justify-center rounded-[var(--radius-button)] bg-brand-accent px-6 text-sm font-semibold text-white"
+          >
+            Request the Overview →
+          </Link>
+        </div>
+      ) : null}
+
+      <main className="flex-1 overflow-x-hidden">{children}</main>
+
+      <footer className="bg-panel px-5 pb-10 pt-16 text-cream lg:px-6">
+        <div className="ssp-container">
+          <div className="grid gap-10 border-b border-hairline-dark pb-11 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
             <div>
-              <div className="mb-[18px]">
-                <FooterLogo />
-              </div>
-              <p className="text-[14px] leading-[1.7] text-[#a89e91] m-0 mb-[18px] max-w-[340px] text-pretty">
-                A division of Southern Specialty Properties, LLC. National foreclosure acquisition and renovation.
-                Deal-by-deal joint ventures with accredited investors.
+              <Wordmark footer />
+              <p className="mb-[18px] mt-[18px] max-w-[340px] text-sm leading-[1.7] text-muted-dark">
+                A division of Southern Specialty Properties, LLC. National foreclosure acquisition and renovation. Deal-by-deal joint ventures with accredited investors.
               </p>
-              <p className="font-mono text-[10px] tracking-[0.1em] uppercase text-[#6b6158] m-0">Georgia LLC · Est. 2019</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-dim-dark">Georgia LLC · Est. 2019</p>
             </div>
             {[
-              {
-                title: "Invest",
-                links: [
-                  ["/properties", "Open Deals"],
-                  ["/track-record", "Track Record"],
-                  ["/how-it-works", "How It Works"],
-                  ["/qualify", "Request Access"],
-                ],
-              },
-              {
-                title: "Company",
-                links: [
-                  ["/about", "About SSP"],
-                  ["/development", "Development"],
-                  ["/contact", "Contact"],
-                ],
-              },
-              {
-                title: "Partners",
-                links: [
-                  ["/submit-a-deal", "Submit a Deal"],
-                  ["/contact", "Privacy Policy"],
-                  ["/contact", "Terms"],
-                ],
-              },
-            ].map((col) => (
-              <div key={col.title}>
-                <div className="text-[10px] font-semibold tracking-[0.12em] uppercase text-[#6b6158] mb-[18px]">
-                  {col.title}
-                </div>
-                <div className="flex flex-col gap-[11px] items-start">
-                  {col.links.map(([href, label]) => (
+              { title: "Invest", links: [["/fund", "The Fund"], ["/track-record", "Track Record"], ["/properties", "Current Inventory"], ["/qualify", "Request the Overview"]] },
+              { title: "Company", links: [["/about", "About SSP"], ["/development", "Development"], ["/contact", "Contact"]] },
+              { title: "Partners", links: [["/submit-a-deal", "Submit a Deal"], ["/contact", "Privacy Policy"], ["/contact", "Terms"]] },
+            ].map((column) => (
+              <div key={column.title}>
+                <p className="mb-[18px] text-[10px] font-semibold uppercase tracking-[0.12em] text-dim-dark">{column.title}</p>
+                <div className="flex flex-col items-start gap-[11px]">
+                  {column.links.map(([href, label]) => (
                     <Link
-                      key={`${col.title}-${label}`}
+                      key={`${column.title}-${label}`}
                       href={href}
-                      className="text-[14px] text-[#a89e91] hover:text-[#e8432d] transition-colors"
+                      data-testid={`footer-link-${column.title.toLowerCase()}-${label.toLowerCase().replaceAll(" ", "-")}`}
+                      className="text-sm text-muted-dark transition-colors hover:text-brand-accent"
                     >
                       {label}
                     </Link>
@@ -311,15 +177,9 @@ export function Layout({ children, transparentNav = false, transparentNavDark = 
               </div>
             ))}
           </div>
-          <div className="pt-7 flex justify-between gap-6 flex-wrap">
-            <p className="text-[12px] leading-[1.7] text-[#6b6158] m-0 max-w-[720px] text-pretty">
-              Past results are not indicative of future performance. Real estate investment involves risk, including loss
-              of principal. Nothing on this site is an offer to sell or a solicitation of an offer to buy any security.
-              Investment opportunities are available to verified accredited investors only.
-            </p>
-            <p className="font-mono text-[10px] tracking-[0.1em] uppercase text-[#6b6158] m-0 whitespace-nowrap">
-              © 2026 Southern Specialty Properties
-            </p>
+          <div className="flex flex-wrap justify-between gap-6 pt-7">
+            <p className="max-w-[720px] text-xs leading-[1.7] text-dim-dark">{DISCLAIMERS.footer}</p>
+            <p className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.1em] text-dim-dark">{OFFERING.copyright}</p>
           </div>
         </div>
       </footer>

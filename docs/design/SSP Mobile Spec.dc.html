@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="design_doc_mode" content="canvas" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Bebas+Neue&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; padding: 0; background: #ede9e1; }
+  body { font-family: 'DM Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  a { color: #e8432d; text-decoration: none; }
+  a:hover { color: #d63520; }
+  input, select, textarea, button { font-family: inherit; }
+  @keyframes ssp-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+</style>
+</helmet>
+
+<div style="background:#ede9e1;color:#0d0c0b;padding:56px 48px 96px">
+
+  <div style="max-width:1180px;margin:0 auto 64px">
+    <p style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 16px">Mobile Specification · 390 × 780</p>
+    <h1 style="font-size:54px;font-weight:700;letter-spacing:-0.03em;line-height:0.96;margin:0 0 22px">SSP Deal Flow,<br />on a <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#e8432d">phone.</span></h1>
+    <p style="font-size:16px;line-height:1.75;color:rgba(13,12,11,0.62);max-width:620px;margin:0 0 40px;text-wrap:pretty">Eleven screens at the mobile breakpoint, plus the nav and footer patterns they share. Every frame below scrolls. Numbers, copy, and colors match the desktop design exactly — only layout, type scale, and interaction change.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:1px;background:rgba(13,12,11,0.10);border:1px solid rgba(13,12,11,0.10);border-radius:20px;overflow:hidden">
+      <div style="background:#f7f4ef;padding:26px 24px">
+        <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42);margin-bottom:16px">Breakpoints</div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.5;color:rgba(13,12,11,0.72)">
+          <div><span style="font-family:'DM Mono',monospace;color:#0d0c0b">&lt; 640</span> — single column, 20px gutters</div>
+          <div><span style="font-family:'DM Mono',monospace;color:#0d0c0b">640–1023</span> — 2-up grids, 24px gutters</div>
+          <div><span style="font-family:'DM Mono',monospace;color:#0d0c0b">≥ 1024</span> — desktop as built</div>
+        </div>
+      </div>
+      <div style="background:#f7f4ef;padding:26px 24px">
+        <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42);margin-bottom:16px">Mobile type scale</div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.5;color:rgba(13,12,11,0.72)">
+          <div>H1 <span style="font-family:'DM Mono',monospace;color:#0d0c0b">34 / 0.95 / -0.03em</span></div>
+          <div>H2 <span style="font-family:'DM Mono',monospace;color:#0d0c0b">26 / 1.05 / -0.025em</span></div>
+          <div>Body <span style="font-family:'DM Mono',monospace;color:#0d0c0b">15 / 1.7</span> · Small <span style="font-family:'DM Mono',monospace;color:#0d0c0b">13 / 1.6</span></div>
+          <div>Stat <span style="font-family:'DM Mono',monospace;color:#0d0c0b">26</span> · Eyebrow <span style="font-family:'DM Mono',monospace;color:#0d0c0b">10 / 0.14em</span></div>
+        </div>
+      </div>
+      <div style="background:#f7f4ef;padding:26px 24px">
+        <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42);margin-bottom:16px">Spacing &amp; targets</div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.5;color:rgba(13,12,11,0.72)">
+          <div>Gutter <span style="font-family:'DM Mono',monospace;color:#0d0c0b">20px</span> · Section <span style="font-family:'DM Mono',monospace;color:#0d0c0b">44px</span></div>
+          <div>Card radius <span style="font-family:'DM Mono',monospace;color:#0d0c0b">18px</span> · Panel <span style="font-family:'DM Mono',monospace;color:#0d0c0b">20px</span></div>
+          <div>Buttons full-width, <span style="font-family:'DM Mono',monospace;color:#0d0c0b">52px</span> tall</div>
+          <div>Min hit target <span style="font-family:'DM Mono',monospace;color:#0d0c0b">44 × 44</span></div>
+        </div>
+      </div>
+      <div style="background:#f7f4ef;padding:26px 24px">
+        <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42);margin-bottom:16px">Palette</div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-family:'DM Mono',monospace;font-size:12px;line-height:1.5;color:rgba(13,12,11,0.72)">
+          <div>#f7f4ef paper · #ede9e1 band</div>
+          <div>#0d0c0b ink · #0f0e0d panel</div>
+          <div>#e8432d accent · #16a34a gain</div>
+          <div>#f0ebe3 on dark · #a89e91 muted</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:1180px;margin:0 auto 28px">
+    <p style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 10px">01 · Shared Patterns</p>
+    <h2 style="font-size:30px;font-weight:700;letter-spacing:-0.025em;margin:0">Nav, drawer, footer.</h2>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:56px;max-width:1180px;margin:0 auto 88px">
+
+    <div style="width:390px">
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" width="{{ 390 }}" height="{{ 780 }}" hint-size="390px,780px">
+        <div style="min-height:100%;background:#f7f4ef;font-family:'DM Sans',system-ui,sans-serif;color:#0d0c0b;padding-top:54px">
+          <div style="position:sticky;top:0;background:rgba(247,244,239,0.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(13,12,11,0.10);height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 20px">
+            <div style="display:flex;align-items:baseline;gap:1px">
+              <span style="font-family:'Bebas Neue',sans-serif;font-size:19px;color:#e8432d;line-height:1">[</span>
+              <span style="font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:0.08em;line-height:1;padding:0 2px">SSP DEAL FLOW</span>
+              <span style="font-family:'Bebas Neue',sans-serif;font-size:19px;color:#e8432d;line-height:1">]</span>
+            </div>
+            <div style="width:44px;height:44px;margin-right:-10px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px">
+              <div style="width:20px;height:2px;background:#0d0c0b;border-radius:2px"></div>
+              <div style="width:20px;height:2px;background:#0d0c0b;border-radius:2px"></div>
+            </div>
+          </div>
+          <div style="padding:20px">
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(13,12,11,0.42);margin-bottom:14px">Closed state · 60px bar</div>
+            <p style="font-size:13px;line-height:1.7;color:rgba(13,12,11,0.62);margin:0 0 28px;text-wrap:pretty">Wordmark left, 44×44 menu target right. The desktop CTA button leaves the bar and becomes a sticky bottom bar on Home and The Fund. Bar is translucent with a 14px backdrop blur and stays pinned.</p>
+            <div style="border-top:1px solid rgba(13,12,11,0.10);padding-top:20px">
+              <div style="font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(13,12,11,0.42);margin-bottom:14px">Sticky bottom CTA</div>
+            </div>
+          </div>
+          <div style="position:sticky;bottom:0;background:rgba(247,244,239,0.96);backdrop-filter:blur(14px);border-top:1px solid rgba(13,12,11,0.10);padding:14px 20px 20px">
+            <button type="button" style="width:100%;height:52px;background:#0d0c0b;color:#fff;font-weight:600;font-size:15px;border:0;border-radius:14px;cursor:pointer">Request the Overview →</button>
+          </div>
+        </div>
+      </x-import>
+      <div style="margin-top:18px">
+        <div style="font-size:15px;font-weight:700;margin-bottom:6px">Nav bar · closed</div>
+        <p style="font-size:13px;line-height:1.65;color:rgba(13,12,11,0.55);margin:0;text-wrap:pretty">Height 60px, sticky, 20px gutters. Wordmark 19px Bebas Neue. Menu button is 44×44 with a 2-line glyph.</p>
+      </div>
+    </div>
+
+    <div style="width:390px">
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" width="{{ 390 }}" height="{{ 780 }}" hint-size="390px,780px">
+        <div style="min-height:100%;background:#0f0e0d;font-family:'DM Sans',system-ui,sans-serif;padding-top:54px">
+          <div style="height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid #2a2724">
+            <div style="display:flex;align-items:baseline;gap:1px">
+              <span style="font-family:'Bebas Neue',sans-serif;font-size:19px;color:#e8432d;line-height:1">[</span>
+              <span style="font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:0.08em;color:#f0ebe3;line-height:1;padding:0 2px">SSP DEAL FLOW</span>
+              <span style="font-family:'Bebas Neue',sans-serif;font-size:19px;color:#e8432d;line-height:1">]</span>
+            </div>
+            <div style="width:44px;height:44px;margin-right:-10px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#f0ebe3">×</div>
+          </div>
+          <div style="padding:28px 20px 20px;display:flex;flex-direction:column">
+            <div style="display:flex;align-items:center;justify-content:space-between;min-height:56px;border-bottom:1px solid #2a2724">
+              <span style="font-size:22px;font-weight:700;letter-spacing:-0.02em;color:#e8432d">The Fund</span>
+              <span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6158">01</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;min-height:56px;border-bottom:1px solid #2a2724">
+              <span style="font-size:22px;font-weight:700;letter-spacing:-0.02em;color:#f0ebe3">Track Record</span>
+              <span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6158">02</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;min-height:56px;border-bottom:1px solid #2a2724">
+              <span style="font-size:22px;font-weight:700;letter-spacing:-0.02em;color:#f0ebe3">About</span>
+              <span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6158">03</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;min-height:56px;border-bottom:1px solid #2a2724">
+              <span style="font-size:22px;font-weight:700;letter-spacing:-0.02em;color:#f0ebe3">Development</span>
+              <span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6158">04</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;min-height:56px;border-bottom:1px solid #2a2724">
+              <span style="font-size:22px;font-weight:700;letter-spacing:-0.02em;color:#f0ebe3">Submit a Deal</span>
+              <span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6158">05</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;min-height:56px">
+              <span style="font-size:22px;font-weight:700;letter-spacing:-0.02em;color:#f0ebe3">Contact</span>
+              <span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6158">06</span>
+            </div>
+            <button type="button" style="margin-top:28px;width:100%;height:52px;background:#e8432d;color:#fff;font-weight:600;font-size:15px;border:0;border-radius:14px;cursor:pointer">Request the Overview →</button>
+            <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#6b6158;margin:24px 0 0">Reg D 506(c) · Accredited only</p>
+          </div>
+        </div>
+      </x-import>
+      <div style="margin-top:18px">
+        <div style="font-size:15px;font-weight:700;margin-bottom:6px">Menu drawer · open</div>
+        <p style="font-size:13px;line-height:1.65;color:rgba(13,12,11,0.55);margin:0;text-wrap:pretty">Full-screen #0f0e0d overlay, slides in from the right at 240ms ease-out. Rows 56px tall, 22px labels, current page in #e8432d. Body scroll locks while open.</p>
+      </div>
+    </div>
+
+    <div style="width:390px">
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" width="{{ 390 }}" height="{{ 780 }}" hint-size="390px,780px">
+        <div style="min-height:100%;background:#0f0e0d;font-family:'DM Sans',system-ui,sans-serif;padding:74px 20px 40px">
+          <div style="display:flex;align-items:baseline;gap:1px;margin-bottom:16px">
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:17px;color:#e8432d;line-height:1">[</span>
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:0.08em;color:#f0ebe3;line-height:1;padding:0 2px">SSP DEAL FLOW</span>
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:17px;color:#e8432d;line-height:1">]</span>
+          </div>
+          <p style="font-size:14px;line-height:1.7;color:#a89e91;margin:0 0 24px;text-wrap:pretty">A division of Southern Specialty Properties, LLC. National foreclosure acquisition and renovation.</p>
+          <div style="border-top:1px solid #2a2724">
+            <div style="display:flex;align-items:center;justify-content:space-between;min-height:52px;border-bottom:1px solid #2a2724">
+              <span style="font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#f0ebe3">Invest</span>
+              <span style="font-family:'DM Mono',monospace;font-size:17px;color:#e8432d">–</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px;padding:6px 0 18px">
+              <span style="font-size:14px;color:#a89e91">The Fund</span>
+              <span style="font-size:14px;color:#a89e91">Track Record</span>
+              <span style="font-size:14px;color:#a89e91">Current Inventory</span>
+              <span style="font-size:14px;color:#a89e91">Request the Overview</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;min-height:52px;border-bottom:1px solid #2a2724">
+              <span style="font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#f0ebe3">Company</span>
+              <span style="font-family:'DM Mono',monospace;font-size:17px;color:#e8432d">+</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;min-height:52px;border-bottom:1px solid #2a2724">
+              <span style="font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#f0ebe3">Partners</span>
+              <span style="font-family:'DM Mono',monospace;font-size:17px;color:#e8432d">+</span>
+            </div>
+          </div>
+          <p style="font-size:11px;line-height:1.7;color:#6b6158;margin:24px 0 0;text-wrap:pretty">Past results are not indicative of future performance. Real estate investment involves risk, including loss of principal. Nothing on this site is an offer to sell or a solicitation of an offer to buy any security. Investment opportunities are available to verified accredited investors only.</p>
+          <p style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:#6b6158;margin:20px 0 0">© 2026 Southern Specialty Properties</p>
+        </div>
+      </x-import>
+      <div style="margin-top:18px">
+        <div style="font-size:15px;font-weight:700;margin-bottom:6px">Footer · accordion</div>
+        <p style="font-size:13px;line-height:1.65;color:rgba(13,12,11,0.55);margin:0;text-wrap:pretty">The three desktop link columns collapse into accordions, first one open by default. Disclaimer stays full text — do not truncate it.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="max-width:1180px;margin:0 auto 28px">
+    <p style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 10px">02 · Core Pages</p>
+    <h2 style="font-size:30px;font-weight:700;letter-spacing:-0.025em;margin:0">Home, Fund, Record, Inventory, Detail.</h2>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:56px;max-width:1180px;margin:0 auto 88px">
+
+    <div style="width:390px">
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" width="{{ 390 }}" height="{{ 780 }}" hint-size="390px,780px">
+        <div style="min-height:100%;background:#f7f4ef;font-family:'DM Sans',system-ui,sans-serif;color:#0d0c0b;padding:74px 20px 40px">
+          <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(232,67,45,0.06);border:1px solid rgba(232,67,45,0.16);border-radius:999px;padding:6px 14px;margin-bottom:22px">
+            <span style="width:6px;height:6px;background:#e8432d;border-radius:999px;animation:ssp-pulse 2s ease-in-out infinite"></span>
+            <span style="font-family:'DM Mono',monospace;font-size:9px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:#e8432d">$10M Note · SSP Capital Fund I</span>
+          </div>
+          <h1 style="font-size:34px;font-weight:700;letter-spacing:-0.03em;line-height:0.95;margin:0 0 18px">Twelve percent, secured by houses we own <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#e8432d">outright.</span></h1>
+          <p style="font-size:15px;line-height:1.7;color:rgba(13,12,11,0.62);margin:0 0 24px;text-wrap:pretty">SSP Capital Fund I, LLC is raising $10,000,000 in secured promissory notes at a 12% annual coupon over a 36-month term. Eighty realized exits and $2.05M of net profit behind it. Verified accredited investors only.</p>
+          <button type="button" style="width:100%;height:52px;background:#0d0c0b;color:#fff;font-weight:600;font-size:15px;border:0;border-radius:14px;cursor:pointer;margin-bottom:10px">See the offering →</button>
+          <button type="button" style="width:100%;height:52px;background:#fff;color:rgba(13,12,11,0.65);font-weight:500;font-size:15px;border:1px solid rgba(13,12,11,0.10);border-radius:14px;cursor:pointer;margin-bottom:24px">Read the track record</button>
+          <div style="position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;border:1px solid rgba(13,12,11,0.06);background:linear-gradient(135deg,#e6e0d6,#d5cec1);display:flex;align-items:center;justify-content:center;margin-bottom:12px">
+            <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Property photo</span>
+            <div style="position:absolute;left:12px;top:12px;background:#e8432d;color:#fff;font-size:8px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;padding:5px 9px;border-radius:5px">Owned free and clear</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:36px">
+            <div style="background:#e8432d;border-radius:18px;padding:18px">
+              <div style="font-family:'DM Mono',monospace;font-size:28px;font-weight:500;color:#fff;line-height:1;letter-spacing:-0.02em;margin-bottom:6px">12.0%</div>
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.55)">Annual Coupon</div>
+            </div>
+            <div style="background:#fff;border:1px solid rgba(13,12,11,0.06);border-radius:18px;padding:18px">
+              <div style="font-family:'DM Mono',monospace;font-size:28px;font-weight:500;line-height:1;letter-spacing:-0.02em;margin-bottom:6px">$10M</div>
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Target Raise</div>
+            </div>
+          </div>
+          <p style="font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 14px">Indicative Terms</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(13,12,11,0.10);border:1px solid rgba(13,12,11,0.10);border-radius:18px;overflow:hidden;margin-bottom:36px">
+            <div style="background:#f7f4ef;padding:20px 16px">
+              <div style="font-family:'DM Mono',monospace;font-size:22px;font-weight:500;line-height:1;letter-spacing:-0.02em;margin-bottom:7px">$10,000,000</div>
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Target Raise</div>
+            </div>
+            <div style="background:#f7f4ef;padding:20px 16px">
+              <div style="font-family:'DM Mono',monospace;font-size:22px;font-weight:500;line-height:1;letter-spacing:-0.02em;margin-bottom:7px">12.0%</div>
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Coupon</div>
+            </div>
+            <div style="background:#f7f4ef;padding:20px 16px">
+              <div style="font-family:'DM Mono',monospace;font-size:22px;font-weight:500;line-height:1;letter-spacing:-0.02em;margin-bottom:7px">36 mo</div>
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Term</div>
+            </div>
+            <div style="background:#f7f4ef;padding:20px 16px">
+              <div style="font-family:'DM Mono',monospace;font-size:22px;font-weight:500;line-height:1;letter-spacing:-0.02em;margin-bottom:7px">$50,000</div>
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Minimum</div>
+            </div>
+          </div>
+          <div style="background:#0f0e0d;border-radius:20px;padding:28px 22px">
+            <p style="font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 12px">The Spread</p>
+            <h2 style="font-size:26px;font-weight:700;letter-spacing:-0.025em;line-height:1.05;color:#f0ebe3;margin:0 0 16px">What the machine earns, and what the note <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400">costs.</span></h2>
+            <p style="font-size:14px;line-height:1.7;color:#a89e91;margin:0;text-wrap:pretty">A 12% secured note sits inside a cost of capital this operation has already carried.</p>
+          </div>
+        </div>
+      </x-import>
+      <div style="margin-top:18px">
+        <div style="font-size:15px;font-weight:700;margin-bottom:6px">Home</div>
+        <p style="font-size:13px;line-height:1.65;color:rgba(13,12,11,0.55);margin:0;text-wrap:pretty">Hero copy first, imagery after the CTAs. Both hero buttons go full-width and stack. Stat tiles 2-up; the 6-cell terms grid becomes 2 × 3. State ticker keeps its marquee but drops to 44px tall.</p>
+      </div>
+    </div>
+
+    <div style="width:390px">
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" width="{{ 390 }}" height="{{ 780 }}" hint-size="390px,780px">
+        <div style="min-height:100%;background:#f7f4ef;font-family:'DM Sans',system-ui,sans-serif;color:#0d0c0b;padding:74px 20px 40px">
+          <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(232,67,45,0.06);border:1px solid rgba(232,67,45,0.16);border-radius:999px;padding:6px 14px;margin-bottom:20px">
+            <span style="width:6px;height:6px;background:#e8432d;border-radius:999px"></span>
+            <span style="font-family:'DM Mono',monospace;font-size:9px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:#e8432d">Reg D 506(c) · In Documentation</span>
+          </div>
+          <p style="font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(13,12,11,0.42);margin:0 0 14px">SSP Capital Fund I, LLC</p>
+          <h1 style="font-size:34px;font-weight:700;letter-spacing:-0.03em;line-height:0.95;margin:0 0 18px">Ten million dollars, at twelve percent, for thirty-six <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#e8432d">months.</span></h1>
+          <p style="font-size:15px;line-height:1.7;color:rgba(13,12,11,0.62);margin:0 0 24px;text-wrap:pretty">A secured note offering funding the continuation of a proven operation: short-cycle residential value-add on an 86-day median hold. The Fund owns its properties outright and carries no debt ahead of noteholders.</p>
+          <div style="background:#0f0e0d;border-radius:20px;padding:26px 22px;margin-bottom:32px">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:18px">
+              <span style="font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#f0ebe3">Indicative Terms</span>
+              <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:#6b6158">506(c)</span>
+            </div>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:16px 0;border-top:1px solid #201e1c">
+              <span style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6b6158">Target Raise</span>
+              <span style="font-family:'DM Mono',monospace;font-size:18px;font-weight:500;color:#f0ebe3;white-space:nowrap">$10,000,000</span>
+            </div>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:16px 0;border-top:1px solid #201e1c">
+              <span style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6b6158">Coupon, Per Annum</span>
+              <span style="font-family:'DM Mono',monospace;font-size:18px;font-weight:500;color:#f0ebe3;white-space:nowrap">12.0%</span>
+            </div>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:16px 0;border-top:1px solid #201e1c">
+              <span style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6b6158">Term</span>
+              <span style="font-family:'DM Mono',monospace;font-size:18px;font-weight:500;color:#f0ebe3;white-space:nowrap">36 mo</span>
+            </div>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:16px 0;border-top:1px solid #201e1c">
+              <span style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6b6158">Minimum</span>
+              <span style="font-family:'DM Mono',monospace;font-size:18px;font-weight:500;color:#f0ebe3;white-space:nowrap">$50,000</span>
+            </div>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:16px 0;border-top:1px solid #201e1c">
+              <span style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6b6158">Security</span>
+              <span style="font-family:'DM Mono',monospace;font-size:18px;font-weight:500;color:#f0ebe3;white-space:nowrap">First position</span>
+            </div>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:16px 0 0;border-top:1px solid #201e1c">
+              <span style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6b6158">Leverage Ahead</span>
+              <span style="font-family:'DM Mono',monospace;font-size:18px;font-weight:500;color:#f0ebe3;white-space:nowrap">None</span>
+            </div>
+          </div>
+          <p style="font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 14px">Coverage</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(13,12,11,0.10);border:1px solid rgba(13,12,11,0.10);border-radius:18px;overflow:hidden">
+            <div style="background:#f7f4ef;padding:20px 16px">
+              <div style="font-family:'DM Mono',monospace;font-size:26px;font-weight:500;line-height:1;margin-bottom:7px">~2.9×</div>
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Coupon Coverage</div>
+            </div>
+            <div style="background:#f7f4ef;padding:20px 16px">
+              <div style="font-family:'DM Mono',monospace;font-size:26px;font-weight:500;line-height:1;margin-bottom:7px">$1.2M</div>
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Coupon At Full Raise</div>
+            </div>
+            <div style="background:#f7f4ef;padding:20px 16px">
+              <div style="font-family:'DM Mono',monospace;font-size:26px;font-weight:500;line-height:1;margin-bottom:7px">15.9%</div>
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.3)">CoC Per Cycle</div>
+            </div>
+            <div style="background:#f7f4ef;padding:20px 16px">
+              <div style="font-family:'DM Mono',monospace;font-size:26px;font-weight:500;line-height:1;margin-bottom:7px">3.9×</div>
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Turns Per Year</div>
+            </div>
+          </div>
+          <p style="font-size:11px;line-height:1.7;color:rgba(13,12,11,0.42);margin:14px 0 0;text-wrap:pretty">Coverage figures are modeled from the company's realized averages at $10M committed and 85% deployment. They are estimates, not guarantees.</p>
+        </div>
+      </x-import>
+      <div style="margin-top:18px">
+        <div style="font-size:15px;font-weight:700;margin-bottom:6px">The Fund</div>
+        <p style="font-size:13px;line-height:1.65;color:rgba(13,12,11,0.55);margin:0;text-wrap:pretty">The dark term sheet keeps its label-left / value-right rows at 16px vertical padding. Long values stay on one line — never wrap "First position". Coverage stats 2-up.</p>
+      </div>
+    </div>
+
+    <div style="width:390px">
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" width="{{ 390 }}" height="{{ 780 }}" hint-size="390px,780px">
+        <div style="min-height:100%;background:#f7f4ef;font-family:'DM Sans',system-ui,sans-serif;color:#0d0c0b;padding-top:74px">
+          <div style="padding:0 20px">
+            <p style="font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 14px">Verified Closed Deals</p>
+            <h1 style="font-size:34px;font-weight:700;letter-spacing:-0.03em;line-height:0.95;margin:0 0 18px">Every deal we've closed. <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#e8432d">Including</span> the losses.</h1>
+            <p style="font-size:15px;line-height:1.7;color:rgba(13,12,11,0.62);margin:0 0 24px;text-wrap:pretty">Eighty closed acquisitions across fifteen states. Seven lost money. They are in the default view.</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(13,12,11,0.10);border:1px solid rgba(13,12,11,0.10);border-radius:18px;overflow:hidden;margin-bottom:24px">
+              <div style="background:#f7f4ef;padding:18px 16px">
+                <div style="font-family:'DM Mono',monospace;font-size:24px;font-weight:500;line-height:1;margin-bottom:6px">80</div>
+                <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Realized Exits</div>
+              </div>
+              <div style="background:#f7f4ef;padding:18px 16px">
+                <div style="font-family:'DM Mono',monospace;font-size:24px;font-weight:500;line-height:1;margin-bottom:6px">$8.49M</div>
+                <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Capital Deployed</div>
+              </div>
+              <div style="background:#f7f4ef;padding:18px 16px">
+                <div style="font-family:'DM Mono',monospace;font-size:24px;font-weight:500;line-height:1;margin-bottom:6px;color:#16a34a">$2.05M</div>
+                <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Profit Realized</div>
+              </div>
+              <div style="background:#f7f4ef;padding:18px 16px">
+                <div style="font-family:'DM Mono',monospace;font-size:24px;font-weight:500;line-height:1;margin-bottom:6px">86d</div>
+                <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Median Hold</div>
+              </div>
+            </div>
+          </div>
+          <div style="position:sticky;top:0;background:rgba(247,244,239,0.94);backdrop-filter:blur(14px);border-top:1px solid rgba(13,12,11,0.10);border-bottom:1px solid rgba(13,12,11,0.10);padding:12px 20px;display:flex;align-items:center;gap:10px;margin-bottom:20px">
+            <button type="button" style="flex:1;height:44px;background:rgba(13,12,11,0.06);border:0;border-radius:999px;font-size:13px;font-weight:600;color:#0d0c0b;cursor:pointer">Filters · 2</button>
+            <button type="button" style="flex:1;height:44px;background:#fff;border:1px solid rgba(13,12,11,0.10);border-radius:999px;font-size:13px;font-weight:600;color:#0d0c0b;cursor:pointer">Sort: Newest</button>
+          </div>
+          <div style="padding:0 20px 40px">
+            <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(13,12,11,0.42);margin:0 0 14px">Showing 80 deals</p>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="background:#fff;border:1px solid rgba(13,12,11,0.06);border-radius:18px;padding:18px">
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px">
+                  <div>
+                    <div style="font-size:15px;font-weight:700;line-height:1.3">4218 Magnolia Ave</div>
+                    <div style="font-size:12px;color:rgba(13,12,11,0.42)">Macon, GA · HUD</div>
+                  </div>
+                  <span style="font-size:8px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;padding:4px 8px;border-radius:5px;background:rgba(22,163,74,0.10);color:#16a34a;white-space:nowrap">JV</span>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(13,12,11,0.07);border-radius:10px;overflow:hidden">
+                  <div style="background:#f7f4ef;padding:10px 12px">
+                    <div style="font-family:'DM Mono',monospace;font-size:14px;font-weight:500;color:#16a34a;line-height:1;margin-bottom:5px">$31k</div>
+                    <div style="font-size:8px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:rgba(13,12,11,0.35)">Net Profit</div>
+                  </div>
+                  <div style="background:#f7f4ef;padding:10px 12px">
+                    <div style="font-family:'DM Mono',monospace;font-size:14px;font-weight:500;line-height:1;margin-bottom:5px;color:#16a34a">38.2%</div>
+                    <div style="font-size:8px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:rgba(13,12,11,0.35)">ROI</div>
+                  </div>
+                  <div style="background:#f7f4ef;padding:10px 12px">
+                    <div style="font-family:'DM Mono',monospace;font-size:14px;font-weight:500;line-height:1;margin-bottom:5px">74d</div>
+                    <div style="font-size:8px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:rgba(13,12,11,0.35)">Held</div>
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-family:'DM Mono',monospace;font-size:11px;color:rgba(13,12,11,0.42)">
+                  <span>Purchase $61,400</span>
+                  <span>All-in $94,100</span>
+                  <span>Sale $125,100</span>
+                </div>
+              </div>
+              <div style="background:#fff;border:1px solid rgba(13,12,11,0.06);border-radius:18px;padding:18px">
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px">
+                  <div>
+                    <div style="font-size:15px;font-weight:700;line-height:1.3">907 Beechwood Way</div>
+                    <div style="font-size:12px;color:rgba(13,12,11,0.42)">Tulsa, OK · REO</div>
+                  </div>
+                  <span style="font-size:8px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;padding:4px 8px;border-radius:5px;background:rgba(232,67,45,0.10);color:#e8432d;white-space:nowrap">Loss</span>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(13,12,11,0.07);border-radius:10px;overflow:hidden">
+                  <div style="background:#f7f4ef;padding:10px 12px">
+                    <div style="font-family:'DM Mono',monospace;font-size:14px;font-weight:500;color:#e8432d;line-height:1;margin-bottom:5px">-$9k</div>
+                    <div style="font-size:8px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:rgba(13,12,11,0.35)">Net Profit</div>
+                  </div>
+                  <div style="background:#f7f4ef;padding:10px 12px">
+                    <div style="font-family:'DM Mono',monospace;font-size:14px;font-weight:500;line-height:1;margin-bottom:5px;color:#e8432d">-21.4%</div>
+                    <div style="font-size:8px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:rgba(13,12,11,0.35)">ROI</div>
+                  </div>
+                  <div style="background:#f7f4ef;padding:10px 12px">
+                    <div style="font-family:'DM Mono',monospace;font-size:14px;font-weight:500;line-height:1;margin-bottom:5px">212d</div>
+                    <div style="font-size:8px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:rgba(13,12,11,0.35)">Held</div>
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-family:'DM Mono',monospace;font-size:11px;color:rgba(13,12,11,0.42)">
+                  <span>Purchase $79,800</span>
+                  <span>All-in $118,600</span>
+                  <span>Sale $109,300</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" style="width:100%;height:52px;margin-top:16px;background:transparent;border:1px solid rgba(13,12,11,0.12);border-radius:14px;font-size:14px;font-weight:600;color:#0d0c0b;cursor:pointer">Download CSV</button>
+          </div>
+        </div>
+      </x-import>
+      <div style="margin-top:18px">
+        <div style="font-size:15px;font-weight:700;margin-bottom:6px">Track Record</div>
+        <p style="font-size:13px;line-height:1.65;color:rgba(13,12,11,0.55);margin:0;text-wrap:pretty">The 10-column table becomes one card per deal: address + city/source, an outcome badge, a 3-metric strip (profit / ROI / held), and a mono line for purchase, all-in, sale. Four filter selects collapse into a "Filters" button that opens a bottom sheet; sort stays separate. Six header stats go 2-up.</p>
+      </div>
+    </div>
+
+    <div style="width:390px">
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" width="{{ 390 }}" height="{{ 780 }}" hint-size="390px,780px">
+        <div style="min-height:100%;background:#0f0e0d;font-family:'DM Sans',system-ui,sans-serif;padding:74px 20px 40px">
+          <p style="font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 14px">Deal Marketplace</p>
+          <h1 style="font-size:34px;font-weight:700;letter-spacing:-0.03em;line-height:0.95;color:#f0ebe3;margin:0 0 18px">Live deals, one partner <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#e8432d">each.</span></h1>
+          <p style="font-size:15px;line-height:1.7;color:#a89e91;margin:0 0 24px;text-wrap:pretty">Seventy-one properties are in the pipeline right now. These are the ones with an open equity position.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#2a2724;border:1px solid #2a2724;border-radius:18px;overflow:hidden;margin-bottom:28px">
+            <div style="background:#0f0e0d;padding:18px 16px">
+              <div style="font-family:'DM Mono',monospace;font-size:24px;font-weight:500;color:#f0ebe3;line-height:1;margin-bottom:6px">71</div>
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6b6158">In Pipeline</div>
+            </div>
+            <div style="background:#0f0e0d;padding:18px 16px">
+              <div style="font-family:'DM Mono',monospace;font-size:24px;font-weight:500;color:#f0ebe3;line-height:1;margin-bottom:6px">6</div>
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6b6158">Open Positions</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="background:#181614;border:1px solid #2a2724;border-radius:18px;overflow:hidden">
+              <div style="position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,#242019,#1a1714);display:flex;align-items:center;justify-content:center">
+                <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:#4a423a">Photo</span>
+                <div style="position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:6px;background:rgba(10,9,8,0.7);border:1px solid rgba(255,255,255,0.12);border-radius:999px;padding:5px 10px">
+                  <span style="width:6px;height:6px;border-radius:999px;background:#22c55e"></span>
+                  <span style="font-size:9px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:rgba(255,255,255,0.8)">Open</span>
+                </div>
+              </div>
+              <div style="padding:18px">
+                <div style="font-size:15px;font-weight:700;color:#f0ebe3;margin-bottom:4px">5140 Dogwood Ln</div>
+                <div style="font-size:12px;color:#6b6158;margin-bottom:16px">Birmingham, AL · HUD</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:#2a2724;border-radius:10px;overflow:hidden">
+                  <div style="background:#201e1b;padding:10px 12px">
+                    <div style="font-family:'DM Mono',monospace;font-size:14px;font-weight:500;color:#22c55e;line-height:1;margin-bottom:5px">$27k</div>
+                    <div style="font-size:8px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:#6b6158">Profit</div>
+                  </div>
+                  <div style="background:#201e1b;padding:10px 12px">
+                    <div style="font-family:'DM Mono',monospace;font-size:14px;font-weight:500;color:#f0ebe3;line-height:1;margin-bottom:5px">$71k</div>
+                    <div style="font-size:8px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:#6b6158">Capital</div>
+                  </div>
+                  <div style="background:#201e1b;padding:10px 12px">
+                    <div style="font-family:'DM Mono',monospace;font-size:14px;font-weight:500;color:#f0ebe3;line-height:1;margin-bottom:5px">80d</div>
+                    <div style="font-size:8px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:#6b6158">Hold</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style="background:#181614;border:1px solid #2a2724;border-radius:18px;overflow:hidden">
+              <div style="position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,#242019,#1a1714);display:flex;align-items:center;justify-content:center">
+                <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:#4a423a">Photo</span>
+                <div style="position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:6px;background:rgba(10,9,8,0.7);border:1px solid rgba(255,255,255,0.12);border-radius:999px;padding:5px 10px">
+                  <span style="width:6px;height:6px;border-radius:999px;background:#3b82f6"></span>
+                  <span style="font-size:9px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:rgba(255,255,255,0.8)">Funded</span>
+                </div>
+              </div>
+              <div style="padding:18px">
+                <div style="font-size:15px;font-weight:700;color:#f0ebe3;margin-bottom:4px">2276 Cypress Ct</div>
+                <div style="font-size:12px;color:#6b6158">Jacksonville, FL · HUD</div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:24px;border:1px solid #2a2724;border-radius:18px;padding:24px 20px">
+            <div style="font-size:16px;font-weight:700;color:#f0ebe3;margin-bottom:8px">Full underwriting is gated.</div>
+            <p style="font-size:13px;line-height:1.7;color:#a89e91;margin:0 0 18px;text-wrap:pretty">Comparable sales, the line-item rehab budget, contractor bids, and the exit model are available to verified accredited investors.</p>
+            <button type="button" style="width:100%;height:52px;background:#e8432d;color:#fff;font-weight:600;font-size:15px;border:0;border-radius:14px;cursor:pointer">Request Access →</button>
+          </div>
+        </div>
+      </x-import>
+      <div style="margin-top:18px">
+        <div style="font-size:15px;font-weight:700;margin-bottom:6px">Current Inventory</div>
+        <p style="font-size:13px;line-height:1.65;color:rgba(13,12,11,0.55);margin:0;text-wrap:pretty">Stays on the dark #0f0e0d ground. Cards go full-width single column with a 16:10 photo. Six pipeline stats reduce to the two that matter on a phone.</p>
+      </div>
+    </div>
+
+    <div style="width:390px">
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" width="{{ 390 }}" height="{{ 780 }}" hint-size="390px,780px">
+        <div style="min-height:100%;background:#0f0e0d;font-family:'DM Sans',system-ui,sans-serif;padding-top:54px">
+          <div style="height:52px;display:flex;align-items:center;padding:0 20px;border-bottom:1px solid #2a2724">
+            <span style="font-size:13px;font-weight:600;color:#a89e91">← All deals</span>
+          </div>
+          <div style="position:relative;height:240px;background:linear-gradient(135deg,#242019,#1a1714);display:flex;align-items:center;justify-content:center">
+            <span style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#4a423a">Photo 1 of 24</span>
+            <div style="position:absolute;right:14px;bottom:14px;background:rgba(10,9,8,0.7);border:1px solid rgba(255,255,255,0.12);border-radius:999px;padding:5px 12px;font-family:'DM Mono',monospace;font-size:10px;color:rgba(255,255,255,0.8)">1 / 24</div>
+          </div>
+          <div style="padding:24px 20px 40px">
+            <h1 style="font-size:30px;font-weight:700;letter-spacing:-0.03em;line-height:1;color:#f0ebe3;margin:0 0 8px">5140 Dogwood Ln</h1>
+            <p style="font-size:14px;color:#a89e91;margin:0 0 28px">Birmingham, AL · HUD acquisition</p>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+              <span style="font-size:9px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#6b6158;white-space:nowrap">Property</span>
+              <div style="flex:1;border-top:1px solid #2a2724"></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#2a2724;border:1px solid #2a2724;border-radius:16px;overflow:hidden;margin-bottom:32px">
+              <div style="background:#0f0e0d;padding:16px 14px">
+                <div style="font-family:'DM Mono',monospace;font-size:17px;font-weight:500;color:#f0ebe3;line-height:1;margin-bottom:6px">3</div>
+                <div style="font-size:9px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:#6b6158">Beds</div>
+              </div>
+              <div style="background:#0f0e0d;padding:16px 14px">
+                <div style="font-family:'DM Mono',monospace;font-size:17px;font-weight:500;color:#f0ebe3;line-height:1;margin-bottom:6px">2</div>
+                <div style="font-size:9px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:#6b6158">Baths</div>
+              </div>
+              <div style="background:#0f0e0d;padding:16px 14px">
+                <div style="font-family:'DM Mono',monospace;font-size:17px;font-weight:500;color:#f0ebe3;line-height:1;margin-bottom:6px">1,350</div>
+                <div style="font-size:9px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:#6b6158">Sq Ft</div>
+              </div>
+              <div style="background:#0f0e0d;padding:16px 14px">
+                <div style="font-family:'DM Mono',monospace;font-size:17px;font-weight:500;color:#f0ebe3;line-height:1;margin-bottom:6px">1978</div>
+                <div style="font-size:9px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:#6b6158">Year Built</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+              <span style="font-size:9px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#6b6158;white-space:nowrap">Projected economics</span>
+              <div style="flex:1;border-top:1px solid #2a2724"></div>
+            </div>
+            <div style="border:1px solid #2a2724;border-radius:16px;overflow:hidden">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 18px;border-bottom:1px solid #2a2724">
+                <span style="font-size:13px;color:#a89e91">Purchase price</span>
+                <span style="font-family:'DM Mono',monospace;font-size:14px;color:#f0ebe3">$52,000</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 18px;border-bottom:1px solid #2a2724">
+                <span style="font-size:13px;color:#a89e91">Rehab budget</span>
+                <span style="font-family:'DM Mono',monospace;font-size:14px;color:#f0ebe3">$19,000</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 18px;border-bottom:1px solid #2a2724">
+                <span style="font-size:13px;color:#a89e91">All-in basis</span>
+                <span style="font-family:'DM Mono',monospace;font-size:14px;color:#f0ebe3">$71,000</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 18px;background:rgba(34,197,94,0.06)">
+                <span style="font-size:13px;font-weight:600;color:#f0ebe3">Projected profit</span>
+                <span style="font-family:'DM Mono',monospace;font-size:14px;font-weight:500;color:#22c55e">$27k–$36k</span>
+              </div>
+            </div>
+          </div>
+          <div style="position:sticky;bottom:0;background:rgba(15,14,13,0.96);backdrop-filter:blur(14px);border-top:1px solid #2a2724;padding:14px 20px 20px">
+            <button type="button" style="width:100%;height:52px;background:#e8432d;color:#fff;font-weight:600;font-size:15px;border:0;border-radius:14px;cursor:pointer">Request full underwriting →</button>
+          </div>
+        </div>
+      </x-import>
+      <div style="margin-top:18px">
+        <div style="font-size:15px;font-weight:700;margin-bottom:6px">Property detail</div>
+        <p style="font-size:13px;line-height:1.65;color:rgba(13,12,11,0.55);margin:0;text-wrap:pretty">Thumbnail strip becomes a swipeable 240px gallery with a counter. Specs 2-up; the economics table keeps label-left / value-right rows at 15px padding. Sticky bottom CTA.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="max-width:1180px;margin:0 auto 28px">
+    <p style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 10px">03 · Story &amp; Forms</p>
+    <h2 style="font-size:30px;font-weight:700;letter-spacing:-0.025em;margin:0">About, Development, and the three forms.</h2>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:56px;max-width:1180px;margin:0 auto">
+
+    <div style="width:390px">
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" width="{{ 390 }}" height="{{ 780 }}" hint-size="390px,780px">
+        <div style="min-height:100%;background:#f7f4ef;font-family:'DM Sans',system-ui,sans-serif;color:#0d0c0b;padding:74px 20px 40px">
+          <h1 style="font-size:34px;font-weight:700;letter-spacing:-0.03em;line-height:0.95;margin:0 0 18px">We buy houses the hard way and show our <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#e8432d">math.</span></h1>
+          <p style="font-size:15px;line-height:1.7;color:rgba(13,12,11,0.62);margin:0 0 36px;text-wrap:pretty">An operating company, and now a fund alongside it. Eighty realized exits across fifteen states.</p>
+          <div style="border-top:1px solid rgba(13,12,11,0.10);padding-top:26px;margin-bottom:32px">
+            <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#e8432d;margin-bottom:8px">01</div>
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(13,12,11,0.42);margin-bottom:16px">What we do</div>
+            <h2 style="font-size:26px;font-weight:700;letter-spacing:-0.025em;line-height:1.05;margin:0 0 16px">Buy the house nobody else can close on.</h2>
+            <p style="font-size:15px;line-height:1.7;color:rgba(13,12,11,0.62);margin:0;text-wrap:pretty">Southern Specialty Properties is a Georgia-based real estate operating company. We acquire distressed single-family homes, renovate them to a repeatable standard, and sell into the entry-level segment.</p>
+          </div>
+          <div style="border-top:1px solid rgba(13,12,11,0.10);padding-top:26px;margin-bottom:32px">
+            <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#e8432d;margin-bottom:8px">02</div>
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(13,12,11,0.42);margin-bottom:16px">How we source</div>
+            <h2 style="font-size:26px;font-weight:700;letter-spacing:-0.025em;line-height:1.05;margin:0 0 16px">HUD homes, on the day they post.</h2>
+            <p style="font-size:15px;line-height:1.7;color:rgba(13,12,11,0.62);margin:0 0 24px;text-wrap:pretty">When HUD forecloses on an FHA-insured mortgage, the property is listed on a bidding platform with a published timeline.</p>
+            <p style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:22px;line-height:1.35;margin:0;padding-left:18px;border-left:2px solid #e8432d;text-wrap:pretty">The discount is not negotiated. It is structural.</p>
+          </div>
+          <div style="border-top:1px solid rgba(13,12,11,0.10);padding-top:26px">
+            <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#e8432d;margin-bottom:8px">06</div>
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(13,12,11,0.42);margin-bottom:18px">Leadership</div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div style="background:#fff;border:1px solid rgba(13,12,11,0.06);border-radius:18px;overflow:hidden;display:flex">
+                <div style="width:96px;flex-shrink:0;background:linear-gradient(135deg,#e6e0d6,#d5cec1)"></div>
+                <div style="padding:16px">
+                  <div style="font-size:15px;font-weight:700;margin-bottom:3px">Dustin Cole</div>
+                  <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:#e8432d;margin-bottom:10px">Owner</div>
+                  <div style="font-size:12px;line-height:1.6;color:rgba(13,12,11,0.62);text-wrap:pretty">Founder and signatory on all company transactions. Personally guarantees the notes.</div>
+                </div>
+              </div>
+              <div style="background:#fff;border:1px solid rgba(13,12,11,0.06);border-radius:18px;overflow:hidden;display:flex">
+                <div style="width:96px;flex-shrink:0;background:linear-gradient(135deg,#ded7cb,#cdc5b7)"></div>
+                <div style="padding:16px">
+                  <div style="font-size:15px;font-weight:700;margin-bottom:3px">Travis Vickers</div>
+                  <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:#e8432d;margin-bottom:10px">Managing Partner</div>
+                  <div style="font-size:12px;line-height:1.6;color:rgba(13,12,11,0.62);text-wrap:pretty">Runs operations, underwriting analytics, and the platform behind every published figure.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </x-import>
+      <div style="margin-top:18px">
+        <div style="font-size:15px;font-weight:700;margin-bottom:6px">About</div>
+        <p style="font-size:13px;line-height:1.65;color:rgba(13,12,11,0.55);margin:0;text-wrap:pretty">The two-column numbered sections stack: number and label above the heading. Pull quotes keep the 2px accent rule at 22px. Leadership cards go horizontal with a 96px photo so three fit without endless scroll. The 15-state grid becomes 3-up.</p>
+      </div>
+    </div>
+
+    <div style="width:390px">
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" width="{{ 390 }}" height="{{ 780 }}" hint-size="390px,780px">
+        <div style="min-height:100%;background:#f7f4ef;font-family:'DM Sans',system-ui,sans-serif;color:#0d0c0b;padding:74px 20px 40px">
+          <p style="font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 14px">Development Arm</p>
+          <h1 style="font-size:34px;font-weight:700;letter-spacing:-0.03em;line-height:0.95;margin:0 0 18px">Four townhouse projects in the <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#e8432d">Smokies.</span></h1>
+          <p style="font-size:15px;line-height:1.7;color:rgba(13,12,11,0.62);margin:0 0 24px;text-wrap:pretty">Ground-up construction in Gatlinburg and Sevier County, Tennessee. This is not an offering. It is here because it is what makes our renovation schedules credible.</p>
+          <div style="position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;border:1px solid rgba(13,12,11,0.06);background:linear-gradient(135deg,#e6e0d6,#d2cabc);display:flex;align-items:center;justify-content:center;margin-bottom:28px">
+            <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Townhouse elevation</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="background:#fff;border:1px solid rgba(13,12,11,0.06);border-radius:18px;overflow:hidden">
+              <div style="aspect-ratio:16/9;background:linear-gradient(135deg,#e6e0d6,#d5cec1);display:flex;align-items:center;justify-content:center">
+                <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Photo</span>
+              </div>
+              <div style="padding:20px">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px">
+                  <div style="font-size:18px;font-weight:700;letter-spacing:-0.01em">Baskins Creek</div>
+                  <span style="font-size:9px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;padding:5px 10px;border-radius:5px;background:rgba(13,12,11,0.06);color:rgba(13,12,11,0.5);white-space:nowrap">Under construction</span>
+                </div>
+                <p style="font-size:13px;line-height:1.65;color:rgba(13,12,11,0.62);margin:0">Gatlinburg, TN · 12 units</p>
+              </div>
+            </div>
+            <div style="background:#fff;border:1px solid rgba(13,12,11,0.06);border-radius:18px;overflow:hidden">
+              <div style="aspect-ratio:16/9;background:linear-gradient(135deg,#ded7cb,#cdc5b7);display:flex;align-items:center;justify-content:center">
+                <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(13,12,11,0.3)">Photo</span>
+              </div>
+              <div style="padding:20px">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px">
+                  <div style="font-size:18px;font-weight:700;letter-spacing:-0.01em">Sevier Ridge</div>
+                  <span style="font-size:9px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;padding:5px 10px;border-radius:5px;background:rgba(13,12,11,0.06);color:rgba(13,12,11,0.5);white-space:nowrap">Permitting</span>
+                </div>
+                <p style="font-size:13px;line-height:1.65;color:rgba(13,12,11,0.62);margin:0">Sevier County, TN · 8 units</p>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:11px;line-height:1.7;color:rgba(13,12,11,0.42);margin:22px 0 0;text-wrap:pretty">This line sits outside the Fund and is not part of the note collateral.</p>
+        </div>
+      </x-import>
+      <div style="margin-top:18px">
+        <div style="font-size:15px;font-weight:700;margin-bottom:6px">Development</div>
+        <p style="font-size:13px;line-height:1.65;color:rgba(13,12,11,0.55);margin:0;text-wrap:pretty">Hero image drops from 21:9 to 16:10. Project cards single column. The "not part of the note collateral" line stays visible on this screen — it is a disclosure, not decoration.</p>
+      </div>
+    </div>
+
+    <div style="width:390px">
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" width="{{ 390 }}" height="{{ 780 }}" hint-size="390px,780px">
+        <div style="min-height:100%;background:#f7f4ef;font-family:'DM Sans',system-ui,sans-serif;color:#0d0c0b;padding:74px 20px 40px">
+          <p style="font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 14px">Submit a Deal</p>
+          <h1 style="font-size:34px;font-weight:700;letter-spacing:-0.03em;line-height:0.95;margin:0 0 18px">Bring us a house. We close in <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#e8432d">cash.</span></h1>
+          <p style="font-size:15px;line-height:1.7;color:rgba(13,12,11,0.62);margin:0 0 28px;text-wrap:pretty">Agents, wholesalers, and owners. Fifteen states, any condition. We respond within one business day.</p>
+          <div style="background:#fff;border:1px solid rgba(13,12,11,0.06);border-radius:20px;padding:24px 20px;display:flex;flex-direction:column;gap:18px">
+            <div style="display:flex;flex-direction:column;gap:7px">
+              <label style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Property address</label>
+              <input placeholder="Street, city, state" style="background:#f7f4ef;border:1px solid rgba(13,12,11,0.10);border-radius:12px;padding:15px;font-size:16px;color:#0d0c0b;outline:none;width:100%" />
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px">
+              <label style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Asking price</label>
+              <input placeholder="$" style="background:#f7f4ef;border:1px solid rgba(13,12,11,0.10);border-radius:12px;padding:15px;font-size:16px;color:#0d0c0b;outline:none;width:100%" />
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px">
+              <label style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Condition</label>
+              <select style="background:#f7f4ef;border:1px solid rgba(13,12,11,0.10);border-radius:12px;padding:15px;font-size:16px;color:#0d0c0b;outline:none;width:100%">
+                <option>Needs full renovation</option>
+                <option>Cosmetic only</option>
+                <option>Move-in ready</option>
+              </select>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px">
+              <label style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Your name</label>
+              <input placeholder="Full name" style="background:#f7f4ef;border:1px solid rgba(13,12,11,0.10);border-radius:12px;padding:15px;font-size:16px;color:#0d0c0b;outline:none;width:100%" />
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px">
+              <label style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Email</label>
+              <input placeholder="you@example.com" style="background:#f7f4ef;border:1px solid rgba(13,12,11,0.10);border-radius:12px;padding:15px;font-size:16px;color:#0d0c0b;outline:none;width:100%" />
+            </div>
+            <button type="button" style="width:100%;height:52px;background:#0d0c0b;color:#fff;font-weight:600;font-size:15px;border:0;border-radius:14px;cursor:pointer">Submit the Deal →</button>
+            <span style="font-size:12px;color:rgba(13,12,11,0.42)">We respond within one business day.</span>
+          </div>
+        </div>
+      </x-import>
+      <div style="margin-top:18px">
+        <div style="font-size:15px;font-weight:700;margin-bottom:6px">Submit a Deal</div>
+        <p style="font-size:13px;line-height:1.65;color:rgba(13,12,11,0.55);margin:0;text-wrap:pretty">All fields one per row. Inputs are 16px text with 15px padding — 16px prevents iOS zoom-on-focus. Submit is full-width, never floating.</p>
+      </div>
+    </div>
+
+    <div style="width:390px">
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" width="{{ 390 }}" height="{{ 780 }}" hint-size="390px,780px">
+        <div style="min-height:100%;background:#f7f4ef;font-family:'DM Sans',system-ui,sans-serif;color:#0d0c0b;padding:74px 20px 40px">
+          <p style="font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 14px">Request the Overview</p>
+          <h1 style="font-size:34px;font-weight:700;letter-spacing:-0.03em;line-height:0.95;margin:0 0 18px">Verified accredited investors <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#e8432d">only.</span></h1>
+          <p style="font-size:15px;line-height:1.7;color:rgba(13,12,11,0.62);margin:0 0 28px;text-wrap:pretty">Rule 506(c) requires third-party verification for every subscriber. Tell us how you qualify and we will send the full investor overview.</p>
+          <div style="background:#fff;border:1px solid rgba(13,12,11,0.06);border-radius:20px;padding:24px 20px;display:flex;flex-direction:column;gap:18px">
+            <div style="display:flex;flex-direction:column;gap:7px">
+              <label style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Name</label>
+              <input placeholder="Full name" style="background:#f7f4ef;border:1px solid rgba(13,12,11,0.10);border-radius:12px;padding:15px;font-size:16px;color:#0d0c0b;outline:none;width:100%" />
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px">
+              <label style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Email</label>
+              <input placeholder="you@example.com" style="background:#f7f4ef;border:1px solid rgba(13,12,11,0.10);border-radius:12px;padding:15px;font-size:16px;color:#0d0c0b;outline:none;width:100%" />
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px">
+              <label style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Accreditation basis</label>
+              <select style="background:#f7f4ef;border:1px solid rgba(13,12,11,0.10);border-radius:12px;padding:15px;font-size:16px;color:#0d0c0b;outline:none;width:100%">
+                <option>Income over $200k individually</option>
+                <option>Income over $300k jointly</option>
+                <option>Net worth over $1M</option>
+                <option>Series 7, 65, or 82 holder</option>
+                <option>Entity with over $5M in assets</option>
+                <option>Not sure — I'd like to discuss it</option>
+              </select>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px">
+              <label style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Typical check size</label>
+              <select style="background:#f7f4ef;border:1px solid rgba(13,12,11,0.10);border-radius:12px;padding:15px;font-size:16px;color:#0d0c0b;outline:none;width:100%">
+                <option>Under $50,000</option>
+                <option>$50,000 – $100,000</option>
+                <option>$100,000 – $250,000</option>
+                <option>Over $250,000</option>
+              </select>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px">
+              <label style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">Timeline</label>
+              <select style="background:#f7f4ef;border:1px solid rgba(13,12,11,0.10);border-radius:12px;padding:15px;font-size:16px;color:#0d0c0b;outline:none;width:100%">
+                <option>Ready now</option>
+                <option>Next 30 days</option>
+                <option>Next quarter</option>
+                <option>Just watching for now</option>
+              </select>
+            </div>
+            <button type="button" style="width:100%;height:52px;background:#0d0c0b;color:#fff;font-weight:600;font-size:15px;border:0;border-radius:14px;cursor:pointer">Request Access →</button>
+            <p style="font-size:11px;line-height:1.7;color:rgba(13,12,11,0.42);margin:0;text-wrap:pretty">This is not an offer to sell or a solicitation of an offer to buy any security. Investment opportunities are available to verified accredited investors only. Past results are not indicative of future performance.</p>
+          </div>
+        </div>
+      </x-import>
+      <div style="margin-top:18px">
+        <div style="font-size:15px;font-weight:700;margin-bottom:6px">Request the Overview</div>
+        <p style="font-size:13px;line-height:1.65;color:rgba(13,12,11,0.55);margin:0;text-wrap:pretty">Seven desktop fields become seven stacked rows; phone and referral move below the fold. The 506(c) disclaimer stays inside the card under the button. Success state replaces the card in place — same as desktop.</p>
+      </div>
+    </div>
+
+    <div style="width:390px">
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" width="{{ 390 }}" height="{{ 780 }}" hint-size="390px,780px">
+        <div style="min-height:100%;background:#f7f4ef;font-family:'DM Sans',system-ui,sans-serif;color:#0d0c0b;padding:74px 20px 40px">
+          <p style="font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 14px">Contact</p>
+          <h1 style="font-size:34px;font-weight:700;letter-spacing:-0.03em;line-height:0.95;margin:0 0 28px">Talk to a <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#e8432d">person.</span></h1>
+          <div style="display:flex;flex-direction:column;gap:1px;background:rgba(13,12,11,0.10);border:1px solid rgba(13,12,11,0.10);border-radius:18px;overflow:hidden;margin-bottom:32px">
+            <div style="background:#f7f4ef;padding:24px 20px">
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42);margin-bottom:12px">Investors</div>
+              <p style="font-size:14px;line-height:1.7;color:rgba(13,12,11,0.62);margin:0 0 16px">Accreditation, open deals, and portal access.</p>
+              <button type="button" style="width:100%;height:48px;background:#0d0c0b;color:#fff;font-weight:600;font-size:14px;border:0;border-radius:12px;cursor:pointer">Request Access →</button>
+            </div>
+            <div style="background:#f7f4ef;padding:24px 20px">
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42);margin-bottom:12px">Agents &amp; sellers</div>
+              <p style="font-size:14px;line-height:1.7;color:rgba(13,12,11,0.62);margin:0 0 16px">Have a property. Cash, any condition, fifteen states.</p>
+              <button type="button" style="width:100%;height:48px;background:transparent;color:#0d0c0b;font-weight:600;font-size:14px;border:1px solid rgba(13,12,11,0.12);border-radius:12px;cursor:pointer">Submit a Deal →</button>
+            </div>
+            <div style="background:#f7f4ef;padding:24px 20px">
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42);margin-bottom:12px">Lenders &amp; partners</div>
+              <p style="font-size:14px;line-height:1.7;color:rgba(13,12,11,0.62);margin:0 0 16px">Deal-level records, volume, and loss experience on request.</p>
+              <button type="button" style="width:100%;height:48px;background:transparent;color:#0d0c0b;font-weight:600;font-size:14px;border:1px solid rgba(13,12,11,0.12);border-radius:12px;cursor:pointer">Track Record →</button>
+            </div>
+          </div>
+          <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42);margin-bottom:12px">Office</div>
+          <p style="font-size:15px;line-height:1.8;color:rgba(13,12,11,0.62);margin:0 0 8px">Southern Specialty Properties, LLC<br />Dacula, Georgia<br /><span style="font-family:'DM Mono',monospace;font-size:14px">dustin@sspiproperties.com</span></p>
+          <div style="display:flex;flex-direction:column;gap:10px;margin:18px 0 32px">
+            <button type="button" style="width:100%;height:48px;background:#e8432d;color:#fff;font-weight:600;font-size:14px;border:0;border-radius:12px;cursor:pointer">Call (770) 480-8675</button>
+            <button type="button" style="width:100%;height:48px;background:#fff;color:#0d0c0b;font-weight:600;font-size:14px;border:1px solid rgba(13,12,11,0.10);border-radius:12px;cursor:pointer">Email us</button>
+          </div>
+          <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42);margin-bottom:12px">Legal</div>
+          <p style="font-size:13px;line-height:1.8;color:rgba(13,12,11,0.62);margin:0;text-wrap:pretty">Southern Specialty Properties, LLC is a Georgia limited liability company. Nothing on this site is an offer to sell or a solicitation of an offer to buy any security. Investment opportunities are available to verified accredited investors only. Past results are not indicative of future performance. Real estate investment involves risk, including loss of principal.</p>
+        </div>
+      </x-import>
+      <div style="margin-top:18px">
+        <div style="font-size:15px;font-weight:700;margin-bottom:6px">Contact</div>
+        <p style="font-size:13px;line-height:1.65;color:rgba(13,12,11,0.55);margin:0;text-wrap:pretty">Three audience cards stack with hairline dividers, each keeping its own full-width button. Phone number becomes a tel: button, email a mailto: button — the one place mobile gains an affordance desktop does not have.</p>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

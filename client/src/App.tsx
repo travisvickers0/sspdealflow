@@ -5,10 +5,10 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
+import Fund from "@/pages/Fund";
 import SignIn from "@/pages/SignIn";
 import SignUp from "@/pages/SignUp";
 import Properties from "@/pages/Properties";
-import HowItWorks from "@/pages/HowItWorks";
 import PropertyDetail from "@/pages/PropertyDetail";
 import Invest from "@/pages/Invest";
 import Admin from "@/pages/Admin";
@@ -67,10 +67,11 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/fund" component={Fund} />
       <Route path="/signin" component={SignIn} />
       <Route path="/signup" component={SignUp} />
-      <Route path="/properties">{() => <ProtectedRoute component={Properties} />}</Route>
-      <Route path="/how-it-works" component={HowItWorks} />
+      <Route path="/properties" component={Properties} />
+      <Route path="/how-it-works">{() => <Redirect to="/fund" />}</Route>
       <Route path="/investor-intro" component={InvestorIntroRedirect} />
       <Route path="/investors" component={MetaLanding} />
       <Route path="/qualify" component={Qualify} />
@@ -81,7 +82,8 @@ function Router() {
       <Route path="/submit-a-deal" component={SubmitDeal} />
       <Route path="/contact" component={Contact} />
       <Route path="/track-record/:slug" component={ClosedDealDetail} />
-      <Route path="/property/:slug" component={PropertyDetail} />
+      <Route path="/properties/:slug" component={PropertyDetail} />
+      <Route path="/property/:slug">{(params) => <Redirect to={`/properties/${params.slug}`} />}</Route>
       <Route path="/invest/:propertyId" component={Invest} />
       <Route path="/admin" component={AdminRoute} />
       <Route component={NotFound} />

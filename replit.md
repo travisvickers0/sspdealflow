@@ -144,4 +144,26 @@ Preferred communication style: Simple, everyday language.
 **Development Dependencies**
 - tsx for running TypeScript directly in development
 - drizzle-kit for database schema management and migrations
+
+## Approved SSP Fund I redesign guardrails
+
+The implementation source of truth is `docs/design/HANDOFF.md`, then the desktop and mobile
+HTML references in `docs/design/`. The repository root `.cursorrules` contains the complete
+rules and must be read before redesign work.
+
+- The public offering is SSP Capital Fund I, LLC: a $10,000,000 Reg D 506(c) secured-note
+  offering with a 12.0% annual coupon and a 36-month term.
+- Static numbers and legal copy come from `client/src/content.ts`; API data supplies properties
+  and closed deals. Never hardcode marketing figures in JSX.
+- Do not use the obsolete values 79 deals, 17 states, 105% ROI, $6M, $720k, or 99-day hold.
+- Do not use “guaranteed,” “risk-free,” “projected return,” “expected return,” “passive income,”
+  or “wealth building.” Operator economics are not noteholder returns.
+- Keep the preliminary-overview/not-an-offer paragraph on every offering surface, all eight risk
+  factors verbatim, all seven losing deals in the default track-record view, and the development
+  outside-the-Fund disclosure.
+- Use verified accredited investor language; the Fund has no leverage ahead of the notes.
+- Keep the existing React, TypeScript, Vite, Tailwind, wouter, shadcn/ui, lucide-react, and React
+  Query stack. Add no dependencies and do not change API routes, schema, or query keys for UI work.
+- Use only the design tokens registered in `client/src/index.css`. Preserve accessibility and
+  existing `data-testid` attributes; add `{action}-{target}` test IDs to interactive elements.
 - Tailwind CSS with autoprefixer via PostCSS

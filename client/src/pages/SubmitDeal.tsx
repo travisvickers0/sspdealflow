@@ -1,225 +1,75 @@
+import { FormEvent, useState } from "react";
 import { Layout } from "@/components/Layout";
-import { AccentWord } from "@/components/marketing";
-import { apiRequest } from "@/lib/queryClient";
-import { FormEvent, useEffect, useState } from "react";
+import { Accent, Eyebrow } from "@/components/ssp";
+import { FORM_OPTIONS } from "@/content";
 
-const fieldClass =
-  "w-full min-w-0 bg-[#f7f4ef] border border-[rgba(13,12,11,0.10)] rounded-[12px] px-[15px] py-[13px] text-[14px] text-[#0d0c0b] outline-none focus:border-[rgba(13,12,11,0.25)]";
-const labelClass =
-  "text-[10px] font-semibold tracking-[0.1em] uppercase text-[rgba(13,12,11,0.42)]";
+const inputClass = "min-h-[50px] w-full min-w-0 rounded-[var(--radius-button)] border border-ink-hairline bg-paper px-[15px] text-base text-ink outline-none transition-colors focus:border-brand-accent";
+const labelClass = "text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-caption";
 
 export default function SubmitDeal() {
-  const [submitted, setSubmitted] = useState(false);
+  const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
-  const [form, setForm] = useState({
-    address: "",
-    county: "",
-    askingPrice: "",
-    condition: "Light cosmetic",
-    occupancy: "Vacant",
-    name: "",
-    contact: "",
-    notes: "",
-  });
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  const set = (key: keyof typeof form) => (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
-  ) => {
-    setError("");
-    setForm((prev) => ({ ...prev, [key]: e.target.value }));
-  };
-
-  const onSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!form.address.trim() || !form.name.trim() || !form.contact.trim()) {
-      setError("Address, name, and phone or email are required.");
-      return;
-    }
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     setSubmitting(true);
+    setError("");
+    const form = new FormData(event.currentTarget);
+    const values = Object.fromEntries(form.entries());
     try {
-      await apiRequest("POST", "/api/submit-deal", form);
-      setSubmitted(true);
-    } catch {
-      setError("Something went wrong. Please try again in a moment.");
+      const response = await fetch("/api/submit-deal", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...values,
+          contact: `${values.email} · ${values.phone}`,
+          notes: `Beds: ${values.beds || "—"} · Baths: ${values.baths || "—"}\n${values.notes || ""}`,
+        }),
+      });
+      if (!response.ok) throw new Error("Submission could not be sent.");
+      setSent(true);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Submission could not be sent.");
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <Layout transparentNavDark>
-      <div className="bg-[#f7f4ef] text-[#0d0c0b]">
-        <section className="px-6 sm:px-10 lg:px-6 pt-[72px] pb-24">
-          <div className="max-w-[1000px] mx-auto">
-            <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#e8432d] mb-[18px]">
-              Agents · Wholesalers · Sellers
-            </p>
-            <h1
-              className="font-bold tracking-[-0.03em] leading-[0.96] m-0 mb-5"
-              style={{ fontSize: "clamp(40px,4.6vw,58px)" }}
-            >
-              Bring us a <AccentWord>property.</AccentWord>
-            </h1>
-            <p className="text-[16px] leading-[1.75] text-[rgba(13,12,11,0.62)] m-0 mb-10 max-w-[640px] text-pretty">
-              We buy distressed single-family homes in any condition, cash, in seventeen states. Occupied, fire-damaged,
-              deferred maintenance, title issues — send it. We underwrite same day and answer within one business day.
-            </p>
+    <Layout>
+      <section className="px-5 pb-24 pt-12 lg:px-6 lg:pt-[72px]">
+        <div className="mx-auto max-w-[1000px]">
+          <Eyebrow>Agents · Wholesalers · Sellers</Eyebrow>
+          <h1 className="mb-5 text-[clamp(40px,4.6vw,58px)] font-bold leading-[0.96] tracking-[-0.03em]">Bring us a <Accent>property.</Accent></h1>
+          <p className="mb-10 max-w-[640px] text-base leading-[1.75] text-ink-body">We buy distressed single-family homes in any condition, cash, in fifteen states. Occupied, fire-damaged, deferred maintenance, title issues — send it. We underwrite same day and answer within one business day.</p>
 
-            {submitted ? (
-              <div className="bg-white border border-[rgba(13,12,11,0.06)] rounded-[20px] p-11 shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
-                <div className="font-mono text-[10px] tracking-[0.12em] uppercase text-[#16a34a] mb-3.5">Received</div>
-                <h2 className="text-[28px] font-bold tracking-[-0.02em] m-0 mb-3">We have the property.</h2>
-                <p className="text-[15px] leading-[1.75] text-[rgba(13,12,11,0.62)] m-0 max-w-[520px] text-pretty">
-                  Acquisitions will underwrite it and come back to you within one business day with a number or a pass.
-                  Either way, you get an answer.
-                </p>
+          {sent ? (
+            <div className="rounded-[var(--radius-card)] border border-ink-cardline bg-white p-8 shadow-[var(--shadow-card)] sm:p-11">
+              <div className="mb-3.5 font-mono text-[10px] uppercase tracking-[0.12em] text-gain">Received</div>
+              <h2 className="mb-3 text-[28px] font-bold tracking-[-0.02em]">We have the property.</h2>
+              <p className="max-w-[520px] text-[15px] leading-[1.75] text-ink-body">Acquisitions will underwrite it and come back to you within one business day with a number or a pass. Either way, you get an answer.</p>
+            </div>
+          ) : (
+            <form onSubmit={submit} className="grid min-w-0 gap-[18px] rounded-[var(--radius-card)] border border-ink-cardline bg-white p-5 shadow-[var(--shadow-card)] sm:grid-cols-2 sm:p-8">
+              <label className="flex min-w-0 flex-col gap-1.5 sm:col-span-2"><span className={labelClass}>Property address</span><input required name="address" data-testid="input-address" placeholder={FORM_OPTIONS.submit.addressPlaceholder} className={inputClass} /></label>
+              <label className="flex min-w-0 flex-col gap-1.5"><span className={labelClass}>Asking price</span><input required name="askingPrice" data-testid="input-price" placeholder={FORM_OPTIONS.submit.pricePlaceholder} className={inputClass} /></label>
+              <label className="flex min-w-0 flex-col gap-1.5"><span className={labelClass}>Condition</span><select required name="condition" data-testid="select-condition" className={inputClass}><option value="">Select condition</option>{FORM_OPTIONS.submit.conditions.map((option) => <option key={option}>{option}</option>)}</select></label>
+              <label className="flex min-w-0 flex-col gap-1.5"><span className={labelClass}>Beds</span><input name="beds" inputMode="numeric" data-testid="input-beds" placeholder={FORM_OPTIONS.submit.bedsPlaceholder} className={inputClass} /></label>
+              <label className="flex min-w-0 flex-col gap-1.5"><span className={labelClass}>Baths</span><input name="baths" inputMode="decimal" data-testid="input-baths" placeholder={FORM_OPTIONS.submit.bathsPlaceholder} className={inputClass} /></label>
+              <label className="flex flex-col gap-1.5"><span className={labelClass}>Your name</span><input required name="name" data-testid="input-name" placeholder="Full name" className={inputClass} /></label>
+              <label className="flex flex-col gap-1.5"><span className={labelClass}>Email</span><input required type="email" name="email" data-testid="input-email" placeholder="you@example.com" className={inputClass} /></label>
+              <label className="flex min-w-0 flex-col gap-1.5 sm:col-span-2"><span className={labelClass}>Phone</span><input required type="tel" name="phone" data-testid="input-phone" placeholder={FORM_OPTIONS.submit.phonePlaceholder} className={inputClass} /></label>
+              <label className="flex flex-col gap-1.5 sm:col-span-2"><span className={labelClass}>Notes and photo links</span><textarea name="notes" data-testid="input-notes" rows={4} placeholder="Anything we should know. Paste a photo link or MLS number." className={`${inputClass} resize-y py-[15px]`} /></label>
+              <div className="flex flex-wrap items-center gap-[18px] sm:col-span-2">
+                <button type="submit" disabled={submitting} data-testid="button-submit-deal" className="min-h-12 rounded-[var(--radius-button)] bg-ink px-7 text-sm font-semibold text-white transition-colors hover:bg-brand-accent disabled:opacity-50">{submitting ? "Sending…" : "Submit Property →"}</button>
+                <span className="text-xs text-ink-caption">We respond within one business day.</span>
               </div>
-            ) : (
-              <form
-                onSubmit={onSubmit}
-                className="bg-white border border-[rgba(13,12,11,0.06)] rounded-[20px] p-8 shadow-[0_2px_8px_rgba(0,0,0,0.04)] grid grid-cols-1 md:grid-cols-2 gap-[18px]"
-              >
-                <div className="md:col-span-2 flex flex-col gap-[7px] min-w-0">
-                  <label className={labelClass} htmlFor="input-address">
-                    Property address
-                  </label>
-                  <input
-                    id="input-address"
-                    required
-                    data-testid="input-address"
-                    placeholder="1428 Sycamore Ave, Macon, GA 31204"
-                    className={fieldClass}
-                    value={form.address}
-                    onChange={set("address")}
-                  />
-                </div>
-                <div className="flex flex-col gap-[7px] min-w-0">
-                  <label className={labelClass} htmlFor="input-county">
-                    County
-                  </label>
-                  <input
-                    id="input-county"
-                    data-testid="input-county"
-                    placeholder="Bibb"
-                    className={fieldClass}
-                    value={form.county}
-                    onChange={set("county")}
-                  />
-                </div>
-                <div className="flex flex-col gap-[7px] min-w-0">
-                  <label className={labelClass} htmlFor="input-price">
-                    Asking price
-                  </label>
-                  <input
-                    id="input-price"
-                    data-testid="input-price"
-                    placeholder="$78,000"
-                    className={fieldClass}
-                    value={form.askingPrice}
-                    onChange={set("askingPrice")}
-                  />
-                </div>
-                <div className="flex flex-col gap-[7px] min-w-0">
-                  <label className={labelClass} htmlFor="select-condition">
-                    Condition
-                  </label>
-                  <select
-                    id="select-condition"
-                    data-testid="select-condition"
-                    className={fieldClass}
-                    value={form.condition}
-                    onChange={set("condition")}
-                  >
-                    <option>Light cosmetic</option>
-                    <option>Full renovation</option>
-                    <option>Major structural</option>
-                    <option>Unknown</option>
-                  </select>
-                </div>
-                <div className="flex flex-col gap-[7px] min-w-0">
-                  <label className={labelClass} htmlFor="select-occupancy">
-                    Occupancy
-                  </label>
-                  <select
-                    id="select-occupancy"
-                    data-testid="select-occupancy"
-                    className={fieldClass}
-                    value={form.occupancy}
-                    onChange={set("occupancy")}
-                  >
-                    <option>Vacant</option>
-                    <option>Owner-occupied</option>
-                    <option>Tenant-occupied</option>
-                  </select>
-                </div>
-                <div className="flex flex-col gap-[7px] min-w-0">
-                  <label className={labelClass} htmlFor="input-name">
-                    Your name
-                  </label>
-                  <input
-                    id="input-name"
-                    required
-                    data-testid="input-name"
-                    placeholder="Full name"
-                    className={fieldClass}
-                    value={form.name}
-                    onChange={set("name")}
-                  />
-                </div>
-                <div className="flex flex-col gap-[7px] min-w-0">
-                  <label className={labelClass} htmlFor="input-contact">
-                    Phone or email
-                  </label>
-                  <input
-                    id="input-contact"
-                    required
-                    data-testid="input-contact"
-                    placeholder="you@example.com"
-                    className={fieldClass}
-                    value={form.contact}
-                    onChange={set("contact")}
-                  />
-                </div>
-                <div className="md:col-span-2 flex flex-col gap-[7px] min-w-0">
-                  <label className={labelClass} htmlFor="input-notes">
-                    Notes and photo links
-                  </label>
-                  <textarea
-                    id="input-notes"
-                    data-testid="input-notes"
-                    rows={3}
-                    placeholder="Anything we should know. Paste a photo link or MLS number."
-                    className={`${fieldClass} resize-y`}
-                    value={form.notes}
-                    onChange={set("notes")}
-                  />
-                </div>
-                {error ? (
-                  <p className="md:col-span-2 text-[13px] text-[#e8432d] m-0" role="alert">
-                    {error}
-                  </p>
-                ) : null}
-                <div className="md:col-span-2 flex items-center gap-[18px] flex-wrap">
-                  <button
-                    type="submit"
-                    data-testid="button-submit-deal"
-                    disabled={submitting}
-                    className="bg-[#0d0c0b] hover:bg-[#e8432d] text-white font-semibold text-[14px] px-7 py-3.5 rounded-[12px] cursor-pointer transition-colors disabled:opacity-60"
-                  >
-                    {submitting ? "Sending…" : "Submit Property →"}
-                  </button>
-                  <span className="text-[12px] text-[rgba(13,12,11,0.42)]">We respond within one business day.</span>
-                </div>
-              </form>
-            )}
-          </div>
-        </section>
-      </div>
+              {error ? <p role="alert" className="text-sm text-brand-accent sm:col-span-2">{error}</p> : null}
+            </form>
+          )}
+        </div>
+      </section>
     </Layout>
   );
 }
