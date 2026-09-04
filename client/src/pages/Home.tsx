@@ -70,7 +70,7 @@ export default function Home() {
           <div>
             <Eyebrow live>{PAGE_COPY.home.eyebrow}</Eyebrow>
             <h1 className="mb-[22px] text-[34px] font-bold leading-[0.95] tracking-[-0.03em] sm:text-[clamp(44px,5.3vw,76px)] sm:leading-[0.88]">
-              Twelve percent,<br />secured by houses<br />we own <Accent>{PAGE_COPY.home.accent}</Accent>
+              <span className="relative -left-[2px]">Twelve percent,</span><br />secured by houses<br />we own <Accent>{PAGE_COPY.home.accent}</Accent>
             </h1>
             <p className="mb-8 max-w-[520px] text-base leading-[1.75] text-ink-body">{PAGE_COPY.home.lede}</p>
             <div className="flex flex-col gap-3 sm:flex-row">
