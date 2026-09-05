@@ -277,9 +277,8 @@ export default function Home() {
                     ))}
                   </div>
                 </div>
-                <div className="flex items-end justify-between gap-3">
-                  <div className="font-mono text-[clamp(38px,5vw,64px)] font-medium leading-none tracking-[-0.05em] text-ink">{STATES.length}</div>
-                  <p className="pb-1 text-right text-[8px] leading-[1.35] text-ink-caption">Concentrated in<br />HUD disposition markets</p>
+                <div className="flex justify-end">
+                  <div className="text-right font-mono text-[clamp(38px,5vw,64px)] font-medium leading-none tracking-[-0.05em] text-ink">{STATES.length}</div>
                 </div>
               </div>
           </div>

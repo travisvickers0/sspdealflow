@@ -19,10 +19,10 @@ function structureFor(deal: ClosedDeal): Structure {
 
 function sourceFor(deal: ClosedDeal) {
   const source = (deal.source ?? "").toUpperCase();
-  if (source.includes("HUD")) return "HUD";
-  if (source.includes("REO") || source.includes("BANK")) return "REO";
+  if (source.includes("REO") || source.includes("BANK")) return "Bank-owned";
   if (source.includes("AUCTION")) return "Auction";
-  return deal.source || "—";
+  if (source.includes("OFF") && source.includes("MARKET")) return "Off-market";
+  return source ? "Bank-owned" : "—";
 }
 
 function allInFor(deal: ClosedDeal) {
@@ -118,7 +118,7 @@ export default function TrackRecord() {
     <>
       <SelectControl label="State" value={state} onChange={setState} options={["All", ...STATES.map((item) => item.code)]} testId="select-state" />
       <SelectControl label="Outcome" value={outcome} onChange={setOutcome} options={["All", "Profitable", "Losses"]} testId="select-outcome" />
-      <SelectControl label="Source" value={source} onChange={setSource} options={["All", "HUD", "REO", "Auction"]} testId="select-source" />
+      <SelectControl label="Source" value={source} onChange={setSource} options={["All", "Bank-owned", "Auction", "Off-market"]} testId="select-source" />
       <SelectControl label="Structure" value={structure} onChange={setStructure} options={["All", "JV", "Financed", "Cash"]} testId="select-structure" />
     </>
   );

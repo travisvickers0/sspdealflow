@@ -1435,7 +1435,7 @@ Required JSON structure:
   "city": "city name",
   "state": "2-letter state code",
   "zip": "zip code or null",
-  "source": "HUD or Off-Market",
+  "source": "Bank-Owned or Off-Market",
   "purchasePrice": number,
   "salePrice": number or null,
   "dealProfit": number,

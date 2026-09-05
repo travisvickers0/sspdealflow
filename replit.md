@@ -162,6 +162,9 @@ rules and must be read before redesign work.
   factors verbatim, all seven losing deals in the default track-record view, and the development
   outside-the-Fund disclosure.
 - Use verified accredited investor language; the Fund has no leverage ahead of the notes.
+- Keep government-source foreclosure channels confidential. Public copy, filters, exports, and
+  generated labels must use “bank-owned,” “institutional disposition,” “REO,” or “foreclosure
+  auction” language instead of naming the specific government source.
 - Keep the existing React, TypeScript, Vite, Tailwind, wouter, shadcn/ui, lucide-react, and React
   Query stack. Add no dependencies and do not change API routes, schema, or query keys for UI work.
 - Use only the design tokens registered in `client/src/index.css`. Preserve accessibility and
