@@ -7,6 +7,7 @@ import { Accent, Disclaimer, Eyebrow, HairlineLink, PhotoPlaceholder, PrimaryLin
 import { DISCLAIMERS, HEADLINE_TERMS, OFFERING, PAGE_COPY, SPREAD_ROWS, STATES, STATS } from "@/content";
 import { useProperties } from "@/hooks/useProperties";
 import townhouseExterior from "@assets/imgi_1237_261dd436aacd472b2ca82d0308c80a6f-sr_576_384_1788579832975.jpg";
+import furnishedTownhouseInterior from "@assets/DSC02759_VS_1788579883332.jpg";
 import townhouseInterior from "@assets/DSC03124_1788579723875.jpg";
 
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
@@ -253,7 +254,7 @@ export default function Home() {
           <div className="grid grid-cols-3 gap-3">
             {[
               { label: "Townhouse exterior", src: townhouseExterior },
-              { label: "Construction progress" },
+              { label: "Furnished townhouse interior", src: furnishedTownhouseInterior },
               { label: "Completed townhouse interior", src: townhouseInterior },
             ].map(({ label, src }) => (
               <PhotoPlaceholder
