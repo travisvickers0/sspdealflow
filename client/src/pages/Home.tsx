@@ -218,12 +218,11 @@ export default function Home() {
 
       <section className="px-5 pb-20 lg:px-6">
         <div className="ssp-container grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="overflow-hidden rounded-[var(--radius-card)] border border-ink-cardline bg-paper p-3 shadow-[var(--shadow-hero)] sm:p-4">
-            <div className="grid grid-cols-2 gap-3">
-              <div className="flex min-h-[190px] flex-col justify-between rounded-[16px] bg-white p-5 shadow-[var(--shadow-card)] sm:min-h-[230px] sm:p-6">
+          <div className="grid grid-cols-2 gap-3">
+              <div className="flex aspect-square flex-col justify-between rounded-[18px] border border-ink-cardline bg-white p-5 shadow-[var(--shadow-card)] sm:p-6">
                 <div>
                   <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-ink-caption">Realized record</p>
-                  <div className="mt-4 font-mono text-[clamp(44px,6vw,72px)] font-medium leading-none tracking-[-0.05em] text-ink">
+                  <div className="mt-4 font-mono text-[clamp(38px,5vw,64px)] font-medium leading-none tracking-[-0.05em] text-ink">
                     {STATS.realizedExitsDisplay}
                   </div>
                   <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-micro">exits completed</p>
@@ -238,34 +237,51 @@ export default function Home() {
                   ))}
                 </div>
               </div>
-              <div className="flex min-h-[190px] flex-col justify-between rounded-[16px] bg-brand-accent p-5 text-white shadow-[var(--shadow-card)] sm:min-h-[230px] sm:p-6">
+              <div className="flex aspect-square flex-col justify-between overflow-hidden rounded-[18px] bg-brand-accent p-5 text-white shadow-[var(--shadow-card)] sm:p-6">
                 <div>
                   <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-white/60">Net profit realized</p>
-                  <div className="mt-4 font-mono text-[clamp(32px,4.5vw,58px)] font-medium leading-none tracking-[-0.05em]">
+                  <div className="mt-4 font-mono text-[clamp(28px,4vw,52px)] font-medium leading-none tracking-[-0.05em]">
                     {STATS.profitRealizedDisplay}
                   </div>
                 </div>
-                <div className="grid grid-cols-2 gap-2">
-                  <div className="rounded-[10px] bg-black/10 p-3">
-                    <div className="font-mono text-lg font-medium">{STATS.profitableClosingsDisplay}</div>
-                    <div className="mt-1 text-[8px] font-semibold uppercase tracking-[0.08em] text-white/55">profitable</div>
-                  </div>
-                  <div className="rounded-[10px] bg-black/10 p-3">
-                    <div className="font-mono text-lg font-medium">{STATS.medianHoldDisplay}</div>
-                    <div className="mt-1 text-[8px] font-semibold uppercase tracking-[0.08em] text-white/55">median hold</div>
-                  </div>
-                </div>
-              </div>
-              <div className="col-span-2 flex items-center justify-between gap-5 rounded-[14px] bg-ink px-5 py-4 text-white sm:px-6">
                 <div>
-                  <div className="font-mono text-xl font-medium tracking-[-0.03em]">{STATS.capitalDeployedDisplay}</div>
-                  <div className="mt-1 text-[8px] font-semibold uppercase tracking-[0.1em] text-white/40">capital deployed</div>
-                </div>
-                <div className="text-right font-mono text-[9px] uppercase tracking-[0.1em] text-white/40">
-                  Sep 2025–Aug 2026<br /><span className="text-gain-dark">● Operating record</span>
+                  <p className="font-serif text-[13px] italic leading-[1.35] text-white/75">
+                    on {STATS.capitalDeployedDisplay} deployed across {STATS.realizedExitsDisplay} realized exits
+                  </p>
+                  <p className="mt-3 text-[8px] font-semibold uppercase tracking-[0.09em] text-white/50">Unaudited operating record</p>
                 </div>
               </div>
-            </div>
+              <div className="flex aspect-square flex-col justify-between rounded-[18px] bg-ink p-5 text-white shadow-[var(--shadow-card)] sm:p-6">
+                <div>
+                  <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-white/40">Median hold</p>
+                  <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10">
+                    <div className="h-full w-[72%] rounded-full bg-brand-accent" />
+                  </div>
+                  <div className="mt-2 flex justify-between font-mono text-[7px] uppercase tracking-[0.08em] text-white/30">
+                    <span>Buy</span><span>Renovate</span><span>Close</span>
+                  </div>
+                </div>
+                <div>
+                  <div className="font-mono text-[clamp(38px,5vw,64px)] font-medium leading-none tracking-[-0.05em]">{STATS.medianHoldDisplay}</div>
+                  <p className="mt-2 text-[8px] font-semibold uppercase tracking-[0.09em] text-white/40">median of {STATS.realizedExitsDisplay} exits</p>
+                </div>
+              </div>
+              <div className="flex aspect-square flex-col justify-between rounded-[18px] bg-[#e6e0d6] p-5 shadow-[var(--shadow-card)] sm:p-6">
+                <div>
+                  <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-ink-caption">States active</p>
+                  <div className="mt-4 grid grid-cols-3 gap-1.5">
+                    {STATES.slice(0, 9).map((state, index) => (
+                      <span key={state.code} className={`rounded-md px-1 py-1.5 text-center font-mono text-[7px] ${index < 4 ? "bg-ink text-white" : "bg-white/65 text-ink-caption"}`}>
+                        {state.code}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <div className="flex items-end justify-between gap-3">
+                  <div className="font-mono text-[clamp(38px,5vw,64px)] font-medium leading-none tracking-[-0.05em] text-ink">{STATES.length}</div>
+                  <p className="pb-1 text-right text-[8px] leading-[1.35] text-ink-caption">Concentrated in<br />HUD disposition markets</p>
+                </div>
+              </div>
           </div>
           <div>
             <SectionHeading eyebrow="Who We Are">An operating company<br />behind a secured <Accent>note.</Accent></SectionHeading>
