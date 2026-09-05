@@ -8,7 +8,7 @@ import { DISCLAIMERS, HEADLINE_TERMS, OFFERING, PAGE_COPY, SPREAD_ROWS, STATES, 
 import { useProperties } from "@/hooks/useProperties";
 import townhouseExterior from "@assets/imgi_1237_261dd436aacd472b2ca82d0308c80a6f-sr_576_384_1788579832975.jpg";
 import furnishedTownhouseInterior from "@assets/DSC02759_VS_1788579883332.jpg";
-import townhouseInterior from "@assets/DSC03124_1788579723875.jpg";
+import townhouseGameRoom from "@assets/DSC02725_VS_1788579928770.jpg";
 
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
@@ -255,7 +255,7 @@ export default function Home() {
             {[
               { label: "Townhouse exterior", src: townhouseExterior },
               { label: "Furnished townhouse interior", src: furnishedTownhouseInterior },
-              { label: "Completed townhouse interior", src: townhouseInterior },
+              { label: "Townhouse game room", src: townhouseGameRoom },
             ].map(({ label, src }) => (
               <PhotoPlaceholder
                 key={label}
