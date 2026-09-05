@@ -218,7 +218,7 @@ export default function Home() {
 
       <section className="px-5 pb-20 lg:px-6">
         <div className="ssp-container grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+          <div className="order-2 grid grid-cols-2 gap-2.5 sm:gap-3 lg:order-1">
               <div className="flex aspect-square min-w-0 flex-col justify-between gap-2 overflow-hidden rounded-[16px] border border-ink-cardline bg-white p-3 shadow-[var(--shadow-card)] sm:gap-4 sm:rounded-[20px] sm:p-6">
                 <div>
                   <div className="font-mono text-[clamp(36px,5vw,56px)] font-medium leading-[0.95] tracking-[-0.03em] text-ink">
@@ -297,7 +297,7 @@ export default function Home() {
                 </div>
               </div>
           </div>
-          <div>
+          <div className="order-1 lg:order-2">
             <SectionHeading eyebrow="Who We Are">An operating company<br />behind a secured <Accent>note.</Accent></SectionHeading>
             <div className="mt-6 space-y-[18px] text-base leading-[1.75] text-ink-body">{PAGE_COPY.home.whoBody.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
             <div className="mt-8"><HairlineLink href="/about" testId="link-about">About the company →</HairlineLink></div>
