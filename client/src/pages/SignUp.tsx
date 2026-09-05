@@ -1,6 +1,7 @@
 import { Apple, Eye, EyeOff, Github } from "lucide-react";
 import { useState } from "react";
 import { Link } from "wouter";
+import { STATS } from "@/content";
 
 const inputClassName =
   "w-full bg-white border border-[rgba(13,12,11,0.1)] rounded-[10px] text-[#0d0c0b] text-[14px] px-3.5 py-3 outline-none placeholder:text-[rgba(13,12,11,0.3)] focus:border-[#e8432d] focus:shadow-[0_0_0_3px_rgba(232,67,45,0.07)] transition-all font-['DM_Sans',sans-serif]";
@@ -98,7 +99,7 @@ export default function SignUp() {
               className="font-bold tracking-[-0.03em] text-[#f0ebe3] leading-[0.92] mb-5"
               style={{ fontSize: "clamp(40px,4.5vw,60px)" }}
             >
-              Join the
+              Access the
               <br />
               <em
                 style={{
@@ -109,41 +110,40 @@ export default function SignUp() {
                   display: "block",
                 }}
               >
-                Deal Room
+                Investor Portal
               </em>
             </h1>
 
             <p className="text-[15px] text-[rgba(255,255,255,0.45)] leading-[1.75] max-w-[340px] mb-8">
-              Access vetted off-market acquisitions across the Southeast.
-              Deal-by-deal JV partnerships - 50/50 profit split at sale.
+              Secure access to offering materials, diligence, and investor communications for SSP Capital Fund I.
             </p>
 
             <div className="flex flex-col gap-3 mb-8">
               {[
                 {
-                  text: "50/50 profit split at sale - every deal",
-                  bold: "50/50 profit split",
+                  text: "Offering documents and Fund materials",
+                  bold: "Offering documents",
                   color: "rgba(232,67,45,0.12)",
                   border: "rgba(232,67,45,0.2)",
                   check: "#e8432d",
                 },
                 {
-                  text: "First-position lien on every acquisition",
-                  bold: "First-position lien",
+                  text: "Track-record and diligence access",
+                  bold: "Track-record",
                   color: "rgba(255,255,255,0.06)",
                   border: "rgba(255,255,255,0.1)",
                   check: "rgba(255,255,255,0.6)",
                 },
                 {
-                  text: "No fees, no fund - deal-by-deal only",
-                  bold: "No fees, no fund",
+                  text: "Secure access for verified investors",
+                  bold: "Secure access",
                   color: "rgba(255,255,255,0.06)",
                   border: "rgba(255,255,255,0.1)",
                   check: "rgba(255,255,255,0.6)",
                 },
                 {
-                  text: "119 closed deals · 10+ year track record",
-                  bold: "119 closed deals",
+                  text: `${STATS.realizedExitsDisplay} realized exits · Sep 2025–Aug 2026`,
+                  bold: `${STATS.realizedExitsDisplay} realized exits`,
                   color: "rgba(74,222,128,0.08)",
                   border: "rgba(74,222,128,0.15)",
                   check: "#4ade80",
@@ -179,20 +179,19 @@ export default function SignUp() {
 
             <div className="bg-[rgba(255,255,255,0.04)] border border-[rgba(255,255,255,0.08)] rounded-[14px] p-5">
               <p className="text-[14px] italic text-[rgba(255,255,255,0.6)] leading-[1.7] mb-3">
-                &quot;SSP found deals I never could have found myself. The
-                transparency on every closeout report is unlike anything
-                I&apos;ve seen in private real estate.&quot;
+                Authorized users can review offering materials, performance
+                records, and diligence documents in one secure place.
               </p>
               <div className="flex items-center gap-2">
                 <div className="w-7 h-7 rounded-full bg-[rgba(232,67,45,0.2)] border border-[rgba(232,67,45,0.3)] flex items-center justify-center text-[10px] font-bold text-[#e8432d] flex-shrink-0">
-                  B
+                  SSP
                 </div>
                 <div>
                   <div className="text-[12px] font-semibold text-[#f0ebe3]">
-                    Brian B.
+                    Investor Portal
                   </div>
                   <div className="text-[11px] text-[rgba(255,255,255,0.35)]">
-                    Accredited Investor · 4 deals closed
+                    Verified access · SSP Capital Fund I
                   </div>
                 </div>
               </div>
@@ -201,9 +200,9 @@ export default function SignUp() {
 
           <div className="grid grid-cols-3 gap-px bg-[rgba(255,255,255,0.07)] rounded-[12px] overflow-hidden">
             {[
-              { val: "119", label: "Deals Closed", color: "text-[#f0ebe3]" },
-              { val: "$6.4M", label: "Total Equity", color: "text-[#4ade80]" },
-              { val: "94d", label: "Avg Hold", color: "text-[#f0ebe3]" },
+              { val: STATS.realizedExitsDisplay, label: "Realized Exits", color: "text-[#f0ebe3]" },
+              { val: STATS.profitRealizedDisplay, label: "Net Profit", color: "text-[#4ade80]" },
+              { val: STATS.medianHoldDisplay, label: "Median Hold", color: "text-[#f0ebe3]" },
             ].map((stat) => (
               <div
                 key={stat.label}
@@ -266,6 +265,7 @@ export default function SignUp() {
                 </label>
                 <input
                   id="signup-first-name"
+                  autoComplete="given-name"
                   type="text"
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
@@ -281,6 +281,7 @@ export default function SignUp() {
                 </label>
                 <input
                   id="signup-last-name"
+                  autoComplete="family-name"
                   type="text"
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
@@ -298,6 +299,7 @@ export default function SignUp() {
               </label>
               <input
                 id="signup-email"
+                autoComplete="email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -315,6 +317,7 @@ export default function SignUp() {
               <div className="relative">
                 <input
                   id="signup-password"
+                  autoComplete="new-password"
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}

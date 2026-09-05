@@ -151,14 +151,14 @@ export function Layout({ children, creamShell = true }: LayoutProps) {
             <div>
               <Wordmark footer />
               <p className="mb-[18px] mt-[18px] max-w-[340px] text-sm leading-[1.7] text-muted-dark">
-                A division of Southern Specialty Properties, LLC. National foreclosure acquisition and renovation. Deal-by-deal joint ventures with accredited investors.
+                A division of Southern Specialty Properties, LLC. National residential foreclosure acquisition and renovation. SSP Capital Fund I is available only to verified accredited investors.
               </p>
               <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-dim-dark">Georgia LLC · Est. 2019</p>
             </div>
             {[
               { title: "Invest", links: [["/fund", "The Fund"], ["/track-record", "Track Record"], ["/properties", "Current Inventory"], ["/qualify", "Request the Overview"]] },
               { title: "Company", links: [["/about", "About SSP"], ["/development", "Development"], ["/contact", "Contact"]] },
-              { title: "Partners", links: [["/submit-a-deal", "Submit a Deal"], ["/contact", "Privacy Policy"], ["/contact", "Terms"]] },
+              { title: "Partners", links: [["/submit-a-deal", "Submit a Deal"], ["/privacy", "Privacy Policy"], ["/terms", "Terms"]] },
             ].map((column) => (
               <div key={column.title}>
                 <p className="mb-[18px] text-[10px] font-semibold uppercase tracking-[0.12em] text-dim-dark">{column.title}</p>

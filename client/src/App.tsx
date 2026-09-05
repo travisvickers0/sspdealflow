@@ -12,7 +12,6 @@ import Properties from "@/pages/Properties";
 import PropertyDetail from "@/pages/PropertyDetail";
 import Invest from "@/pages/Invest";
 import Admin from "@/pages/Admin";
-import MetaLanding from "@/pages/MetaLanding";
 import Qualify from "@/pages/Qualify";
 import ThankYou from "@/pages/ThankYou";
 import TrackRecord from "@/pages/TrackRecord";
@@ -21,6 +20,8 @@ import Contact from "@/pages/Contact";
 import About from "@/pages/About";
 import Development from "@/pages/Development";
 import SubmitDeal from "@/pages/SubmitDeal";
+import Privacy from "@/pages/Privacy";
+import Terms from "@/pages/Terms";
 import { useAuth } from "@/hooks/useAuth";
 
 function ProtectedRoute({ component: Component }: { component: React.ComponentType }) {
@@ -59,10 +60,6 @@ function AdminRoute() {
   return <Admin />;
 }
 
-function InvestorIntroRedirect() {
-  return <Redirect to="/investors" />;
-}
-
 function Router() {
   return (
     <Switch>
@@ -72,8 +69,8 @@ function Router() {
       <Route path="/signup" component={SignUp} />
       <Route path="/properties" component={Properties} />
       <Route path="/how-it-works">{() => <Redirect to="/fund" />}</Route>
-      <Route path="/investor-intro" component={InvestorIntroRedirect} />
-      <Route path="/investors" component={MetaLanding} />
+      <Route path="/investor-intro">{() => <Redirect to="/fund" />}</Route>
+      <Route path="/investors">{() => <Redirect to="/fund" />}</Route>
       <Route path="/qualify" component={Qualify} />
       <Route path="/thank-you" component={ThankYou} />
       <Route path="/track-record" component={TrackRecord} />
@@ -81,6 +78,8 @@ function Router() {
       <Route path="/development" component={Development} />
       <Route path="/submit-a-deal" component={SubmitDeal} />
       <Route path="/contact" component={Contact} />
+      <Route path="/privacy" component={Privacy} />
+      <Route path="/terms" component={Terms} />
       <Route path="/track-record/:slug" component={ClosedDealDetail} />
       <Route path="/properties/:slug" component={PropertyDetail} />
       <Route path="/property/:slug">{(params) => <Redirect to={`/properties/${params.slug}`} />}</Route>

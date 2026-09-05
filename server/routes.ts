@@ -465,8 +465,11 @@ export async function registerRoutes(
   await setupAuth(app);
 
   // Auth routes
-  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+  app.get('/api/auth/user', async (req: any, res) => {
     try {
+      if (!req.isAuthenticated?.() || !req.user?.claims?.sub) {
+        return res.json(null);
+      }
       const userId = req.user.claims.sub;
       const user = await storage.getUser(userId);
       res.json(user);
@@ -1268,11 +1271,52 @@ export async function registerRoutes(
     }
   });
 
+  const toPublicProperty = (property: any) => {
+    const {
+      documents: _documents,
+      comps: _comps,
+      dealAlertSentAt: _dealAlertSentAt,
+      investorProfit: _investorProfit,
+      sponsorProfit: _sponsorProfit,
+      ...publicProperty
+    } = property;
+
+    return publicProperty;
+  };
+
+  const toPublicClosedDeal = (deal: any) => {
+    const {
+      investorCapital: _investorCapital,
+      investorProfitShare: _investorProfitShare,
+      totalInvestorPayoff: _totalInvestorPayoff,
+      operatorShare: _operatorShare,
+      partnerShare: _partnerShare,
+      ...publicDeal
+    } = deal;
+    const normalizedSource = deal.source?.trim().toLowerCase();
+
+    return {
+      ...publicDeal,
+      source:
+        normalizedSource === "auction"
+          ? "Foreclosure auction"
+          : normalizedSource === "off-market" || normalizedSource === "off market"
+            ? "Off-market"
+            : "Bank-owned",
+      costLineItems: Array.isArray(deal.costLineItems)
+        ? deal.costLineItems.map((item: any) => ({
+            category: item.category,
+            amount: item.amount,
+          }))
+        : [],
+    };
+  };
+
   // GET /api/properties - Get all properties
   app.get("/api/properties", async (req: Request, res: Response) => {
     try {
       const properties = await storage.getAllProperties();
-      res.json(properties);
+      res.json(properties.map(toPublicProperty));
     } catch (error) {
       console.error("Error fetching properties:", error);
       res.status(500).json({ error: "Failed to fetch properties" });
@@ -1283,7 +1327,7 @@ export async function registerRoutes(
   app.get("/api/closed-deals", async (req: Request, res: Response) => {
     try {
       const deals = await storage.getClosedDeals();
-      res.json(deals);
+      res.json(deals.map(toPublicClosedDeal));
     } catch (error) {
       console.error("Error fetching closed deals:", error);
       res.status(500).json({ error: "Failed to fetch deals" });
@@ -1297,7 +1341,7 @@ export async function registerRoutes(
       if (!deal) {
         return res.status(404).json({ error: "Deal not found" });
       }
-      res.json(deal);
+      res.json(toPublicClosedDeal(deal));
     } catch (error) {
       console.error("Error fetching closed deal:", error);
       res.status(500).json({ error: "Failed to fetch deal" });
@@ -1318,7 +1362,7 @@ export async function registerRoutes(
       if (!property) {
         return res.status(404).json({ error: "Property not found" });
       }
-      res.json(property);
+      res.json(toPublicProperty(property));
     } catch (error) {
       console.error("Error fetching property:", error);
       res.status(500).json({ error: "Failed to fetch property" });

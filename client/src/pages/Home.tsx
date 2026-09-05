@@ -237,8 +237,8 @@ export default function Home() {
                 </div>
                 <div className="flex items-end justify-between gap-1.5">
                   <div>
-                    <div className="text-[8px] font-semibold sm:text-[11px]">{STATS.closedIn2026Display} closed in 2026</div>
-                    <div className="mt-0.5 text-[7px] text-ink-caption sm:text-[9px]">Sep 2025 – Aug 2026</div>
+                    <div className="text-[8px] font-semibold sm:text-[11px]">{STATS.closedIn2026Display} closed Jan–Aug 2026</div>
+                    <div className="mt-0.5 text-[7px] text-ink-caption sm:text-[9px]">{STATS.realizedExitsDisplay} total · Sep 2025–Aug 2026</div>
                   </div>
                   <div className="flex items-center gap-1 font-mono text-[6px] uppercase tracking-[0.05em] text-gain sm:text-[7px] sm:tracking-[0.08em]"><span className="size-1 rounded-full bg-gain sm:size-1.5" />Unaudited</div>
                 </div>

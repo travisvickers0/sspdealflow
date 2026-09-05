@@ -5,7 +5,20 @@ import { Layout } from "@/components/Layout";
 import { ArrowLeft, Loader2, MapPin } from "lucide-react";
 import type { ClosedDeal } from "@shared/schema";
 
-const fmtMoney = (n?: number | null) => (n == null ? "—" : `$${n.toLocaleString()}`);
+const fmtMoney = (n?: number | null) =>
+  n == null
+    ? "—"
+    : new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: 0,
+      }).format(n);
+const publicSource = (source?: string | null) => {
+  const normalized = source?.trim().toLowerCase();
+  if (normalized === "auction") return "Foreclosure auction";
+  if (normalized === "off-market" || normalized === "off market") return "Off-market";
+  return "Bank-owned";
+};
 
 const fmtDate = (value?: string | null, options?: Intl.DateTimeFormatOptions) => {
   if (!value) return "—";
@@ -117,7 +130,9 @@ export default function ClosedDealDetail() {
     {
       date: fmtDate(deal.acquisitionDate),
       event: "Acquisition",
-      detail: `Property acquired at ${fmtMoney(deal.purchasePrice)} - ${deal.source ?? "Acquisition"}`,
+      detail: deal.purchasePrice != null
+        ? `Property acquired at ${fmtMoney(deal.purchasePrice)} · ${publicSource(deal.source)}`
+        : `Property acquired through a ${publicSource(deal.source).toLowerCase()} channel.`,
     },
     {
       date: "During hold period",
@@ -131,37 +146,16 @@ export default function ClosedDealDetail() {
     },
     {
       date: fmtDate(deal.closeDate),
-      event: "Settlement & Distribution",
-      detail: `Sale closed. 50/50 split distributed. ${fmtMoney(deal.totalInvestorPayoff)} returned to investor.`,
+      event: "Sale & Settlement",
+      detail: deal.salePrice != null
+        ? `Sale closed at ${fmtMoney(deal.salePrice)} and proceeds settled through the closing agent.`
+        : `Sale settled with ${fmtMoney(deal.netSaleProceeds)} in net proceeds.`,
     },
   ];
 
-  const sourceRows = [
-    { label: "Net Sale Proceeds", value: deal.netSaleProceeds, green: true },
-    { label: "Investor Capital", value: deal.investorCapital, green: false },
-    { label: "Excess Draw Reimbursement", value: deal.excessDrawReimbursement, green: false },
-  ];
-
-  const useRows = [
-    { label: "Cash to Close", value: deal.cashToClose, accent: false },
-    { label: "Earnest Money", value: deal.earnestMoney, accent: false },
-    { label: "Acquisition Costs", value: deal.acquisitionCosts, accent: false },
-    { label: "Rehab Costs", value: deal.rehabCosts, accent: false },
-    { label: "Holding Costs", value: deal.holdingCosts, accent: true },
-    { label: "Sales Costs", value: deal.salesCosts, accent: false },
-  ];
-
-  const settlementRows = [
-    { label: "Capital Contributed", value: fmtMoney(deal.investorCapital), green: false },
-    { label: "Profit Share (50%)", value: deal.investorProfitShare != null ? `+${fmtMoney(deal.investorProfitShare)}` : "—", green: true },
-    { label: "Investor ROI", value: deal.investorRoi != null ? `${deal.investorRoi.toFixed(2)}%` : "—", green: true },
-    { label: "Annualized APR", value: deal.annualizedRoi != null ? `${deal.annualizedRoi.toFixed(2)}%` : "—", green: true },
-    { label: "Total Payoff", value: fmtMoney(deal.totalInvestorPayoff), green: true },
-  ];
-
   const summaryRows = [
-    { label: "Purchase Price", value: fmtMoney(deal.purchasePrice), green: false },
-    { label: "Rehab Costs", value: fmtMoney(deal.rehabCosts), green: false },
+    { label: "All-in Cost", value: fmtMoney(deal.totalUses), green: false },
+    { label: "Net Sale Proceeds", value: fmtMoney(deal.netSaleProceeds), green: false },
     { label: "Net Profit", value: fmtMoney(deal.dealProfit), green: true },
   ];
 
@@ -238,21 +232,21 @@ export default function ClosedDealDetail() {
                   color: "text-[#4ade80]",
                 },
                 {
-                  val: deal.investorRoi != null ? `${deal.investorRoi.toFixed(2)}%` : "—",
-                  label: "Investor ROI",
-                  sub: "Flat return on capital",
-                  color: "text-[#60a5fa]",
+                  val: fmtMoney(deal.totalUses),
+                  label: "All-in Cost",
+                  sub: "Total recorded uses",
+                  color: "text-[#f0ebe3]",
                 },
                 {
-                  val: deal.annualizedRoi != null ? `${deal.annualizedRoi.toFixed(2)}%` : "—",
-                  label: "Annualized ROI",
-                  sub: `APR over ${deal.daysHeld ?? "—"} days`,
+                  val: fmtMoney(deal.netSaleProceeds),
+                  label: "Net Sale Proceeds",
+                  sub: "After closing costs",
                   color: "text-[#e8432d]",
                 },
                 {
-                  val: fmtMoney(deal.totalInvestorPayoff),
-                  label: "Total Investor Payoff",
-                  sub: "Capital + profit returned",
+                  val: deal.daysHeld ? `${deal.daysHeld}d` : "—",
+                  label: "Days Held",
+                  sub: "Acquisition through sale",
                   color: "text-[#f0ebe3]",
                 },
               ].map((kpi) => (
@@ -306,45 +300,6 @@ export default function ClosedDealDetail() {
                 </div>
               </div>
 
-              <div className="bg-white border border-[rgba(13,12,11,0.06)] rounded-[16px] p-6 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
-                <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-[#e8432d] mb-5">Sources & Uses of Funds</p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <p className="text-[10px] font-bold tracking-[0.1em] uppercase text-[rgba(13,12,11,0.3)] mb-3">Sources</p>
-                    {sourceRows.map((row) => (
-                      <div
-                        key={row.label}
-                        className="flex justify-between items-center py-2 border-b border-[rgba(13,12,11,0.05)] last:border-0 text-[13px]"
-                      >
-                        <span className="text-[rgba(13,12,11,0.6)]">{row.label}</span>
-                        <span className={`font-mono font-medium ${row.green ? "text-[#16a34a]" : "text-[#0d0c0b]"}`}>{fmtMoney(row.value)}</span>
-                      </div>
-                    ))}
-                    <div className="flex justify-between items-center pt-3 border-t border-[rgba(13,12,11,0.08)] text-[13px] font-bold">
-                      <span className="text-[#0d0c0b]">Total Sources</span>
-                      <span className="font-mono text-[#16a34a]">{fmtMoney(deal.totalSources)}</span>
-                    </div>
-                  </div>
-
-                  <div>
-                    <p className="text-[10px] font-bold tracking-[0.1em] uppercase text-[rgba(13,12,11,0.3)] mb-3">Uses</p>
-                    {useRows.map((row) => (
-                      <div
-                        key={row.label}
-                        className="flex justify-between items-center py-2 border-b border-[rgba(13,12,11,0.05)] last:border-0 text-[13px]"
-                      >
-                        <span className="text-[rgba(13,12,11,0.6)]">{row.label}</span>
-                        <span className={`font-mono font-medium ${row.accent ? "text-[#e8432d]" : "text-[#0d0c0b]"}`}>{fmtMoney(row.value)}</span>
-                      </div>
-                    ))}
-                    <div className="flex justify-between items-center pt-3 border-t border-[rgba(13,12,11,0.08)] text-[13px] font-bold">
-                      <span className="text-[#0d0c0b]">Total Uses</span>
-                      <span className="font-mono text-[#0d0c0b]">{fmtMoney(deal.totalUses)}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
               {costLineItems.length > 0 ? (
                 <div className="bg-white border border-[rgba(13,12,11,0.06)] rounded-[16px] p-6 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
                   <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-[#e8432d] mb-5">Cost Breakdown</p>
@@ -377,39 +332,9 @@ export default function ClosedDealDetail() {
                 </div>
               ) : null}
 
-              <div className="bg-white border border-[rgba(13,12,11,0.06)] rounded-[16px] p-6 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
-                <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-[#e8432d] mb-5">JV Profit Split</p>
-                <div className="h-2.5 rounded-full overflow-hidden flex mb-3">
-                  <div className="flex-1 bg-[#0d0c0b]" />
-                  <div className="flex-1 bg-[#e8432d]" />
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <div className="font-mono text-[18px] font-medium text-[#0d0c0b] leading-none mb-1">{fmtMoney(deal.operatorShare)}</div>
-                    <div className="text-[12px] text-[rgba(13,12,11,0.5)]">SSP Operator (50%)</div>
-                  </div>
-                  <div className="text-right">
-                    <div className="font-mono text-[18px] font-medium text-[#0d0c0b] leading-none mb-1">{fmtMoney(deal.partnerShare)}</div>
-                    <div className="text-[12px] text-[rgba(13,12,11,0.5)]">Investor Partner (50%)</div>
-                  </div>
-                </div>
-              </div>
             </div>
 
             <div className="flex flex-col gap-4">
-              <div className="bg-[#0d0c0b] rounded-[16px] p-5">
-                <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-[rgba(255,255,255,0.3)] mb-4">Investor Settlement</p>
-                {settlementRows.map((row) => (
-                  <div
-                    key={row.label}
-                    className="flex justify-between items-center py-2 border-b border-[rgba(255,255,255,0.07)] last:border-0 last:pt-3 last:font-bold text-[13px]"
-                  >
-                    <span className="text-[rgba(255,255,255,0.45)]">{row.label}</span>
-                    <span className={`font-mono font-medium ${row.green ? "text-[#4ade80]" : "text-[#f0ebe3]"}`}>{row.value}</span>
-                  </div>
-                ))}
-              </div>
-
               <div className="bg-white border border-[rgba(13,12,11,0.06)] rounded-[16px] p-5 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
                 <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-[rgba(13,12,11,0.35)] mb-4">Deal Summary</p>
                 {summaryRows.map((row) => (

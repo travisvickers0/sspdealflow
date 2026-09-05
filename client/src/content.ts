@@ -282,7 +282,7 @@ export const PAGE_COPY = {
     lede: "Eighty closed acquisitions across fifteen states, with purchase price, all-in cost, sale price, net profit, ROI, and days held on each one. Seven lost money. They are in the default view. Sort by lowest ROI and read them first.",
   },
   properties: {
-    lede: "Seventy-one properties are in the pipeline right now. These are the ones with an open equity position. Full underwriting, comps, and rehab budgets are available to verified accredited investors.",
+    lede: "Seventy-one properties currently have an open equity position within the broader pipeline. Full underwriting, comps, and rehab budgets are available to verified accredited investors.",
     gate: "Comparable sales, the line-item rehab budget, contractor bids, and the exit model are available to verified accredited investors. Public pages describe the structure; the portal shows the deals.",
   },
   about: {
