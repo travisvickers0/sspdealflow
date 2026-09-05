@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { Property } from "@shared/schema";
 import { Layout } from "@/components/Layout";
 import { Accent, Disclaimer, Eyebrow, HairlineLink, PhotoPlaceholder, PrimaryLink, SecondaryLink, SectionHeading, StatGrid } from "@/components/ssp";
@@ -47,6 +48,20 @@ export default function Home() {
   const { data: properties = [] } = useProperties();
   const heroRef = useRef<HTMLElement>(null);
   const [heroVisible, setHeroVisible] = useState(true);
+  const [heroPaused, setHeroPaused] = useState(false);
+  const [heroIndex, setHeroIndex] = useState(0);
+  const reduceMotion = useReducedMotion();
+
+  const heroProperties = properties
+    .filter((property) => property.status !== "SOLD" && property.mainPhotoUrl)
+    .slice()
+    .sort((a, b) => {
+      const dateA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+      const dateB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+      return dateB - dateA;
+    })
+    .slice(0, 5);
+  const heroProperty = heroProperties[heroIndex % Math.max(heroProperties.length, 1)];
 
   useEffect(() => {
     const hero = heroRef.current;
@@ -55,6 +70,19 @@ export default function Home() {
     observer.observe(hero);
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    setHeroIndex(0);
+  }, [heroProperties.map((property) => property.id).join(",")]);
+
+  useEffect(() => {
+    if (reduceMotion || heroPaused || !heroVisible || heroProperties.length < 2) return;
+    const interval = window.setInterval(
+      () => setHeroIndex((current) => (current + 1) % heroProperties.length),
+      7000,
+    );
+    return () => window.clearInterval(interval);
+  }, [heroPaused, heroProperties.length, heroVisible, reduceMotion]);
 
   const recordStats = [
     { label: "Realized Exits", value: STATS.realizedExitsDisplay },
@@ -79,10 +107,46 @@ export default function Home() {
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3.5">
-            <div className="relative col-span-2 overflow-hidden rounded-[var(--radius-card)] border border-ink-cardline shadow-[var(--shadow-hero)]">
-              <PhotoPlaceholder label="Property photo" />
+            <Link
+              href={heroProperty ? `/properties/${heroProperty.slug ?? heroProperty.id}` : "/properties"}
+              aria-label={heroProperty ? `View ${heroProperty.address}` : "View current inventory"}
+              onMouseEnter={() => setHeroPaused(true)}
+              onMouseLeave={() => setHeroPaused(false)}
+              onFocus={() => setHeroPaused(true)}
+              onBlur={() => setHeroPaused(false)}
+              className="group relative col-span-2 block aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] border border-ink-cardline bg-paper shadow-[var(--shadow-hero)]"
+            >
+              <AnimatePresence initial={false}>
+                {heroProperty?.mainPhotoUrl ? (
+                  <motion.img
+                    key={heroProperty.id}
+                    src={heroProperty.mainPhotoUrl}
+                    alt={`${heroProperty.address}, ${heroProperty.city}, ${heroProperty.state}`}
+                    className="absolute inset-0 size-full object-cover"
+                    initial={{ opacity: 0, scale: reduceMotion ? 1 : 1.025 }}
+                    animate={{ opacity: 1, scale: reduceMotion ? 1 : 1.065 }}
+                    exit={{ opacity: 0 }}
+                    transition={{
+                      opacity: { duration: reduceMotion ? 0 : 1.1, ease: "easeInOut" },
+                      scale: { duration: 7.5, ease: "linear" },
+                    }}
+                  />
+                ) : (
+                  <PhotoPlaceholder label="Property photo" className="absolute inset-0" />
+                )}
+              </AnimatePresence>
+              <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/65 to-transparent" />
               <div className="absolute left-3.5 top-3.5 rounded-[var(--radius-status)] bg-brand-accent px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.07em] text-white">Fund inventory · Owned free and clear</div>
-            </div>
+              {heroProperty && (
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 text-white">
+                  <div>
+                    <div className="text-sm font-bold">{heroProperty.address}</div>
+                    <div className="mt-0.5 text-[11px] text-white/75">{heroProperty.city}, {heroProperty.state}</div>
+                  </div>
+                  <span className="text-xs font-semibold opacity-80 transition-transform group-hover:translate-x-0.5">View property →</span>
+                </div>
+              )}
+            </Link>
             <div className="rounded-[var(--radius-card)] bg-brand-accent p-5 text-white">
               <div className="mb-1.5 font-mono text-[clamp(32px,3.2vw,44px)] font-medium leading-none tracking-[-0.02em]">{OFFERING.couponDisplay}</div>
               <div className="text-[10px] font-semibold uppercase tracking-[0.1em] text-white/55">Annual Coupon</div>
