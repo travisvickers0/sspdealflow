@@ -21,6 +21,7 @@ export const OFFERING = {
 export const STATS = {
   realizedExits: 80,
   realizedExitsDisplay: "80",
+  closedIn2026Display: "74",
   capitalDeployed: 8_490_000,
   capitalDeployedDisplay: "$8.49M",
   profitRealized: 2_050_000,
