@@ -6,6 +6,7 @@ import { Layout } from "@/components/Layout";
 import { Accent, Disclaimer, Eyebrow, HairlineLink, PhotoPlaceholder, PrimaryLink, SecondaryLink, SectionHeading, StatGrid } from "@/components/ssp";
 import { DISCLAIMERS, HEADLINE_TERMS, OFFERING, PAGE_COPY, SPREAD_ROWS, STATES, STATS } from "@/content";
 import { useProperties } from "@/hooks/useProperties";
+import townhouseInterior from "@assets/DSC03124_1788579723875.jpg";
 
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
@@ -249,7 +250,20 @@ export default function Home() {
             <HairlineLink href="/development" testId="link-development">See the projects →</HairlineLink>
           </div>
           <div className="grid grid-cols-3 gap-3">
-            {["Townhouse exterior", "Construction progress", "Completed elevation"].map((label) => <PhotoPlaceholder key={label} label={label} aspect="3/4" className="rounded-2xl border border-ink-cardline" />)}
+            {[
+              { label: "Townhouse exterior" },
+              { label: "Construction progress" },
+              { label: "Completed townhouse interior", src: townhouseInterior },
+            ].map(({ label, src }) => (
+              <PhotoPlaceholder
+                key={label}
+                label={label}
+                src={src}
+                alt={src ? "Completed townhouse interior with exposed beams, fireplace, and open kitchen" : undefined}
+                aspect="3/4"
+                className="rounded-2xl border border-ink-cardline"
+              />
+            ))}
           </div>
         </div>
       </section>
