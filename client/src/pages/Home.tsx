@@ -218,15 +218,15 @@ export default function Home() {
 
       <section className="px-5 pb-20 lg:px-6">
         <div className="ssp-container grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="grid grid-cols-2 gap-3">
-              <div className="flex aspect-square flex-col justify-between gap-4 rounded-[20px] border border-ink-cardline bg-white p-4 shadow-[var(--shadow-card)] sm:p-6">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+              <div className="flex aspect-square min-w-0 flex-col justify-between gap-2 overflow-hidden rounded-[16px] border border-ink-cardline bg-white p-3 shadow-[var(--shadow-card)] sm:gap-4 sm:rounded-[20px] sm:p-6">
                 <div>
                   <div className="font-mono text-[clamp(36px,5vw,56px)] font-medium leading-[0.95] tracking-[-0.03em] text-ink">
                     {STATS.realizedExitsDisplay}
                   </div>
                   <p className="mt-2 text-[9px] font-semibold uppercase tracking-[0.12em] text-ink-micro">Realized exits</p>
                 </div>
-                <div className="flex h-9 items-end gap-1" aria-hidden="true">
+                <div className="flex h-6 items-end gap-0.5 sm:h-9 sm:gap-1" aria-hidden="true">
                   {[60, 60, 65, 70, 75, 80, 85, 90, 95, 100].map((height, index) => (
                     <span
                       key={`${height}-${index}`}
@@ -235,15 +235,15 @@ export default function Home() {
                     />
                   ))}
                 </div>
-                <div className="flex items-end justify-between gap-2">
+                <div className="flex items-end justify-between gap-1.5">
                   <div>
-                    <div className="text-[11px] font-semibold">{STATS.closedIn2026Display} closed in 2026</div>
-                    <div className="mt-0.5 text-[9px] text-ink-caption">Sep 2025 – Aug 2026</div>
+                    <div className="text-[8px] font-semibold sm:text-[11px]">{STATS.closedIn2026Display} closed in 2026</div>
+                    <div className="mt-0.5 text-[7px] text-ink-caption sm:text-[9px]">Sep 2025 – Aug 2026</div>
                   </div>
-                  <div className="flex items-center gap-1 font-mono text-[7px] uppercase tracking-[0.08em] text-gain"><span className="size-1.5 rounded-full bg-gain" />Unaudited</div>
+                  <div className="flex items-center gap-1 font-mono text-[6px] uppercase tracking-[0.05em] text-gain sm:text-[7px] sm:tracking-[0.08em]"><span className="size-1 rounded-full bg-gain sm:size-1.5" />Unaudited</div>
                 </div>
               </div>
-              <div className="relative flex aspect-square flex-col justify-between gap-4 overflow-hidden rounded-[20px] bg-brand-accent p-4 text-white shadow-[var(--shadow-card)] sm:p-6">
+              <div className="relative flex aspect-square min-w-0 flex-col justify-between gap-2 overflow-hidden rounded-[16px] bg-brand-accent p-3 text-white shadow-[var(--shadow-card)] sm:gap-4 sm:rounded-[20px] sm:p-6">
                 <div className="absolute -bottom-16 -right-10 size-52 rounded-full bg-black/10" />
                 <div className="absolute -bottom-8 right-5 size-28 rounded-full bg-black/10" />
                 <p className="relative text-[9px] font-semibold uppercase tracking-[0.12em] text-white/70">Net profit realized</p>
@@ -251,7 +251,7 @@ export default function Home() {
                   <div className="font-mono text-[clamp(28px,4vw,52px)] font-medium leading-[0.9] tracking-[-0.04em]">
                     {STATS.profitRealizedDisplay}
                   </div>
-                  <p className="mt-3 font-serif text-[clamp(12px,1.5vw,18px)] italic leading-[1.3] text-white/85">
+                  <p className="mt-2 font-serif text-[10px] italic leading-[1.2] text-white/85 sm:mt-3 sm:text-[clamp(12px,1.5vw,18px)] sm:leading-[1.3]">
                     on {STATS.capitalDeployedDisplay} deployed, across {STATS.realizedExitsDisplay} exits in twelve months.
                   </p>
                 </div>
@@ -259,10 +259,10 @@ export default function Home() {
                   <div className="flex">
                     {STATES.slice(0, 4).map((state, index) => <span key={state.code} className={`grid size-5 place-items-center rounded-full border-2 border-brand-accent bg-ink font-mono text-[6px] ${index ? "-ml-1.5" : ""}`}>{state.code}</span>)}
                   </div>
-                  <span className="text-[10px] font-semibold">{STATES.length} states</span>
+                  <span className="text-[8px] font-semibold sm:text-[10px]">{STATES.length} states</span>
                 </div>
               </div>
-              <div className="flex aspect-square flex-col justify-between gap-4 rounded-[20px] bg-ink p-4 text-cream shadow-[var(--shadow-card)] sm:p-6">
+              <div className="flex aspect-square min-w-0 flex-col justify-between gap-2 overflow-hidden rounded-[16px] bg-ink p-3 text-cream shadow-[var(--shadow-card)] sm:gap-4 sm:rounded-[20px] sm:p-6">
                 <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#6b6158]">Median hold</p>
                 <div>
                   <div className="mb-2 flex justify-between font-mono text-[6px] uppercase tracking-[0.07em] text-[#6b6158]">
@@ -277,17 +277,17 @@ export default function Home() {
                 </div>
                 <div className="flex items-end justify-between gap-2">
                   <div className="font-mono text-[clamp(32px,4vw,44px)] font-medium leading-[0.95] tracking-[-0.03em]">{STATS.medianHoldDisplay}</div>
-                  <div className="text-right text-[8px] leading-[1.5] text-[#a89e91]">
+                  <div className="text-right text-[6px] leading-[1.4] text-[#a89e91] sm:text-[8px] sm:leading-[1.5]">
                     <div>{STATS.capitalWeightedHoldDays}d capital-weighted</div>
                     <div>Median of {STATS.realizedExitsDisplay} exits</div>
                   </div>
                 </div>
               </div>
-              <div className="flex aspect-square flex-col justify-between gap-4 rounded-[20px] border border-ink-cardline bg-[#e6e0d6] p-4 shadow-[var(--shadow-card)] sm:p-6">
+              <div className="flex aspect-square min-w-0 flex-col justify-between gap-2 overflow-hidden rounded-[16px] border border-ink-cardline bg-[#e6e0d6] p-3 shadow-[var(--shadow-card)] sm:gap-4 sm:rounded-[20px] sm:p-6">
                   <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-ink-caption">States active</p>
                   <div className="grid grid-cols-5 gap-1">
                     {STATES.map((state, index) => (
-                      <span key={state.code} className={`rounded-md py-1.5 text-center font-mono text-[7px] ${index < 5 ? "bg-ink text-cream" : "bg-white/60 text-ink-caption"}`}>
+                      <span key={state.code} className={`rounded py-1 text-center font-mono text-[6px] sm:rounded-md sm:py-1.5 sm:text-[7px] ${index < 5 ? "bg-ink text-cream" : "bg-white/60 text-ink-caption"}`}>
                         {state.code}
                       </span>
                     ))}
