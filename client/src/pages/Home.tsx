@@ -278,7 +278,7 @@ export default function Home() {
                   </div>
                 </div>
                 <div className="flex justify-end">
-                  <div className="text-right font-mono text-[clamp(38px,5vw,64px)] font-medium leading-none tracking-[-0.05em] text-ink">{STATES.length}</div>
+                  <div className="text-right font-mono text-[clamp(48px,6.5vw,80px)] font-medium leading-none tracking-[-0.05em] text-ink">{STATES.length}</div>
                 </div>
               </div>
           </div>
