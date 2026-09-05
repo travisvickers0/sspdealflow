@@ -218,7 +218,55 @@ export default function Home() {
 
       <section className="px-5 pb-20 lg:px-6">
         <div className="ssp-container grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <PhotoPlaceholder label="Renovation photo" aspect="4/3" className="rounded-[var(--radius-card)] border border-ink-cardline" />
+          <div className="overflow-hidden rounded-[var(--radius-card)] border border-ink-cardline bg-paper p-3 shadow-[var(--shadow-hero)] sm:p-4">
+            <div className="grid grid-cols-2 gap-3">
+              <div className="flex min-h-[190px] flex-col justify-between rounded-[16px] bg-white p-5 shadow-[var(--shadow-card)] sm:min-h-[230px] sm:p-6">
+                <div>
+                  <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-ink-caption">Realized record</p>
+                  <div className="mt-4 font-mono text-[clamp(44px,6vw,72px)] font-medium leading-none tracking-[-0.05em] text-ink">
+                    {STATS.realizedExitsDisplay}
+                  </div>
+                  <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-micro">exits completed</p>
+                </div>
+                <div className="flex items-end gap-1" aria-hidden="true">
+                  {[38, 44, 51, 58, 66, 74, 83, 94].map((height, index) => (
+                    <span
+                      key={height}
+                      className={`flex-1 rounded-t-sm ${index === 7 ? "bg-brand-accent" : "bg-ink/10"}`}
+                      style={{ height: `${height / 2}px` }}
+                    />
+                  ))}
+                </div>
+              </div>
+              <div className="flex min-h-[190px] flex-col justify-between rounded-[16px] bg-brand-accent p-5 text-white shadow-[var(--shadow-card)] sm:min-h-[230px] sm:p-6">
+                <div>
+                  <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-white/60">Net profit realized</p>
+                  <div className="mt-4 font-mono text-[clamp(32px,4.5vw,58px)] font-medium leading-none tracking-[-0.05em]">
+                    {STATS.profitRealizedDisplay}
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="rounded-[10px] bg-black/10 p-3">
+                    <div className="font-mono text-lg font-medium">{STATS.profitableClosingsDisplay}</div>
+                    <div className="mt-1 text-[8px] font-semibold uppercase tracking-[0.08em] text-white/55">profitable</div>
+                  </div>
+                  <div className="rounded-[10px] bg-black/10 p-3">
+                    <div className="font-mono text-lg font-medium">{STATS.medianHoldDisplay}</div>
+                    <div className="mt-1 text-[8px] font-semibold uppercase tracking-[0.08em] text-white/55">median hold</div>
+                  </div>
+                </div>
+              </div>
+              <div className="col-span-2 flex items-center justify-between gap-5 rounded-[14px] bg-ink px-5 py-4 text-white sm:px-6">
+                <div>
+                  <div className="font-mono text-xl font-medium tracking-[-0.03em]">{STATS.capitalDeployedDisplay}</div>
+                  <div className="mt-1 text-[8px] font-semibold uppercase tracking-[0.1em] text-white/40">capital deployed</div>
+                </div>
+                <div className="text-right font-mono text-[9px] uppercase tracking-[0.1em] text-white/40">
+                  Sep 2025–Aug 2026<br /><span className="text-gain-dark">● Operating record</span>
+                </div>
+              </div>
+            </div>
+          </div>
           <div>
             <SectionHeading eyebrow="Who We Are">An operating company<br />behind a secured <Accent>note.</Accent></SectionHeading>
             <div className="mt-6 space-y-[18px] text-base leading-[1.75] text-ink-body">{PAGE_COPY.home.whoBody.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
