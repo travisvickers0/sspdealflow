@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <style>body{margin:0;background:#f7f4ef;font-family:'DM Sans',sans-serif;color:#0d0c0b;-webkit-font-smoothing:antialiased}a{color:#0d0c0b}a:hover{color:#e8432d}*{box-sizing:border-box}</style>
+</helmet>
+<div data-screen-label="Track Record" style="background:#f7f4ef;color:#0d0c0b;container-type:inline-size;font-family:'DM Sans',sans-serif;min-width:0">
+
+  <nav style="display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 24px;border-bottom:1px solid rgba(13,12,11,0.08);max-width:1360px;margin:0 auto">
+    <div style="font-family:'Bebas Neue',sans-serif;letter-spacing:0.08em;font-size:22px;line-height:1;display:flex;align-items:center;gap:3px"><span style="color:#e8432d;font-size:28px">[</span><span>SSP DEAL FLOW</span><span style="color:#e8432d;font-size:28px">]</span></div>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;align-items:center;gap:32px;font-size:15px;color:rgba(13,12,11,0.62)"><span>Marketplace</span><span style="color:#0d0c0b;font-weight:600">Track Record</span><span>How It Works</span><span>Contact</span></div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:14px;font-weight:500;border:1px solid rgba(13,12,11,0.12);border-radius:999px;padding:11px 22px">Sign in</span><span style="font-size:14px;font-weight:600;background:#0d0c0b;color:#fff;border-radius:999px;padding:12px 22px">Get started</span></div>
+    </sc-if>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:5px;padding:6px"><span style="display:block;width:22px;height:2px;background:#0d0c0b"></span><span style="display:block;width:22px;height:2px;background:#0d0c0b"></span><span style="display:block;width:14px;height:2px;background:#0d0c0b"></span></div>
+    </sc-if>
+  </nav>
+
+  <section data-screen-label="Tier 1 · Lifetime record" style="padding:clamp(44px,6cqw,84px) 24px 40px">
+    <div style="max-width:1360px;margin:0 auto">
+      <p style="font-family:'DM Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 20px">Realized Track Record · 2015–2026</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:clamp(24px,4cqw,56px);align-items:end;margin-bottom:44px">
+        <h1 style="font-size:clamp(42px,5cqw,68px);font-weight:700;letter-spacing:-0.03em;line-height:0.94;margin:0;text-wrap:pretty">Eleven years. <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#e8432d">824 properties.</span> Every one of them counted.</h1>
+        <p style="font-size:16px;line-height:1.75;color:rgba(13,12,11,0.62);margin:0;text-wrap:pretty">Every closed deal Southern Specialty Properties has records for, by year — 798 foreclosure flips, 23 Gatlinburg cabins built from the ground up, and 3 lot resales — including the 173 that lost money. Twelve years, twelve profitable years. Below it, the last twelve months deal by deal, tracked in the operations database with settlement statements available in diligence.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px">
+        <div style="background:#fff;border:1px solid rgba(13,12,11,0.06);border-radius:20px;padding:26px 24px;box-shadow:0 2px 8px rgba(0,0,0,0.04)">
+          <div style="font-family:'DM Mono',monospace;font-size:clamp(38px,3.4cqw,48px);font-weight:500;line-height:1;letter-spacing:-0.02em">824</div>
+          <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.36);margin:10px 0 14px">Realized exits</div>
+          <div style="font-family:'DM Mono',monospace;font-size:12px;color:rgba(13,12,11,0.62);border-top:1px solid rgba(13,12,11,0.08);padding-top:12px">798 flips · 23 cabin builds · 3 lots</div>
+        </div>
+        <div style="background:#e8432d;color:#fff;border-radius:20px;padding:26px 24px">
+          <div style="font-family:'DM Mono',monospace;font-size:clamp(38px,3.4cqw,48px);font-weight:500;line-height:1;letter-spacing:-0.02em">$8.69M</div>
+          <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.7);margin:10px 0 14px">Profit to SSP</div>
+          <div style="font-family:'DM Mono',monospace;font-size:12px;color:rgba(255,255,255,0.85);border-top:1px solid rgba(255,255,255,0.25);padding-top:12px">after joint-venture splits</div>
+        </div>
+        <div style="background:#fff;border:1px solid rgba(13,12,11,0.06);border-radius:20px;padding:26px 24px;box-shadow:0 2px 8px rgba(0,0,0,0.04)">
+          <div style="font-family:'DM Mono',monospace;font-size:clamp(38px,3.4cqw,48px);font-weight:500;line-height:1;letter-spacing:-0.02em">12 of 12</div>
+          <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.36);margin:10px 0 14px">Years profitable</div>
+          <div style="font-family:'DM Mono',monospace;font-size:12px;color:rgba(13,12,11,0.62);border-top:1px solid rgba(13,12,11,0.08);padding-top:12px">thinnest year 2022, +$83k</div>
+        </div>
+        <div style="background:#fff;border:1px solid rgba(13,12,11,0.06);border-radius:20px;padding:26px 24px;box-shadow:0 2px 8px rgba(0,0,0,0.04)">
+          <div style="font-family:'DM Mono',monospace;font-size:clamp(38px,3.4cqw,48px);font-weight:500;line-height:1;letter-spacing:-0.02em">21%</div>
+          <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.36);margin:10px 0 14px">Deals that lost money</div>
+          <div style="font-family:'DM Mono',monospace;font-size:12px;color:rgba(13,12,11,0.62);border-top:1px solid rgba(13,12,11,0.08);padding-top:12px">173 of 824 · 8.8% in the platform era</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:12px;margin-top:12px">
+        <div style="background:#fff;border:1px solid rgba(13,12,11,0.06);border-radius:20px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,0.04);min-width:0">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:22px">
+            <div style="font-size:15px;font-weight:700">Deals sold by year</div>
+            <div style="display:flex;gap:14px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(13,12,11,0.5)">
+              <span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;background:#0d0c0b;display:inline-block"></span>Flips</span>
+              <span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;background:#e8432d;display:inline-block"></span>TN builds / lots</span>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:30px 1fr;gap:10px">
+            <div style="position:relative;height:200px;font-family:'DM Mono',monospace;font-size:10px;color:rgba(13,12,11,0.42);text-align:right">
+              <span style="position:absolute;top:0;right:0;transform:translateY(-50%)">180</span>
+              <span style="position:absolute;top:50%;right:0;transform:translateY(-50%)">90</span>
+              <span style="position:absolute;bottom:0;right:0;transform:translateY(50%)">0</span>
+            </div>
+            <div style="position:relative;height:200px">
+              <div style="position:absolute;left:0;right:0;top:0;border-top:1px solid rgba(13,12,11,0.08)"></div>
+              <div style="position:absolute;left:0;right:0;top:50%;border-top:1px solid rgba(13,12,11,0.08)"></div>
+              <div style="position:absolute;left:0;right:0;bottom:0;border-top:1px solid #0d0c0b"></div>
+              <div style="position:absolute;inset:0;display:flex;gap:5px;align-items:flex-end;padding:0 2px">
+                <sc-for list="{{ chart1 }}" as="b" hint-placeholder-count="12">
+                  <div onMouseEnter="{{ b.enter }}" onMouseLeave="{{ leave }}" onClick="{{ b.enter }}" style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative;cursor:default">
+                    <sc-if value="{{ b.tip }}" hint-placeholder-val="{{ false }}">
+                      <div style="position:absolute;bottom:calc(100% + 8px);left: {{ b.tipLeft }};right: {{ b.tipRight }};transform: {{ b.tipTf }};background:#0d0c0b;color:#f0ebe3;padding:10px 12px;border-radius:8px;font-family:'DM Mono',monospace;font-size:11px;line-height:1.6;white-space:nowrap;z-index:5;pointer-events:none">
+                        <div style="color:#e8432d;font-weight:500">{{ b.year }}</div><div>{{ b.dealsTxt }}</div><div>{{ b.profitTxt }}</div><div>{{ b.losersTxt }}</div>
+                      </div>
+                    </sc-if>
+                    <div style="height: {{ b.topH }};background:#e8432d"></div>
+                    <div style="height: {{ b.botH }};background:#0d0c0b"></div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:30px 1fr;gap:10px;margin-top:8px">
+            <div></div>
+            <div style="display:flex;gap:5px;padding:0 2px">
+              <sc-for list="{{ chart1 }}" as="b" hint-placeholder-count="12">
+                <div style="flex:1;text-align:center;font-family:'DM Mono',monospace;font-size:10px;color:rgba(13,12,11,0.5);line-height:1.4;min-width:0">{{ b.short }}<sc-if value="{{ b.isYtd }}" hint-placeholder-val="{{ false }}"><div style="font-size:8px;letter-spacing:0.02em;color:#e8432d;white-space:nowrap">Jan–Aug</div></sc-if></div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid rgba(13,12,11,0.06);border-radius:20px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,0.04);min-width:0">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:22px">
+            <div style="font-size:15px;font-weight:700">Profit to SSP by year</div>
+            <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(13,12,11,0.5)">After JV splits</div>
+          </div>
+          <div style="display:grid;grid-template-columns:38px 1fr;gap:10px">
+            <div style="position:relative;height:200px;font-family:'DM Mono',monospace;font-size:10px;color:rgba(13,12,11,0.42);text-align:right">
+              <span style="position:absolute;top:0;right:0;transform:translateY(-50%)">$1.5M</span>
+              <span style="position:absolute;top:50%;right:0;transform:translateY(-50%)">$750k</span>
+              <span style="position:absolute;bottom:0;right:0;transform:translateY(50%)">$0</span>
+            </div>
+            <div style="position:relative;height:200px">
+              <div style="position:absolute;left:0;right:0;top:0;border-top:1px solid rgba(13,12,11,0.08)"></div>
+              <div style="position:absolute;left:0;right:0;top:50%;border-top:1px solid rgba(13,12,11,0.08)"></div>
+              <div style="position:absolute;left:0;right:0;bottom:0;border-top:1px solid #0d0c0b"></div>
+              <div style="position:absolute;inset:0;display:flex;gap:5px;align-items:flex-end;padding:0 2px">
+                <sc-for list="{{ chart2 }}" as="b" hint-placeholder-count="12">
+                  <div onMouseEnter="{{ b.enter }}" onMouseLeave="{{ leave }}" onClick="{{ b.enter }}" style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative;cursor:default">
+                    <sc-if value="{{ b.tip }}" hint-placeholder-val="{{ false }}">
+                      <div style="position:absolute;bottom:calc(100% + 8px);left: {{ b.tipLeft }};right: {{ b.tipRight }};transform: {{ b.tipTf }};background:#0d0c0b;color:#f0ebe3;padding:10px 12px;border-radius:8px;font-family:'DM Mono',monospace;font-size:11px;line-height:1.6;white-space:nowrap;z-index:5;pointer-events:none">
+                        <div style="color:#e8432d;font-weight:500">{{ b.year }}</div><div>{{ b.dealsTxt }}</div><div>{{ b.profitTxt }}</div><div>{{ b.losersTxt }}</div>
+                      </div>
+                    </sc-if>
+                    <div style="height: {{ b.h }};background:#e8432d"></div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:38px 1fr;gap:10px;margin-top:8px">
+            <div></div>
+            <div style="display:flex;gap:5px;padding:0 2px">
+              <sc-for list="{{ chart2 }}" as="b" hint-placeholder-count="12">
+                <div style="flex:1;text-align:center;font-family:'DM Mono',monospace;font-size:10px;color:rgba(13,12,11,0.5);line-height:1.4;min-width:0">{{ b.short }}<sc-if value="{{ b.isYtd }}" hint-placeholder-val="{{ false }}"><div style="font-size:8px;letter-spacing:0.02em;color:#e8432d;white-space:nowrap">Jan–Aug</div></sc-if></div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:12px;margin-top:12px">
+        <sc-for list="{{ eras }}" as="e" hint-placeholder-count="4">
+          <div style="border:1px solid rgba(13,12,11,0.12);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+              <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:30px;line-height:1;color:#e8432d">{{ e.n }}</span>
+              <span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.08em;color:rgba(13,12,11,0.5)">{{ e.years }}</span>
+            </div>
+            <div style="font-size:17px;font-weight:700;letter-spacing:-0.01em;line-height:1.2">{{ e.title }}</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(13,12,11,0.08);border-radius:10px;overflow:hidden">
+              <div style="background:#fff;padding:10px 12px"><div style="font-family:'DM Mono',monospace;font-size:14px;font-weight:500;line-height:1;margin-bottom:5px">{{ e.exits }}</div><div style="font-size:8px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:rgba(13,12,11,0.4)">Exits</div></div>
+              <div style="background:#fff;padding:10px 12px"><div style="font-family:'DM Mono',monospace;font-size:14px;font-weight:500;line-height:1;margin-bottom:5px">{{ e.profit }}</div><div style="font-size:8px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:rgba(13,12,11,0.4)">Profit</div></div>
+              <div style="background:#fff;padding:10px 12px"><div style="font-family:'DM Mono',monospace;font-size:14px;font-weight:500;line-height:1;margin-bottom:5px">{{ e.lost }}</div><div style="font-size:8px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:rgba(13,12,11,0.4)">Lost money</div></div>
+            </div>
+            <p style="font-size:13px;line-height:1.65;color:rgba(13,12,11,0.62);margin:0;text-wrap:pretty">{{ e.desc }}</p>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="margin-top:12px;border:1px solid rgba(13,12,11,0.10);border-radius:20px;overflow-x:auto;background:#fff">
+        <div style="min-width:1040px;font-variant-numeric:tabular-nums">
+          <div style="display:grid;grid-template-columns:1.2fr 0.6fr 1fr 1.1fr 0.6fr 0.8fr 1fr 1.2fr 1fr;gap:12px;padding:14px 20px;background:#ede9e1;border-bottom:1px solid rgba(13,12,11,0.10)">
+            <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.5)">Year</div>
+            <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.5);text-align:right">Deals</div>
+            <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.5);text-align:right">of which TN builds/lots</div>
+            <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.5);text-align:right">Profit to SSP</div>
+            <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.5);text-align:right">Losing</div>
+            <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.5);text-align:right">Loss rate</div>
+            <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.5);text-align:right">Avg profit/deal</div>
+            <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.5);text-align:right">Purchase volume</div>
+            <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.5);text-align:right">Avg days held (all types)</div>
+          </div>
+          <sc-for list="{{ tableRows }}" as="r" hint-placeholder-count="17">
+            <sc-if value="{{ r.isBand }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;align-items:center;gap:12px;padding:9px 20px;background:#f7f4ef;border-bottom:1px solid rgba(13,12,11,0.08)">
+                <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:16px;color:#e8432d;line-height:1">{{ r.n }}</span>
+                <span style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.62)">{{ r.label }}</span>
+              </div>
+            </sc-if>
+            <sc-if value="{{ r.isRow }}" hint-placeholder-val="{{ true }}">
+              <div style="display:grid;grid-template-columns:1.2fr 0.6fr 1fr 1.1fr 0.6fr 0.8fr 1fr 1.2fr 1fr;gap:12px;padding:13px 20px;border-bottom:1px solid rgba(13,12,11,0.06);font-family:'DM Mono',monospace;font-size:13px;font-weight: {{ r.weight }};background: {{ r.bg }}" style-hover="background:#f7f4ef">
+                <div style="font-family:'DM Sans',sans-serif;font-weight:600">{{ r.year }}<sup style="font-family:'DM Mono',monospace;font-size:9px;color:#e8432d;margin-left:2px">{{ r.fn }}</sup></div>
+                <div style="text-align:right">{{ r.deals }}</div>
+                <div style="text-align:right;color:#e8432d">{{ r.tn }}</div>
+                <div style="text-align:right">{{ r.profit }}</div>
+                <div style="text-align:right;color:#a3201a">{{ r.losing }}</div>
+                <div style="text-align:right;color:rgba(13,12,11,0.62)">{{ r.lossRate }}</div>
+                <div style="text-align:right">{{ r.avg }}</div>
+                <div style="text-align:right;color:rgba(13,12,11,0.62)">{{ r.volume }}</div>
+                <div style="text-align:right;color:rgba(13,12,11,0.62)">{{ r.days }}</div>
+              </div>
+            </sc-if>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:10px 32px;font-size:12px;line-height:1.65;color:rgba(13,12,11,0.55)">
+        <p style="margin:0;text-wrap:pretty"><span style="font-family:'DM Mono',monospace;color:#0d0c0b">a.</span> 2015 records carry address, month and signed profit only; no prices or dates.</p>
+        <p style="margin:0;text-wrap:pretty"><span style="font-family:'DM Mono',monospace;color:#0d0c0b">b.</span> 2024: eight cabin builds and three lot resales, including the era's only two losses (1906 and 1910 Beach Front, −$8k and −$4.5k).</p>
+        <p style="margin:0;text-wrap:pretty"><span style="font-family:'DM Mono',monospace;color:#0d0c0b">c.</span> 2022: sixteen flips carried through the pandemic (513-day average hold, five losses) plus the first cabin sale — 814 Chalet Village, closed 30 Dec 2022 ($418k deal profit, split 50/50). The thinnest year, and still positive.</p>
+        <p style="margin:0;text-wrap:pretty"><span style="font-family:'DM Mono',monospace;color:#0d0c0b">d.</span> 2026 is January through August. Deal-level profit before partner splits for the 80 platform-era deals is $2.05M; the $1.40M shown here is SSP's share, on the same basis as every earlier year.</p>
+        <p style="margin:0;text-wrap:pretty"><span style="font-family:'DM Mono',monospace;color:#0d0c0b">e.</span> 2023: 8 foreclosure flips ($65k) and 13 cabin builds ($872k to SSP after 50/50 splits on five of them). Cabin figures come from per-cabin cost breakdowns. 2025: six flips plus the final cabin (2615 Whippoorwill, Apr 2025).</p>
+      </div>
+    </div>
+  </section>
+
+  <div style="max-width:1360px;margin:32px auto 0;padding:0 24px"><div style="border-top:1px solid #0d0c0b"></div></div>
+
+  <section data-screen-label="Tier 2 · Verified tape" style="padding:56px 24px 40px">
+    <div style="max-width:1360px;margin:0 auto">
+      <p style="font-family:'DM Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 20px">Tier Two · The Verified Tape</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:clamp(24px,4cqw,56px);align-items:end;margin-bottom:36px">
+        <h2 style="font-size:clamp(36px,4cqw,54px);font-weight:700;letter-spacing:-0.03em;line-height:0.96;margin:0;text-wrap:pretty">The last twelve months, <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#e8432d">deal by deal.</span></h2>
+        <div>
+          <p style="font-size:16px;line-height:1.75;color:rgba(13,12,11,0.62);margin:0 0 22px;text-wrap:pretty">Eighty exits from September 2025 through August 2026, every one tracked in the operations database from bid to closing. Seven lost money; sort by lowest margin and read them first. Settlement statements for each are available to verified investors.</p>
+          <button type="button" onClick="{{ downloadCsv }}" data-testid="button-download-csv" style="background:#0d0c0b;color:#fff;font-family:'DM Sans',sans-serif;font-weight:600;font-size:14px;padding:14px 28px;border:0;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;gap:8px" style-hover="background:#e8432d;transform:translateY(-1px)">Download the 80-deal CSV <span>→</span></button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:1px;background:rgba(13,12,11,0.10);border:1px solid rgba(13,12,11,0.10);border-radius:20px;overflow:hidden">
+        <div style="background:#f7f4ef;padding:24px 20px"><div style="font-family:'DM Mono',monospace;font-size:clamp(26px,2.4cqw,34px);font-weight:500;line-height:1;letter-spacing:-0.02em;margin-bottom:8px">{{ t2Count }}</div><div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.36)">Realized exits</div></div>
+        <div style="background:#f7f4ef;padding:24px 20px"><div style="font-family:'DM Mono',monospace;font-size:clamp(26px,2.4cqw,34px);font-weight:500;line-height:1;letter-spacing:-0.02em;margin-bottom:8px;color:#16a34a">{{ t2Profit }}</div><div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.36)">Net profit, deal level</div></div>
+        <div style="background:#f7f4ef;padding:24px 20px"><div style="font-family:'DM Mono',monospace;font-size:clamp(26px,2.4cqw,34px);font-weight:500;line-height:1;letter-spacing:-0.02em;margin-bottom:8px">{{ t2Deployed }}</div><div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.36)">Deployed</div></div>
+        <div style="background:#f7f4ef;padding:24px 20px"><div style="font-family:'DM Mono',monospace;font-size:clamp(26px,2.4cqw,34px);font-weight:500;line-height:1;letter-spacing:-0.02em;margin-bottom:8px">{{ t2Hold }}</div><div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.36)">Median hold</div></div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:28px 0 18px">
+        <span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(13,12,11,0.5)">All {{ t2Count }} shown · {{ t2Losses }} lost money · never filtered</span>
+        <select value="{{ sort }}" onChange="{{ setSort }}" data-testid="select-sort" style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;color:#0d0c0b;background:#fff;border:1px solid rgba(13,12,11,0.10);border-radius:999px;padding:9px 14px;cursor:pointer">
+          <option value="newest">Newest close first</option><option value="marginLow">Lowest margin first</option><option value="marginHigh">Highest margin first</option><option value="profitHigh">Largest net profit</option><option value="holdLow">Shortest hold</option>
+        </select>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px">
+        <sc-for list="{{ deals }}" as="d" hint-placeholder-count="12">
+          <div data-testid="card-deal-{{ d.id }}" style="background:#fff;border:1px solid rgba(13,12,11,0.06);border-radius:20px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,0.04);display:flex;flex-direction:column;gap:16px;min-width:0" style-hover="transform:translateY(-3px);box-shadow:0 20px 48px rgba(0,0,0,0.10);border-color:rgba(13,12,11,0.12)">
+            <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+              <div style="min-width:0">
+                <div style="font-size:15px;font-weight:700;line-height:1.25;text-wrap:pretty">{{ d.address }}</div>
+                <div style="font-size:12px;color:rgba(13,12,11,0.5);margin-top:3px">{{ d.cityState }}</div>
+              </div>
+              <sc-if value="{{ d.wholesale }}" hint-placeholder-val="{{ false }}"><span style="flex-shrink:0;background:#0d0c0b;color:#fff;font-size:8px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;padding:5px 8px;border-radius:5px;line-height:1.3;text-align:center">Wholesale /<br />Assignment</span></sc-if>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(13,12,11,0.55)">
+              <span style="border:1px solid rgba(13,12,11,0.12);border-radius:999px;padding:4px 9px">{{ d.capital }}</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(13,12,11,0.07);border-radius:10px;overflow:hidden">
+              <div style="background:#f7f4ef;padding:10px 12px"><div style="font-family:'DM Mono',monospace;font-size:14px;font-weight:500;line-height:1;margin-bottom:5px;color: {{ d.color }}">{{ d.net }}</div><div style="font-size:8px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:rgba(13,12,11,0.4)">Net profit</div></div>
+              <div style="background:#f7f4ef;padding:10px 12px"><div style="font-family:'DM Mono',monospace;font-size:14px;font-weight:500;line-height:1;margin-bottom:5px;color: {{ d.color }}">{{ d.margin }}</div><div style="font-size:8px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:rgba(13,12,11,0.4)">Margin on basis</div></div>
+              <div style="background:#f7f4ef;padding:10px 12px"><div style="font-family:'DM Mono',monospace;font-size:14px;font-weight:500;line-height:1;margin-bottom:5px">{{ d.days }}</div><div style="font-size:8px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:rgba(13,12,11,0.4)">Days held</div></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:8px;border-top:1px solid rgba(13,12,11,0.08);padding-top:12px;font-family:'DM Mono',monospace;font-size:11px;color:rgba(13,12,11,0.62)">
+              <span><span style="color:rgba(13,12,11,0.4)">Buy </span>{{ d.buy }}</span><span><span style="color:rgba(13,12,11,0.4)">All-in </span>{{ d.allIn }}</span><span><span style="color:rgba(13,12,11,0.4)">Sale </span>{{ d.sale }}</span>
+            </div>
+            <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:rgba(13,12,11,0.4);margin-top:-6px">Closed {{ d.sold }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <footer style="padding:32px 24px 64px">
+    <div style="max-width:1360px;margin:0 auto;border-top:1px solid rgba(13,12,11,0.10);padding-top:24px">
+      <p style="font-size:11px;line-height:1.7;color:rgba(13,12,11,0.5);margin:0;max-width:980px;text-wrap:pretty">Management-prepared from company records and the operations database; unaudited. Profit to SSP is the deal-level result after joint-venture partner splits and before company overhead. Margin on basis is net profit as a percentage of purchase, renovation, carrying and selling costs as booked; it is not annualized. Three platform-era exits were same-day or next-day assignments or double closings; they are included in counts and profit and excluded from hold-time and margin statistics. Deal-level figures are the operator's economics and are not a return to noteholders. Past performance does not guarantee future results.</p>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;viewport&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;desktop&quot;,&quot;mobile&quot;],&quot;default&quot;:&quot;desktop&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Layout&quot;}}">
+class Component extends DCLogic {
+  state = { tip: null, sort: "newest", deals: null };
+  componentDidMount() { fetch("./platform-deals.json").then(r => r.json()).then(d => this.setState({ deals: d })); }
+  usd(n) { return (n < 0 ? "−$" : "$") + Math.round(Math.abs(n)).toLocaleString("en-US"); }
+  compact(n) { const a = Math.abs(n), s = n < 0 ? "−" : ""; return a >= 1e6 ? s + "$" + (a / 1e6).toFixed(2) + "M" : a >= 1e3 ? s + "$" + Math.round(a / 1e3) + "k" : s + "$" + Math.round(a); }
+  renderVals() {
+    const vp = this.props.viewport ?? "desktop";
+    const years = [2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026];
+    const totals = [173,175,152,52,68,61,13,17,21,11,7,74];
+    const tn = [0,0,0,0,0,0,0,1,13,11,1,0];
+    const profit = [1238923,692063,476550,386150,900594,1059641,348595,82777,936778,1015984,155512,1400855];
+    const losers = [38,36,52,12,7,10,0,5,4,2,0,7];
+    const tipPos = i => i < 2 ? { tipLeft: "0", tipRight: "auto", tipTf: "none" } : i > 9 ? { tipLeft: "auto", tipRight: "0", tipTf: "none" } : { tipLeft: "50%", tipRight: "auto", tipTf: "translateX(-50%)" };
+    const mkBar = (chart, i) => Object.assign({
+      key: i, year: years[i] === 2026 ? "2026 · Jan–Aug" : String(years[i]), short: "’" + String(years[i]).slice(2), isYtd: years[i] === 2026,
+      dealsTxt: totals[i] + " deals" + (tn[i] ? " (" + tn[i] + " TN)" : ""), profitTxt: this.usd(profit[i]) + " profit", losersTxt: losers[i] + " lost money",
+      tip: this.state.tip === chart + i, enter: () => this.setState({ tip: chart + i }),
+    }, tipPos(i));
+    const chart1 = years.map((_, i) => Object.assign(mkBar("a", i), { topH: (tn[i] / 180 * 100) + "%", botH: ((totals[i] - tn[i]) / 180 * 100) + "%" }));
+    const chart2 = years.map((_, i) => Object.assign(mkBar("b", i), { h: (profit[i] / 1500000 * 100) + "%" }));
+    const eras = [
+      { key: 1, n: "I", years: "2015–2018", title: "High-volume foreclosures", exits: "552", profit: "$2.79M", lost: "25%", desc: "Small houses, ~$5k a deal, hundreds a year." },
+      { key: 2, n: "II", years: "2019–2021", title: "Larger flips, JV capital", exits: "142", profit: "$2.31M", lost: "12%", desc: "Average profit per deal quadrupled." },
+      { key: 3, n: "III", years: "2022–2025", title: "The pivot: Gatlinburg cabins", exits: "49", profit: "$2.04M", lost: "22%", desc: "The foreclosure moratorium shut the core market; SSP built and sold 23 cabins and 3 lots ($18.0M) to get through it." },
+      { key: 4, n: "IV", years: "2025–present", title: "Foreclosures return", exits: "81", profit: "$1.56M", lost: "8.6%", desc: "The core market came back Q4 2025; 80 foreclosure flips on the operations platform, 86-day median hold." },
+    ];
+    const T = [
+      ["2015","a","173","—","$1,238,923","38","22.0%","$7,161","3 of 173 priced","98"],
+      ["2016","","175","—","$692,063","36","20.6%","$3,955","$8,328,255","132"],
+      ["2017","","152","—","$476,550","52","34.2%","$3,135","$4,385,596","—"],
+      ["2018","","52","—","$386,150","12","23.1%","$7,426","$3,319,992","—"],
+      ["2019","","68","—","$900,594","7","10.3%","$13,244","$5,721,704","163"],
+      ["2020","","61","—","$1,059,641","10","16.4%","$17,371","$8,516,046","211"],
+      ["2021","","13","—","$348,595","0","0.0%","$26,815","$1,866,550","177"],
+      ["2022","c","17","1","$82,777","5","29.4%","$4,869","$2,615,753","513"],
+      ["2023","e","21","13","$936,778","4","19.0%","$44,608","$2,215,371","595"],
+      ["2024","b","11","11","$1,015,984","2","18.2%","$92,362","$822,457","796"],
+      ["2025","","7","1","$155,512","0","0.0%","$22,216","$997,194","56"],
+      ["2026 YTD","d","74","—","$1,400,855","7","9.5%","$18,930","$13,187,846","103"],
+    ];
+    const band = (n, label) => ({ key: "b" + n, isBand: true, isRow: false, n, label });
+    const row = (r, total) => ({ key: r[0], isBand: false, isRow: true, year: r[0], fn: r[1], deals: r[2], tn: r[3], profit: r[4], losing: r[5], lossRate: r[6], avg: r[7], volume: r[8], days: r[9], weight: total ? 500 : 400, bg: total ? "#ede9e1" : "transparent" });
+    const tableRows = [band("I", "High-volume foreclosures · 2015–2018"), ...T.slice(0, 4).map(r => row(r)), band("II", "Larger flips, JV capital · 2019–2021"), ...T.slice(4, 7).map(r => row(r)), band("III", "The pivot — Gatlinburg cabins · 2022–2025"), ...T.slice(7, 10).map(r => row(r)), band("IV", "Foreclosures return · 2025–"), ...T.slice(10).map(r => row(r)), row(["Total","","824","26","$8,694,423","173","21.0%","$10,551","$52,553,765","—"], true)];
+
+    const raw = this.state.deals || [];
+    const sorts = { newest: (a, b) => b.sold.localeCompare(a.sold), marginLow: (a, b) => (a.net / a.allIn) - (b.net / b.allIn), marginHigh: (a, b) => (b.net / b.allIn) - (a.net / a.allIn), profitHigh: (a, b) => b.net - a.net, holdLow: (a, b) => a.days - b.days };
+    const deals = raw.slice().sort(sorts[this.state.sort]).map(d => ({
+      id: d.id, key: d.id, address: d.address, cityState: d.city + ", " + d.st, source: d.source, capital: d.capital, wholesale: d.wholesale,
+      net: this.usd(d.net), margin: d.wholesale ? "—" : (d.net / d.allIn * 100).toFixed(1) + "%", days: d.days + "d",
+      buy: this.compact(d.buy), allIn: d.wholesale ? "—" : this.compact(d.allIn), sale: this.compact(d.sale),
+      sold: new Date(d.sold + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
+      color: d.net < 0 ? "#a3201a" : "#16a34a",
+    }));
+    const nonWhole = raw.filter(d => !d.wholesale);
+    const held = nonWhole.map(d => d.days).sort((a, b) => a - b);
+    const median = held.length ? (held.length % 2 ? held[(held.length - 1) / 2] : (held[held.length / 2 - 1] + held[held.length / 2]) / 2) : 0;
+    const downloadCsv = () => {
+      const head = "address,city,state,source,capital,purchase,all_in,sale,net_profit,margin_on_basis,days_held,closed\n";
+      const body = raw.map(d => [JSON.stringify(d.address), d.city, d.st, d.source, d.capital, d.buy, d.wholesale ? "" : d.allIn, d.sale, d.net, d.wholesale ? "" : (d.net / d.allIn * 100).toFixed(1), d.days, d.sold].join(",")).join("\n");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([head + body], { type: "text/csv" })); a.download = "ssp-verified-tape-80-deals.csv"; a.click();
+    };
+    return {
+      isDesktop: vp === "desktop", isMobile: vp === "mobile",
+      chart1, chart2, leave: () => this.setState({ tip: null }), eras, tableRows,
+      deals, sort: this.state.sort, setSort: e => this.setState({ sort: e.target.value }), downloadCsv,
+      t2Count: String(raw.length || 80), t2Profit: this.compact(raw.reduce((a, d) => a + d.net, 0)), t2Deployed: this.compact(raw.reduce((a, d) => a + d.allIn, 0)),
+      t2Hold: Math.round(median) + "d", t2Losses: String(raw.filter(d => d.net < 0).length),
+    };
+  }
+}
+</script>
+</body>
+</html>

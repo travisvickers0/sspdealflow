@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="design_doc_mode" content="canvas" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>body{margin:0;background:#ddd7cc;font-family:'DM Sans',sans-serif;color:#0d0c0b;-webkit-font-smoothing:antialiased}a{color:#0d0c0b}a:hover{color:#e8432d}*{box-sizing:border-box}</style>
+</helmet>
+<div style="background:#ddd7cc;padding:56px 48px 96px;min-width:max-content">
+  <div style="max-width:900px;margin:0 0 48px">
+    <p style="font-family:'DM Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:#e8432d;margin:0 0 16px">/track-record · Desktop 1440 · Mobile 390</p>
+    <h1 style="font-size:44px;font-weight:700;letter-spacing:-0.03em;line-height:0.96;margin:0 0 16px">Two tiers, <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#e8432d">one page.</span></h1>
+    <p style="font-size:15px;line-height:1.7;color:rgba(13,12,11,0.62);margin:0;max-width:640px;text-wrap:pretty">Lifetime record on top, the verified 80-deal tape below. Both frames render the same component at full scroll length.</p>
+  </div>
+  <div style="display:flex;gap:64px;align-items:flex-start">
+    <div>
+      <div style="margin-bottom:14px;display:flex;align-items:baseline;gap:12px"><span style="font-size:18px;font-weight:700;letter-spacing:-0.02em">Desktop</span><span style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">1440 px</span></div>
+      <div style="width:1440px;border:1px solid rgba(13,12,11,0.16);border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.12)">
+        <dc-import name="SSP Track Record Page" viewport="desktop" hint-size="1440px,3000px"></dc-import>
+      </div>
+    </div>
+    <div>
+      <div style="margin-bottom:14px;display:flex;align-items:baseline;gap:12px"><span style="font-size:18px;font-weight:700;letter-spacing:-0.02em">Mobile</span><span style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(13,12,11,0.42)">390 px</span></div>
+      <div style="width:390px;border:1px solid rgba(13,12,11,0.16);border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.12)">
+        <dc-import name="SSP Track Record Page" viewport="mobile" hint-size="390px,6000px"></dc-import>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>
