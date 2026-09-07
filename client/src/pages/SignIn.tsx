@@ -2,6 +2,7 @@ import { Apple, Eye, EyeOff, Github } from "lucide-react";
 import { useState } from "react";
 import { Link } from "wouter";
 import { STATS } from "@/content";
+import { trackEvent } from "@/lib/analytics";
 
 const inputClassName =
   "w-full bg-white border border-[rgba(13,12,11,0.1)] rounded-[10px] text-[#0d0c0b] text-[14px] px-3.5 py-3 outline-none placeholder:text-[rgba(13,12,11,0.3)] focus:border-[#e8432d] focus:shadow-[0_0_0_3px_rgba(232,67,45,0.07)] transition-all font-['DM_Sans',sans-serif]";
@@ -21,6 +22,7 @@ export default function SignIn() {
 
   const handleSignIn = () => {
     setIsLoading(true);
+    trackEvent("portal_signin_started", { method: "hosted_auth" });
     window.location.href = "/api/login";
   };
 
@@ -37,6 +39,7 @@ export default function SignIn() {
       });
 
       if (response.ok) {
+        trackEvent("portal_signin_succeeded", { method: "email" });
         window.location.href = "/";
       } else {
         const data = await response.json();

@@ -1,6 +1,7 @@
 import type { Property } from "@shared/schema";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/useAuth";
+import { trackEvent } from "@/lib/analytics";
 
 interface PropertyCardProps {
   property: Property;
@@ -57,6 +58,10 @@ export function PropertyCard({ property }: PropertyCardProps) {
   const [, setLocation] = useLocation();
 
   const handleClick = (e: React.MouseEvent) => {
+    trackEvent("property_card_selected", {
+      access: isAuthenticated ? "authorized" : "signin_required",
+      status: String(normalizedStatus).toLowerCase(),
+    });
     if (!isAuthenticated) {
       e.preventDefault();
       setLocation('/signin');

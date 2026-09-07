@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { Layout } from "@/components/Layout";
 import { Accent, Disclaimer, Eyebrow } from "@/components/ssp";
 import { DISCLAIMERS, FORM_OPTIONS } from "@/content";
+import { trackEvent } from "@/lib/analytics";
 
 const inputClass = "min-h-[50px] w-full min-w-0 rounded-[var(--radius-button)] border border-ink-hairline bg-paper px-[15px] text-base text-ink outline-none transition-colors focus:border-brand-accent";
 const labelClass = "text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-caption";
@@ -34,6 +35,7 @@ export default function Qualify() {
         }),
       });
       if (!response.ok) throw new Error("Your request could not be sent.");
+      trackEvent("investor_access_requested", { location: "qualification_form" });
       setSent(true);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Your request could not be sent.");
