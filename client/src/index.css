@@ -26,6 +26,7 @@
   --color-dim-dark: var(--dim-dark);
   --color-gain: var(--gain);
   --color-gain-dark: var(--gain-dark);
+  --color-loss: var(--loss);
   --color-info: var(--info);
   --color-warn: var(--warn);
   --color-ink-body: var(--ink-body);
@@ -94,6 +95,7 @@
   --dim-dark: #6b6158;
   --gain: #16a34a;
   --gain-dark: #22c55e;
+  --loss: #a3201a;
   --info: #3b82f6;
   --warn: #f59e0b;
   --ink-body: rgba(13, 12, 11, 0.62);

@@ -37,6 +37,27 @@ export function formatDate(value?: string | null): string {
   });
 }
 
+export function formatTapeMoney(n: number): string {
+  const sign = n < 0 ? "−" : "";
+  return `${sign}$${Math.round(Math.abs(n)).toLocaleString("en-US")}`;
+}
+
+export function formatTapeCompactMoney(n: number): string {
+  const sign = n < 0 ? "−" : "";
+  const absolute = Math.abs(n);
+  if (absolute >= 1_000_000) return `${sign}$${(absolute / 1_000_000).toFixed(2)}M`;
+  if (absolute >= 1_000) return `${sign}$${Math.round(absolute / 1_000)}k`;
+  return `${sign}$${Math.round(absolute)}`;
+}
+
+export function formatTapeDate(value: string): string {
+  return new Date(`${value}T00:00:00`).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
 export function median(values: number[]): number {
   if (values.length === 0) return 0;
   const sorted = [...values].sort((a, b) => a - b);
