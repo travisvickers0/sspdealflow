@@ -176,7 +176,7 @@ export default function Home() {
         </div>
       </div>
 
-      <section className="px-5 pb-10 pt-14 lg:px-6">
+      <section className="px-5 py-14 lg:px-6 lg:py-20">
         <div className="ssp-container">
           <Eyebrow>Indicative Terms</Eyebrow>
           <StatGrid items={HEADLINE_TERMS} columns="grid-cols-2 lg:grid-cols-3" />
@@ -185,8 +185,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="px-5 pb-[72px] pt-10 lg:px-6">
-        <div className="ssp-container">
+      <section id="realized-record" className="px-5 lg:px-6">
+        <div className="ssp-container border-t border-ink-hairline py-14 lg:py-20">
           <Eyebrow>The Realized Record · 2015–2026</Eyebrow>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-ink-body">Eleven years, {LIFETIME_RECORD.exits} exits, twelve profitable years.</p>
@@ -211,7 +211,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="px-5 pb-20 lg:px-6">
+      <section className="px-5 pb-14 lg:px-6 lg:pb-20">
         <div className="ssp-container rounded-[var(--radius-panel)] bg-panel px-[22px] py-[26px] lg:px-12 lg:py-14">
           <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-14">
             <div>
@@ -234,7 +234,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="px-5 pb-20 lg:px-6">
+      <section id="who-we-are" className="bg-band px-5 py-14 lg:px-6 lg:py-20">
         <div className="ssp-container grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="order-2 grid grid-cols-2 gap-2.5 sm:gap-3 lg:order-1">
               <div className="flex aspect-square min-w-0 flex-col justify-between gap-2 overflow-hidden rounded-[16px] border border-ink-cardline bg-white p-3 shadow-[var(--shadow-card)] sm:gap-4 sm:rounded-[20px] sm:p-6">
@@ -327,7 +327,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="px-5 py-20 lg:px-6">
+      <section id="current-inventory" className="px-5 py-14 lg:px-6 lg:py-20">
         <div className="ssp-container">
           <div className="mb-9 flex flex-wrap items-end justify-between gap-6">
             <SectionHeading eyebrow="Current Inventory · Operating Company">What the capital buys.</SectionHeading>
@@ -344,13 +344,15 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="px-5 py-24 text-center lg:px-6">
-        <div className="mx-auto max-w-[820px]">
+      <section className="px-5 text-center lg:px-6">
+        <div className="ssp-container border-t border-ink-hairline py-14 lg:py-20">
+          <div className="mx-auto max-w-[820px]">
           <h2 className="ssp-h2 mb-[22px]">Read the offering<br />before you <Accent>lend.</Accent></h2>
           <p className="mb-[30px] text-base leading-[1.75] text-ink-body">{PAGE_COPY.home.closing}</p>
           <PrimaryLink href="/qualify" testId="button-request-overview-home-footer">Request the Overview →</PrimaryLink>
           {/* TODO: counsel review */}
           <Disclaimer className="mt-[26px]">{DISCLAIMERS.homeClosing}</Disclaimer>
+          </div>
         </div>
       </section>
 
