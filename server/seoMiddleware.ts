@@ -1,6 +1,7 @@
 import { storage } from "./storage";
+import { SOCIAL_IMAGE_URL } from "../shared/metadata";
 
-interface PropertyMeta {
+export interface PropertyMeta {
   title: string;
   description: string;
   image: string;
@@ -34,7 +35,7 @@ export async function getPropertyMetaBySlug(slug: string, baseUrl: string): Prom
     const title = `${fullAddress} | SSP Deal Flow`;
     const description = `Investment opportunity: ${property.beds} bed, ${property.baths} bath, ${property.squareFeet?.toLocaleString() || 'N/A'} sqft. Purchase: ${price}, Estimated Equity: ${equity}`;
     
-    let image = property.mainPhotoUrl || '/og-image.png';
+    let image = property.mainPhotoUrl || SOCIAL_IMAGE_URL;
     if (image.startsWith('/')) {
       image = `${baseUrl}${image}`;
     }
@@ -60,21 +61,32 @@ export function injectMetaTags(html: string, meta: PropertyMeta): string {
     [/<meta name="twitter:title" content=".*?" \/>/, `<meta name="twitter:title" content="${escapeHtml(meta.title)}" />`],
     [/<meta name="twitter:description" content=".*?" \/>/, `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`],
     [/<meta name="twitter:image" content=".*?" \/>/, `<meta name="twitter:image" content="${escapeHtml(meta.image)}" />`],
+    [/<link rel="canonical" href=".*?" \/>/, `<link rel="canonical" href="${escapeHtml(meta.url)}" />`],
   ];
 
   let result = html;
   
-  if (!result.includes('<meta property="og:url"')) {
+  if (result.includes('<meta property="og:url"')) {
+    result = result.replace(
+      /<meta property="og:url" content=".*?" \/>/,
+      `<meta property="og:url" content="${escapeHtml(meta.url)}" />`,
+    );
+  } else {
     result = result.replace(
       /<meta property="og:type"/,
-      `<meta property="og:url" content="${escapeHtml(meta.url)}" />\n    <meta property="og:type"`
+      `<meta property="og:url" content="${escapeHtml(meta.url)}" />\n    <meta property="og:type"`,
     );
   }
 
-  if (!result.includes('<meta name="description"')) {
+  if (result.includes('<meta name="description"')) {
+    result = result.replace(
+      /<meta name="description" content=".*?" \/>/,
+      `<meta name="description" content="${escapeHtml(meta.description)}" />`,
+    );
+  } else {
     result = result.replace(
       /<meta property="og:title"/,
-      `<meta name="description" content="${escapeHtml(meta.description)}" />\n    <meta property="og:title"`
+      `<meta name="description" content="${escapeHtml(meta.description)}" />\n    <meta property="og:title"`,
     );
   }
 

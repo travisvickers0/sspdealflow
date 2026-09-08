@@ -11,6 +11,9 @@ interface LeadData {
   capitalRange: string;
   investmentTimeline: string;
   primaryInterest: string;
+  couponPreference: string;
+  fundingSource: string;
+  existingPartner: string;
   timestamp?: string;
 }
 
@@ -88,11 +91,14 @@ export async function appendLeadToSheet(leadData: LeadData): Promise<void> {
           'Capital Range',
           'Investment Timeline',
           'Primary Interest',
+          'Coupon Preference',
+          'Funding Source',
+          'Existing Partner',
         ];
 
         await sheets.spreadsheets.values.update({
           spreadsheetId: sheetId,
-          range: `${range.split('!')[0]}!A1:H1`, // Update first row with headers
+          range: `${range.split('!')[0]}!A1:K1`, // Update first row with headers
           valueInputOption: 'USER_ENTERED',
           requestBody: {
             values: [headers],
@@ -115,6 +121,9 @@ export async function appendLeadToSheet(leadData: LeadData): Promise<void> {
       leadData.capitalRange,
       leadData.investmentTimeline,
       leadData.primaryInterest,
+      leadData.couponPreference,
+      leadData.fundingSource,
+      leadData.existingPartner,
     ];
 
     // Append row to sheet
@@ -180,6 +189,9 @@ export async function initializeSheetHeaders(): Promise<void> {
         'Capital Range',
         'Investment Timeline',
         'Primary Interest',
+        'Coupon Preference',
+        'Funding Source',
+        'Existing Partner',
       ];
 
       await sheets.spreadsheets.values.update({

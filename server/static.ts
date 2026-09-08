@@ -2,6 +2,7 @@ import express, { type Express } from "express";
 import fs from "fs";
 import path from "path";
 import { extractPropertySlug, getPropertyMetaBySlug, injectMetaTags } from "./seoMiddleware";
+import { getRequestPathname, getRouteMetadata } from "../shared/metadata";
 
 export function serveStatic(app: Express) {
   const distPath = path.resolve(process.cwd(), "dist", "public");
@@ -16,6 +17,7 @@ export function serveStatic(app: Express) {
   app.use("*", async (req, res) => {
     const indexPath = path.resolve(distPath, "index.html");
     const url = req.originalUrl;
+    const pathname = getRequestPathname(req);
     const slug = extractPropertySlug(url);
 
     if (slug) {
@@ -36,6 +38,9 @@ export function serveStatic(app: Express) {
       }
     }
 
-    res.sendFile(indexPath);
+    const html = await fs.promises.readFile(indexPath, "utf-8");
+    res.status(200).set({ "Content-Type": "text/html" }).end(
+      injectMetaTags(html, getRouteMetadata(pathname)),
+    );
   });
 }

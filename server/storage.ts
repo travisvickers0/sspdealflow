@@ -269,6 +269,9 @@ export class DatabaseStorage implements IStorage {
       capitalRange: lead.capitalRange,
       investmentTimeline: lead.investmentTimeline,
       primaryInterest: lead.primaryInterest,
+      couponPreference: lead.couponPreference,
+      fundingSource: lead.fundingSource,
+      existingPartner: lead.existingPartner,
     }).returning();
     return newLead;
   }

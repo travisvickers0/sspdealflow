@@ -1,7 +1,7 @@
 import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertPropertySchema, updatePropertySchema, users, properties, type Property } from "@shared/schema";
+import { insertLeadSchema, insertPropertySchema, updatePropertySchema, users, properties, type Property } from "@shared/schema";
 import { db } from "./db";
 import { isNotNull, isNull, and, eq } from "drizzle-orm";
 import crypto from "crypto";
@@ -536,6 +536,9 @@ export async function registerRoutes(
         capitalRange: "$150,000 – $200,000",
         timeline: "1–3 months",
         interest: "All of the above",
+        couponPreference: "12% paid annually",
+        fundingSource: "Cash",
+        existingPartner: "No",
       });
 
       res.json({
@@ -974,20 +977,45 @@ export async function registerRoutes(
   // POST /api/qualify - Investor qualification form submission
   app.post("/api/qualify", async (req: Request, res: Response) => {
     try {
-      const { fullName, email, phone, isAccredited, capitalRange, investmentTimeline, primaryInterest } = req.body;
+      const parsedLead = insertLeadSchema.safeParse({
+        ...req.body,
+        phone: req.body?.phone ?? "",
+      });
 
       // Validate required fields
-      if (!fullName || !email || isAccredited === undefined || !capitalRange || !investmentTimeline || !primaryInterest) {
+      if (
+        !parsedLead.success ||
+        !parsedLead.data.fullName.trim() ||
+        !parsedLead.data.capitalRange.trim() ||
+        !parsedLead.data.investmentTimeline.trim() ||
+        !parsedLead.data.primaryInterest.trim() ||
+        !parsedLead.data.couponPreference ||
+        !parsedLead.data.fundingSource ||
+        !parsedLead.data.existingPartner
+      ) {
         return res.status(400).json({
-          error: "Name, email, accreditation basis, check size, and timeline are required",
-          received: { fullName: !!fullName, email: !!email, phone: !!phone, isAccredited, capitalRange: !!capitalRange, investmentTimeline: !!investmentTimeline, primaryInterest: !!primaryInterest }
+          error: "Name, email, accreditation basis, check size, timeline, coupon preference, funding source, and partner status are required",
         });
       }
 
-      // Validate email format
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        return res.status(400).json({ error: "Invalid email format" });
-      }
+      const {
+        fullName,
+        email,
+        phone,
+        isAccredited,
+        capitalRange,
+        investmentTimeline,
+        primaryInterest,
+        couponPreference,
+        fundingSource,
+        existingPartner,
+      } = parsedLead.data;
+      const requestedMetaEventId = req.body?.metaEventId;
+      const metaEventId =
+        typeof requestedMetaEventId === "string" &&
+        /^[A-Za-z0-9_-]{8,100}$/.test(requestedMetaEventId)
+          ? requestedMetaEventId
+          : crypto.randomUUID();
 
       // Accreditation basis is collected as a dropdown; "not sure" is a valid request.
       // Store the stated basis on the lead either way.
@@ -1003,6 +1031,9 @@ export async function registerRoutes(
           capitalRange: String(capitalRange),
           investmentTimeline: String(investmentTimeline),
           primaryInterest: String(primaryInterest),
+          couponPreference,
+          fundingSource,
+          existingPartner,
         });
       } catch (dbError: any) {
         console.error("Database error creating lead:", dbError);
@@ -1018,14 +1049,16 @@ export async function registerRoutes(
         const baseUrl = process.env.SITE_URL || process.env.PRODUCTION_URL || 'https://sspdealflow.com';
         const eventSourceUrl = `${baseUrl}/qualify`;
 
+        const leadEvent = createLeadEvent(eventSourceUrl, undefined, {
+          email,
+          firstName: fullName.split(' ')[0],
+          lastName: fullName.split(' ').slice(1).join(' '),
+          phone,
+        });
+        leadEvent.eventId = metaEventId;
         await sendFacebookPixelEvent({
           events: [
-            createLeadEvent(eventSourceUrl, undefined, {
-              email,
-              firstName: fullName.split(' ')[0],
-              lastName: fullName.split(' ').slice(1).join(' '),
-              phone,
-            }),
+            leadEvent,
           ],
           testEventCode: process.env.FACEBOOK_TEST_EVENT_CODE,
         });
@@ -1048,10 +1081,13 @@ export async function registerRoutes(
         name: fullName,
         email,
         phone,
-        accredited: true,
+        accredited: isAccredited,
         capitalRange,
         timeline: investmentTimeline,
         interest: primaryInterest,
+        couponPreference,
+        fundingSource,
+        existingPartner,
       });
       
       const timeoutPromise = new Promise((_, reject) => 

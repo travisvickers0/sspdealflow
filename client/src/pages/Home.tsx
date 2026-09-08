@@ -4,11 +4,10 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { Property } from "@shared/schema";
 import { Layout } from "@/components/Layout";
 import { Accent, Disclaimer, Eyebrow, HairlineLink, PhotoPlaceholder, PrimaryLink, SecondaryLink, SectionHeading, StatGrid } from "@/components/ssp";
-import { DISCLAIMERS, HEADLINE_TERMS, OFFERING, PAGE_COPY, SPREAD_ROWS, STATES, STATS } from "@/content";
+import { DISCLAIMERS, HEADLINE_TERMS, OFFERING, PAGE_COPY, SPREAD_ROWS, STATS } from "@/content";
+import { getHomepageStates, LIFETIME_RECORD, PLATFORM_RECORD } from "@/data/homepage";
+import { formatCompactMoney } from "@/lib/format";
 import { useProperties } from "@/hooks/useProperties";
-import townhouseExterior from "@assets/imgi_1237_261dd436aacd472b2ca82d0308c80a6f-sr_576_384_1788579832975.jpg";
-import furnishedTownhouseInterior from "@assets/DSC02759_VS_1788579883332.jpg";
-import townhouseGameRoom from "@assets/DSC02725_VS_1788579928770.jpg";
 
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
@@ -54,6 +53,7 @@ export default function Home() {
   const [heroPaused, setHeroPaused] = useState(false);
   const [heroIndex, setHeroIndex] = useState(0);
   const reduceMotion = useReducedMotion();
+  const states = getHomepageStates(properties);
 
   const heroProperties = properties
     .filter((property) => property.status !== "SOLD" && property.mainPhotoUrl)
@@ -88,10 +88,10 @@ export default function Home() {
   }, [heroPaused, heroProperties.length, heroVisible, reduceMotion]);
 
   const recordStats = [
-    { label: "Realized Exits", value: STATS.realizedExitsDisplay },
-    { label: "Net Profit Realized", value: STATS.profitRealizedDisplay, tone: "gain" as const },
-    { label: "Capital Deployed", value: STATS.capitalDeployedDisplay },
-    { label: "Median Hold", value: STATS.medianHoldDisplay },
+    { label: `Realized exits · ${LIFETIME_RECORD.flips} flips · ${LIFETIME_RECORD.cabins} cabin builds · ${LIFETIME_RECORD.lots} lots`, value: String(LIFETIME_RECORD.exits) },
+    { label: "Profit to SSP · after joint-venture splits", value: formatCompactMoney(LIFETIME_RECORD.profitToSSP), tone: "gain" as const },
+    { label: "Years profitable · 2015–2026", value: LIFETIME_RECORD.yearsProfitable },
+    { label: "Median hold · platform era, 80 deals", value: "86d" },
   ];
 
   return (
@@ -103,7 +103,7 @@ export default function Home() {
             <h1 className="mb-[22px] text-[40px] font-bold leading-[0.92] tracking-[-0.03em] sm:text-[clamp(44px,5.3vw,76px)] sm:leading-[0.88]">
               <span className="relative -left-[2px]">Twelve percent,</span><br />secured by houses<br />we own <Accent>{PAGE_COPY.home.accent}</Accent>
             </h1>
-            <p className="mb-8 max-w-[520px] text-base leading-[1.75] text-ink-body">{PAGE_COPY.home.lede}</p>
+            <p className="mb-8 max-w-[520px] text-base leading-[1.75] text-ink-body">SSP Capital Fund I, LLC is raising $10,000,000 in secured promissory notes at a 12% annual coupon over a 36-month term. The Fund buys, renovates, and resells distressed single-family homes on an 86-day median cycle, and owns its inventory free and clear — no debt ahead of noteholders. {LIFETIME_RECORD.exits} realized exits over eleven years — 80 of them in the last twelve months, tracked deal by deal — and {formatCompactMoney(LIFETIME_RECORD.profitToSSP)} of profit to the company. Verified accredited investors only.</p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <PrimaryLink href="/fund" testId="button-see-offering">See the offering →</PrimaryLink>
               <SecondaryLink href="/track-record" testId="button-track-record-hero">Read the track record</SecondaryLink>
@@ -139,7 +139,7 @@ export default function Home() {
                 )}
               </AnimatePresence>
               <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/65 to-transparent" />
-              <div className="absolute left-3.5 top-3.5 rounded-[var(--radius-status)] bg-brand-accent px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.07em] text-white">Fund inventory · Owned free and clear</div>
+              <div className="absolute left-3.5 top-3.5 rounded-[var(--radius-status)] bg-brand-accent px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.07em] text-white">Current inventory · Southern Specialty Properties</div>
               {heroProperty && (
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 text-white">
                   <div>
@@ -166,7 +166,7 @@ export default function Home() {
         <div className="shrink-0 border-r border-white/7 px-5 font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-white/25 lg:px-6">Active across</div>
         <div className="ticker-mask flex-1 overflow-hidden">
           <div className="ssp-ticker flex w-max items-center">
-            {[...STATES, ...STATES].map((state, index) => (
+            {[...states, ...states].map((state, index) => (
               <span key={`${state.code}-${index}`} className="flex items-center gap-2 border-r border-white/7 px-[22px]">
                 <span className="size-1 rounded-full bg-brand-accent" />
                 <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-white/50">{state.name}</span>
@@ -187,11 +187,26 @@ export default function Home() {
 
       <section className="px-5 pb-[72px] pt-10 lg:px-6">
         <div className="ssp-container">
-          <Eyebrow>The Realized Record</Eyebrow>
+          <Eyebrow>The Realized Record · 2015–2026</Eyebrow>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm text-ink-body">Eleven years, {LIFETIME_RECORD.exits} exits, twelve profitable years.</p>
+            <HairlineLink href="/track-record" testId="link-full-record">See the full record →</HairlineLink>
+          </div>
           <StatGrid items={recordStats} columns="grid-cols-2 lg:grid-cols-4" />
+          <Link href="/track-record#tape" className="mt-3 block">
+            <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-caption">Last twelve months, deal by deal · Sep 2025–Aug 2026</p>
+            <div className="ssp-grid-light grid grid-cols-2 rounded-[var(--radius-card)] lg:grid-cols-4">
+              {[
+                `${PLATFORM_RECORD.exits} realized exits`,
+                `${formatCompactMoney(PLATFORM_RECORD.netProfit)} net profit realized`,
+                "Capital deployed unavailable",
+                `${PLATFORM_RECORD.losses} losses · share unavailable`,
+              ].map((item) => <div key={item} className="bg-paper px-5 py-3 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-caption">{item}</div>)}
+            </div>
+          </Link>
           <div className="mt-3.5 flex flex-wrap justify-between gap-6">
             <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-caption">Unaudited · As of {OFFERING.asOf}</p>
-            <Disclaimer className="max-w-[660px]">All sales from September 2025 through August 2026, tracked deal by deal in the company's operations database. Seven deals lost money, totaling {STATS.lossCapitalShareDisplay} of capital deployed; all seven are published in the track record. Past performance does not guarantee future results.</Disclaimer>
+            <Disclaimer className="max-w-[660px]">Platform-era deals are tracked in the company's operations database with settlement statements available in diligence; earlier years are from company records. Unaudited. Past performance does not guarantee future results.</Disclaimer>
           </div>
         </div>
       </section>
@@ -204,13 +219,16 @@ export default function Home() {
               <div className="mt-5 space-y-4 text-[15px] leading-[1.75] text-muted-dark">{PAGE_COPY.home.spreadBody.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
               <p className="mt-[22px] font-mono text-[10px] uppercase tracking-[0.1em] text-dim-dark">{STATS.realizedExitsDisplay} realized exits · Sep 2025–Aug 2026 · Unaudited</p>
             </div>
-            <div className="overflow-hidden rounded-[var(--radius-card)] border border-hairline-dark">
+            <div>
+              <div className="overflow-hidden rounded-[var(--radius-card)] border border-hairline-dark">
               {SPREAD_ROWS.map((row) => (
                 <div key={row.label} className={`flex items-center justify-between gap-5 border-b border-hairline-dark px-5 py-4 last:border-b-0 ${row.accent ? "bg-brand-accent/10" : ""}`}>
                   <span className={`text-[13px] font-medium ${row.strong || row.accent ? "text-cream" : "text-muted-dark"}`}>{row.label}</span>
                   <span className={`font-mono text-[15px] font-medium tracking-[-0.02em] ${row.accent ? "text-brand-accent" : row.gain ? "text-gain-dark" : "text-cream"}`}>{row.value}</span>
                 </div>
               ))}
+              </div>
+              <p className="mt-2 font-mono text-[10px] text-dim-dark">$2.05M is booked net profit; $2.37M restates the same 80 deals with financing costs added back — see method.</p>
             </div>
           </div>
         </div>
@@ -222,7 +240,7 @@ export default function Home() {
               <div className="flex aspect-square min-w-0 flex-col justify-between gap-2 overflow-hidden rounded-[16px] border border-ink-cardline bg-white p-3 shadow-[var(--shadow-card)] sm:gap-4 sm:rounded-[20px] sm:p-6">
                 <div>
                   <div className="font-mono text-[clamp(36px,5vw,56px)] font-medium leading-[0.95] tracking-[-0.03em] text-ink">
-                    {STATS.realizedExitsDisplay}
+                    {LIFETIME_RECORD.exits}
                   </div>
                   <p className="mt-2 text-[9px] font-semibold uppercase tracking-[0.12em] text-ink-micro">Realized exits</p>
                 </div>
@@ -237,8 +255,8 @@ export default function Home() {
                 </div>
                 <div className="flex items-end justify-between gap-1.5">
                   <div>
-                    <div className="text-[8px] font-semibold sm:text-[11px]">{STATS.closedIn2026Display} closed Jan–Aug 2026</div>
-                    <div className="mt-0.5 text-[7px] text-ink-caption sm:text-[9px]">{STATS.realizedExitsDisplay} total · Sep 2025–Aug 2026</div>
+                    <div className="text-[8px] font-semibold sm:text-[11px]">2015–2026</div>
+                    <div className="mt-0.5 text-[7px] text-ink-caption sm:text-[9px]">{LIFETIME_RECORD.flips} flips · {LIFETIME_RECORD.cabins} cabin builds · {LIFETIME_RECORD.lots} lots</div>
                   </div>
                   <div className="flex items-center gap-1 font-mono text-[6px] uppercase tracking-[0.05em] text-gain sm:text-[7px] sm:tracking-[0.08em]"><span className="size-1 rounded-full bg-gain sm:size-1.5" />Unaudited</div>
                 </div>
@@ -246,20 +264,20 @@ export default function Home() {
               <div className="relative flex aspect-square min-w-0 flex-col justify-between gap-2 overflow-hidden rounded-[16px] bg-brand-accent p-3 text-white shadow-[var(--shadow-card)] sm:gap-4 sm:rounded-[20px] sm:p-6">
                 <div className="absolute -bottom-16 -right-10 size-52 rounded-full bg-black/10" />
                 <div className="absolute -bottom-8 right-5 size-28 rounded-full bg-black/10" />
-                <p className="relative text-[9px] font-semibold uppercase tracking-[0.12em] text-white/70">Net profit realized</p>
+                <p className="relative text-[9px] font-semibold uppercase tracking-[0.12em] text-white/70">Profit to SSP</p>
                 <div className="relative">
                   <div className="font-mono text-[clamp(28px,4vw,52px)] font-medium leading-[0.9] tracking-[-0.04em]">
-                    {STATS.profitRealizedDisplay}
+                    {formatCompactMoney(LIFETIME_RECORD.profitToSSP)}
                   </div>
                   <p className="mt-2 font-serif text-[10px] italic leading-[1.2] text-white/85 sm:mt-3 sm:text-[clamp(12px,1.5vw,18px)] sm:leading-[1.3]">
-                    on {STATS.capitalDeployedDisplay} deployed, across {STATS.realizedExitsDisplay} exits in twelve months.
+                    after JV splits, across {LIFETIME_RECORD.exits} exits in eleven years.
                   </p>
                 </div>
                 <div className="relative flex items-center gap-2">
                   <div className="flex">
-                    {STATES.slice(0, 4).map((state, index) => <span key={state.code} className={`grid size-5 place-items-center rounded-full border-2 border-brand-accent bg-ink font-mono text-[6px] ${index ? "-ml-1.5" : ""}`}>{state.code}</span>)}
+                    {states.slice(0, 4).map((state, index) => <span key={state.code} className={`grid size-5 place-items-center rounded-full border-2 border-brand-accent bg-ink font-mono text-[6px] ${index ? "-ml-1.5" : ""}`}>{state.code}</span>)}
                   </div>
-                  <span className="text-[8px] font-semibold sm:text-[10px]">{STATES.length} states</span>
+                  <span className="text-[8px] font-semibold sm:text-[10px]">{states.length} states</span>
                 </div>
               </div>
               <div className="flex aspect-square min-w-0 flex-col justify-between gap-2 overflow-hidden rounded-[16px] bg-ink p-3 text-cream shadow-[var(--shadow-card)] sm:gap-4 sm:rounded-[20px] sm:p-6">
@@ -279,27 +297,31 @@ export default function Home() {
                   <div className="font-mono text-[clamp(32px,4vw,44px)] font-medium leading-[0.95] tracking-[-0.03em]">{STATS.medianHoldDisplay}</div>
                   <div className="text-right text-[6px] leading-[1.4] text-[#a89e91] sm:text-[8px] sm:leading-[1.5]">
                     <div>{STATS.capitalWeightedHoldDays}d capital-weighted</div>
-                    <div>Median of {STATS.realizedExitsDisplay} exits</div>
+                    <div>Median of 80 exits</div>
                   </div>
                 </div>
               </div>
               <div className="flex aspect-square min-w-0 flex-col justify-between gap-2 overflow-hidden rounded-[16px] border border-ink-cardline bg-[#e6e0d6] p-3 shadow-[var(--shadow-card)] sm:gap-4 sm:rounded-[20px] sm:p-6">
                   <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-ink-caption">States active</p>
                   <div className="grid grid-cols-5 gap-1">
-                    {STATES.map((state, index) => (
+                    {states.map((state, index) => (
                       <span key={state.code} className={`rounded py-1 text-center font-mono text-[6px] sm:rounded-md sm:py-1.5 sm:text-[7px] ${index < 5 ? "bg-ink text-cream" : "bg-white/60 text-ink-caption"}`}>
                         {state.code}
                       </span>
                     ))}
                   </div>
                 <div className="flex justify-end">
-                  <div className="text-right font-mono text-[clamp(36px,5vw,56px)] font-medium leading-[0.95] tracking-[-0.03em] text-ink">{STATES.length}</div>
+                  <div className="text-right font-mono text-[clamp(36px,5vw,56px)] font-medium leading-[0.95] tracking-[-0.03em] text-ink">{states.length}</div>
                 </div>
               </div>
           </div>
           <div className="order-1 lg:order-2">
             <SectionHeading eyebrow="Who We Are">An operating company<br />behind a secured <Accent>note.</Accent></SectionHeading>
-            <div className="mt-6 space-y-[18px] text-base leading-[1.75] text-ink-body">{PAGE_COPY.home.whoBody.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+            <div className="mt-6 space-y-[18px] text-base leading-[1.75] text-ink-body">
+              <p>Southern Specialty Properties LLC is a residential real estate investment company owned by Dustin Cole, operating across 15 states with concentration in Georgia, Tennessee, Alabama, Arizona, and Texas. It buys at prices set by distressed-sale processes — principally bank-owned and institutional foreclosure channels — renovates to a repeatable standard through a vetted contractor network, and sells into the entry-level segment.</p>
+              <p>When the pandemic-era foreclosure moratorium shut that market, the company built and sold {LIFETIME_RECORD.cabins} cabins in Gatlinburg and Pigeon Forge to get through it. Foreclosures returned in late 2025, and the company came back to them with eleven years of process behind it. {LIFETIME_RECORD.exits} deals closed since 2015; 80 in the pipeline today; 74 closed between January and August 2026.</p>
+              <p>The Fund is a separate single-purpose entity. Noteholders are its creditors, secured by a first-position blanket lien on inventory the Fund owns free and clear, with no debt senior to or alongside the notes, plus the personal guaranty of the owner. The Manager charges no fees and is paid only from what remains after the coupon and expenses.</p>
+            </div>
             <div className="mt-8"><HairlineLink href="/about" testId="link-about">About the company →</HairlineLink></div>
           </div>
         </div>
@@ -308,7 +330,7 @@ export default function Home() {
       <section className="px-5 py-20 lg:px-6">
         <div className="ssp-container">
           <div className="mb-9 flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading eyebrow="Current Inventory">What the capital buys.</SectionHeading>
+            <SectionHeading eyebrow="Current Inventory · Operating Company">What the capital buys.</SectionHeading>
             <HairlineLink href="/properties" testId="link-all-deals">View All →</HairlineLink>
           </div>
           {properties.length ? (
@@ -318,33 +340,7 @@ export default function Home() {
               {["Acquisition inventory", "Renovation inventory", "Listed inventory"].map((label) => <PhotoPlaceholder key={label} label={label} className="bg-paper" />)}
             </div>
           )}
-          <Disclaimer className="mt-[22px] max-w-[820px]">{DISCLAIMERS.projected}</Disclaimer>
-        </div>
-      </section>
-
-      <section className="bg-band px-5 py-20 lg:px-6">
-        <div className="ssp-container grid items-center gap-12 lg:grid-cols-2 lg:gap-14">
-          <div>
-            <SectionHeading eyebrow="Development Arm">We also build from the ground up.</SectionHeading>
-            <p className="mb-6 mt-5 text-base leading-[1.75] text-ink-body">{PAGE_COPY.home.development}</p>
-            <HairlineLink href="/development" testId="link-development">See the projects →</HairlineLink>
-          </div>
-          <div className="grid grid-cols-3 gap-3">
-            {[
-              { label: "Townhouse exterior", src: townhouseExterior },
-              { label: "Furnished townhouse interior", src: furnishedTownhouseInterior },
-              { label: "Townhouse game room", src: townhouseGameRoom },
-            ].map(({ label, src }) => (
-              <PhotoPlaceholder
-                key={label}
-                label={label}
-                src={src}
-                alt={src ? "Completed townhouse interior with exposed beams, fireplace, and open kitchen" : undefined}
-                aspect="3/4"
-                className="rounded-2xl border border-ink-cardline"
-              />
-            ))}
-          </div>
+          <Disclaimer className="mt-[22px] max-w-[820px]">These properties are held by Southern Specialty Properties on its existing capital; Fund acquisitions begin at first closing. Projected figures are estimates from current underwriting, not guarantees, and are not a return to noteholders — the note pays a fixed coupon regardless of any individual property's outcome.</Disclaimer>
         </div>
       </section>
 

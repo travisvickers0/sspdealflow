@@ -26,6 +26,9 @@ interface LeadData {
   capitalRange: string;
   timeline: string;
   interest: string;
+  couponPreference: string;
+  fundingSource: string;
+  existingPartner: string;
 }
 
 /**
@@ -34,7 +37,7 @@ interface LeadData {
  * @param leadData - The lead data to append
  * @returns Promise<void>
  * 
- * Columns (A-K):
+ * Columns (A-N):
  * A: Created At (ISO timestamp)
  * B: Name
  * C: Email
@@ -46,6 +49,9 @@ interface LeadData {
  * I: Status (always "New")
  * J: Notes (empty string)
  * K: Source (always "Meta")
+ * L: Coupon Preference
+ * M: Funding Source
+ * N: Existing Partner
  */
 export async function appendLeadToSheet(leadData: LeadData): Promise<void> {
   // Support two approaches:
@@ -139,6 +145,9 @@ export async function appendLeadToSheet(leadData: LeadData): Promise<void> {
       'New',                                        // I: Status
       '',                                           // J: Notes
       'Meta',                                       // K: Source
+      leadData.couponPreference,                    // L: Coupon Preference
+      leadData.fundingSource,                       // M: Funding Source
+      leadData.existingPartner,                     // N: Existing Partner
     ];
 
     // Append row to "Leads" tab

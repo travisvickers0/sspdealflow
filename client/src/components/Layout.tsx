@@ -3,6 +3,7 @@ import { Link, useLocation } from "wouter";
 import { DISCLAIMERS, OFFERING } from "@/content";
 import { useAuth } from "@/hooks/useAuth";
 import { posthog } from "@/lib/posthog";
+import { getRouteMetadata } from "@shared/metadata";
 
 const NAV_ITEMS = [
   ["/fund", "The Fund"],
@@ -36,6 +37,18 @@ export function Layout({ children, creamShell = true }: LayoutProps) {
   const { user, isAuthenticated, isAdmin, isLoading } = useAuth();
 
   useEffect(() => {
+    const metadata = getRouteMetadata(window.location.pathname);
+    document.title = metadata.title;
+    document.querySelector<HTMLMetaElement>('meta[name="description"]')?.setAttribute("content", metadata.description);
+    document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.setAttribute("content", metadata.title);
+    document.querySelector<HTMLMetaElement>('meta[property="og:description"]')?.setAttribute("content", metadata.description);
+    document.querySelector<HTMLMetaElement>('meta[property="og:url"]')?.setAttribute("content", metadata.url);
+    document.querySelector<HTMLMetaElement>('meta[property="og:image"]')?.setAttribute("content", metadata.image);
+    document.querySelector<HTMLMetaElement>('meta[name="twitter:title"]')?.setAttribute("content", metadata.title);
+    document.querySelector<HTMLMetaElement>('meta[name="twitter:description"]')?.setAttribute("content", metadata.description);
+    document.querySelector<HTMLMetaElement>('meta[name="twitter:image"]')?.setAttribute("content", metadata.image);
+    document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.setAttribute("href", metadata.url);
+
     posthog.capture("$pageview", { $current_url: window.location.href });
     if (typeof window.gtag !== "undefined") {
       window.gtag("event", "page_view", {
@@ -43,8 +56,15 @@ export function Layout({ children, creamShell = true }: LayoutProps) {
         page_title: document.title,
       });
     }
-    window.scrollTo(0, 0);
     setDrawerOpen(false);
+    const hash = window.location.hash;
+    if (hash) {
+      const frame = window.requestAnimationFrame(() => {
+        document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
+    window.scrollTo(0, 0);
   }, [location]);
 
   useEffect(() => {

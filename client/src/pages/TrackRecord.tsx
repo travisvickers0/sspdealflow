@@ -465,7 +465,7 @@ export default function TrackRecord() {
         <div className="border-t border-ink" />
       </div>
 
-      <section className="px-6 pb-10 pt-14">
+      <section id="tape" className="px-6 pb-10 pt-14">
         <div className="ssp-container">
           <Eyebrow>{TRACK_RECORD_COPY.tierTwoEyebrow}</Eyebrow>
           <div className="mb-9 grid grid-cols-[repeat(auto-fit,minmax(min(380px,100%),1fr))] items-end gap-[clamp(24px,4vw,56px)]">

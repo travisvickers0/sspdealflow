@@ -3,8 +3,8 @@ import fs from 'fs';
 import path from 'path';
 
 /**
- * Vite plugin that updates og:image and twitter:image meta tags
- * to point to the app's opengraph image with the correct Replit domain.
+ * Vite plugin that supplies a deployment URL only for legacy relative social
+ * images. Explicit absolute production URLs are intentionally preserved.
  */
 export function metaImagesPlugin(): Plugin {
   return {
@@ -41,13 +41,19 @@ export function metaImagesPlugin(): Plugin {
       log('[meta-images] updating meta image tags to:', imageUrl);
 
       html = html.replace(
-        /<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/g,
-        `<meta property="og:image" content="${imageUrl}" />`
+        /<meta\s+property="og:image"\s+content="([^"]*)"\s*\/>/g,
+        (tag, currentImage: string) =>
+          /^https?:\/\//i.test(currentImage)
+            ? tag
+            : `<meta property="og:image" content="${imageUrl}" />`
       );
 
       html = html.replace(
-        /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/g,
-        `<meta name="twitter:image" content="${imageUrl}" />`
+        /<meta\s+name="twitter:image"\s+content="([^"]*)"\s*\/>/g,
+        (tag, currentImage: string) =>
+          /^https?:\/\//i.test(currentImage)
+            ? tag
+            : `<meta name="twitter:image" content="${imageUrl}" />`
       );
 
       return html;

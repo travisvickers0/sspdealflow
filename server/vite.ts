@@ -5,6 +5,8 @@ import viteConfig from "../vite.config";
 import fs from "fs";
 import path from "path";
 import { nanoid } from "nanoid";
+import { extractPropertySlug, getPropertyMetaBySlug, injectMetaTags } from "./seoMiddleware";
+import { getRequestPathname, getRouteMetadata } from "../shared/metadata";
 
 const viteLogger = createLogger();
 
@@ -59,6 +61,20 @@ export async function setupVite(server: Server, app: Express) {
         `src="/src/main.tsx"`,
         `src="/src/main.tsx?v=${nanoid()}"`,
       );
+      const pathname = getRequestPathname(req);
+      const slug = extractPropertySlug(pathname);
+      let metadata = getRouteMetadata(pathname);
+
+      if (slug) {
+        const protocol = req.headers["x-forwarded-proto"] || req.protocol || "https";
+        const host = req.headers["x-forwarded-host"] || req.headers.host || "";
+        const propertyMetadata = await getPropertyMetaBySlug(slug, `${protocol}://${host}`);
+        if (propertyMetadata) {
+          metadata = propertyMetadata;
+        }
+      }
+
+      template = injectMetaTags(template, metadata);
       const page = await vite.transformIndexHtml(url, template);
       res.status(200).set({ "Content-Type": "text/html" }).end(page);
     } catch (e) {

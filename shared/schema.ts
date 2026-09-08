@@ -233,6 +233,9 @@ export const leads = pgTable("leads", {
   capitalRange: text("capital_range").notNull(),
   investmentTimeline: text("investment_timeline").notNull(),
   primaryInterest: text("primary_interest").notNull(),
+  couponPreference: text("coupon_preference"),
+  fundingSource: text("funding_source"),
+  existingPartner: text("existing_partner"),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
@@ -244,6 +247,9 @@ export const insertLeadSchema = z.object({
   capitalRange: z.string(),
   investmentTimeline: z.string(),
   primaryInterest: z.string(),
+  couponPreference: z.enum(["12% paid annually", "11% paid quarterly", "13% compound at maturity"]).optional(),
+  fundingSource: z.enum(["Cash", "Self-directed IRA", "Entity"]).optional(),
+  existingPartner: z.enum(["Yes", "No"]).optional(),
 });
 
 export type InsertLead = z.infer<typeof insertLeadSchema>;

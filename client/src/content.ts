@@ -189,7 +189,7 @@ export const FORM_OPTIONS = {
   },
   qualify: {
     phonePlaceholder: "(478) 555-0142",
-    checkSizes: ["Under $50,000", "$50,000 – $100,000", "$100,000 – $250,000", "Over $250,000", "Depends on the deal"],
+    checkSizes: ["$50,000 – $100,000", "$100,000 – $250,000", "Over $250,000", "Depends on the deal"],
     accreditation: [
       "Income: over $200k individually for the last two years",
       "Income: over $300k jointly for the last two years",
@@ -199,6 +199,9 @@ export const FORM_OPTIONS = {
       "Not sure — I'd like to discuss it",
     ],
     timelines: ["Ready now", "Next 30 days", "Next quarter", "Just watching for now"],
+    couponPreferences: ["12% paid annually", "11% paid quarterly", "13% compound at maturity"],
+    fundingSources: ["Cash", "Self-directed IRA", "Entity"],
+    existingPartner: ["Yes", "No"],
   },
 } as const;
 
@@ -245,7 +248,7 @@ export const DONT_DO = [
 
 export const DISCLAIMERS = {
   // TODO: counsel review
-  preliminary: "SSP Capital Fund I, LLC is a Georgia limited liability company. This page is a preliminary overview for discussion purposes and is neither an offer to sell nor a solicitation of an offer to buy any security. Any offering of notes will be made only pursuant to a Private Placement Memorandum and related subscription documents, only to investors verified as accredited under SEC Rule 506(c), and only in jurisdictions where permitted. All figures are unaudited and derived from the company's internal operations database as of August 31, 2026. Modeled figures are estimates based on historical averages and are not guarantees. Prospective investors should conduct their own diligence and consult their own legal, tax, and financial advisers. Past performance does not guarantee future results.",
+  preliminary: "SSP Capital Fund I, LLC, a Georgia limited liability company to be formed for this offering, is presented here in a preliminary overview for discussion purposes that is neither an offer to sell nor a solicitation of an offer to buy any security. Any offering of notes will be made only pursuant to a Private Placement Memorandum and related subscription documents, only to investors verified as accredited under SEC Rule 506(c), and only in jurisdictions where permitted. All figures are unaudited and derived from the company's internal operations database as of August 31, 2026. Modeled figures are estimates based on historical averages and are not guarantees. Prospective investors should conduct their own diligence and consult their own legal, tax, and financial advisers. Past performance does not guarantee future results.",
   homeClosing: "SSP Capital Fund I, LLC. Verified accredited investors only under SEC Rule 506(c). This is not an offer to sell or a solicitation of an offer to buy any security; any offering will be made solely pursuant to a Private Placement Memorandum. Past performance does not guarantee future results.",
   footer: "Past results are not indicative of future performance. Real estate investment involves risk, including loss of principal. Nothing on this site is an offer to sell or a solicitation of an offer to buy any security. Investment opportunities are available to verified accredited investors only.",
   coverage: "Coverage figures are modeled from the company's realized averages at $10M committed and 85% deployment. They are estimates, not guarantees, and depend on deal flow, margins, and costs that may differ from the historical record. Unit economics are unaudited and drawn from the company's operations database as of August 31, 2026.",

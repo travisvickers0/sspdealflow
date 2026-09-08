@@ -11,6 +11,9 @@ if (key) {
       dom_event_allowlist: ['click'],
       element_allowlist: ['a', 'button', 'input', 'select', 'textarea'],
     },
+    session_recording: {
+      maskAllInputs: true,
+    },
     loaded: (ph) => {
       if (import.meta.env.DEV) ph.opt_out_capturing();
     },

@@ -1,0 +1,112 @@
+No layout or style changes. Edit copy, labels and data bindings on the home
+route (/) only, plus the small /qualify and meta items at the end. Do not
+touch /fund. Every number is final.
+
+1. HERO paragraph — replace the last two sentences
+   FIND:    "Eighty realized exits and $2.05M of net profit behind it.
+            Verified accredited investors only."
+   REPLACE: "824 realized exits over eleven years — 80 of them in the last
+            twelve months, tracked deal by deal — and $8.69M of profit to the
+            company. Verified accredited investors only."
+
+2. HERO photo card label
+   FIND "FUND INVENTORY · OWNED FREE AND CLEAR"
+   REPLACE "CURRENT INVENTORY · SOUTHERN SPECIALTY PROPERTIES"
+
+3. STATE TICKER — build from data, not a constant: distinct state across
+   SOLD projects (portfolio_pnl) ∪ active inventory (list_projects), sorted
+   by count desc. CO and IA must appear.
+
+4. "THE REALIZED RECORD" block
+   - Eyebrow → "THE REALIZED RECORD · 2015–2026"
+   - Line above tiles: "Eleven years, 824 exits, twelve profitable years."
+     + link "See the full record →" to /track-record
+   - Tiles: 824 REALIZED EXITS (798 flips · 23 cabin builds · 3 lots) |
+     $8.69M PROFIT TO SSP (after joint-venture splits) | 12 of 12 YEARS
+     PROFITABLE (2015–2026) | 86d MEDIAN HOLD (platform era, 80 deals)
+   - Smaller second row, label "LAST TWELVE MONTHS, DEAL BY DEAL · SEP 2025–
+     AUG 2026": 80 realized exits · $2.05M net profit realized · $8.49M
+     capital deployed · 7 losses (1.12% of capital). Links to
+     /track-record#tape. Compute these from portfolio_pnl (count, sum
+     netProfit, totals.totalCapitalDeployed, count netProfit<0) — not typed.
+   - Caption: "Platform-era deals are tracked in the company's operations
+     database with settlement statements available in diligence; earlier
+     years are from company records. Unaudited. Past performance does not
+     guarantee future results."
+   - Lifetime figures live in one config object:
+     LIFETIME_RECORD = { exits: 824, flips: 798, cabins: 23, lots: 3,
+     profitToSSP: 8694423, yearsProfitable: "12 of 12", asOf: "2026-08-31" }
+
+5. "THE SPREAD" dark block — add one small muted mono line under the table:
+   "$2.05M is booked net profit; $2.37M restates the same 80 deals with
+   financing costs added back — see method."
+
+6. STAT CARD CLUSTER (left of "Who we are")
+   - Top-left card → "824 / REALIZED EXITS / 2015–2026 / 798 flips · 23
+     cabin builds · 3 lots"
+   - Orange card → "$8.69M / PROFIT TO SSP / after JV splits, across 824
+     exits in eleven years."
+   - 86d and states cards unchanged (states card uses the item-3 list).
+
+7. "WHO WE ARE"
+   FIND:    "One hundred sixty deals tracked lifetime: 80 sold, 80 in the
+            pipeline today, 74 of them closed between January and August 2026."
+   REPLACE: "824 deals closed since 2015; 80 in the pipeline today; 74 closed
+            between January and August 2026."
+   INSERT after "…and sells into the entry-level segment.":
+            "When the pandemic-era foreclosure moratorium shut that market,
+            the company built and sold 23 cabins in Gatlinburg and Pigeon
+            Forge to get through it. Foreclosures returned in late 2025, and
+            the company came back to them with eleven years of process
+            behind it."
+
+8. "WHAT THE CAPITAL BUYS"
+   - Eyebrow → "CURRENT INVENTORY · OPERATING COMPANY"
+   - Caption → "These properties are held by Southern Specialty Properties
+     on its existing capital; Fund acquisitions begin at first closing.
+     Projected figures are estimates from current underwriting, not
+     guarantees, and are not a return to noteholders — the note pays a fixed
+     coupon regardless of any individual property's outcome."
+
+9. "DEVELOPMENT ARM" ("We also build from the ground up.") — DELETE the
+   whole section from the home page. Keep the /development route and nav.
+
+10. Wherever "SSP Capital Fund I, LLC is a Georgia limited liability
+    company" appears (home, /fund footer) → "SSP Capital Fund I, LLC, a
+    Georgia limited liability company to be formed for this offering,"
+
+11. /qualify
+   - Intro → "Verified investors receive the complete SSP Capital Fund I
+     overview: the 824-deal record, the 80-deal tape with settlement
+     statements, the fund model with every assumption open, and
+     management's own risk disclosures."
+   - capitalRange: remove "Under $50,000".
+   - Add fields + payload keys: couponPreference (12% paid annually / 11%
+     paid quarterly / 13% compound at maturity), fundingSource (Cash /
+     Self-directed IRA / Entity), existingPartner (Yes / No — "Existing SSP
+     lender or JV partner?").
+   - On successful submit: gtag('event','request_overview');
+     posthog.capture('request_overview'); fbq('track','Lead'). Mask form
+     inputs from PostHog session replay on this route.
+
+12. HEAD / META
+   - Home <title>: "SSP Capital Fund I — 12% Secured Notes | SSP Deal Flow";
+     per-route titles for /fund, /track-record, /about, /properties
+     ("Current Inventory"), /qualify, /contact.
+   - meta description (home) + og/twitter description: "SSP Capital Fund I
+     is raising $10M in 12% secured promissory notes backed by houses the
+     Fund owns free and clear. 824 exits since 2015. Verified accredited
+     investors only."
+   - og:image / twitter:image → fund-branded 1200×630 at
+     https://sspdealflow.com/og-fund.jpg (replace the replit.app URL).
+     Remove twitter:site "@replit".
+   - Serve real static /robots.txt and /sitemap.xml (both currently return
+     the SPA HTML).
+
+ACCEPTANCE
+- No occurrence of "160", "Eighty realized exits", "FUND INVENTORY", or
+  "@replit" on the home page or in <head>.
+- Home shows 824 / $8.69M / 12 of 12 / 86d above the 80-deal row; the
+  80-deal row matches /track-record tier-2 totals exactly.
+- Ticker and states card include CO and IA.
+- Submitting /qualify fires request_overview (GA4, PostHog) and Lead (Meta).
