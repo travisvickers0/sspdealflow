@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { Property } from "@shared/schema";
 import { Layout } from "@/components/Layout";
+import { MarketSection } from "@/components/home/MarketSection";
 import { Accent, Disclaimer, Eyebrow, HairlineLink, PhotoPlaceholder, PrimaryLink, SecondaryLink, SectionHeading, StatGrid } from "@/components/ssp";
 import { DISCLAIMERS, HEADLINE_TERMS, OFFERING, PAGE_COPY, SPREAD_ROWS, STATS } from "@/content";
 import { getHomepageStates, LIFETIME_RECORD, PLATFORM_RECORD } from "@/data/homepage";
@@ -326,6 +327,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <MarketSection />
 
       <section id="current-inventory" className="px-5 py-14 lg:px-6 lg:py-20">
         <div className="ssp-container">
