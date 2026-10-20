@@ -162,10 +162,10 @@ export const LEADERSHIP = [
 ] as const;
 
 export const PROJECTS = [
-  { name: "Baskin Creek Townhomes", location: "215 Circle Dr, Gatlinburg, TN", detail: "Multi-building townhouse community. Licensed GC partner, institutional construction facility.", status: "Delivered" },
-  { name: "812 Powder Mill", location: "Powder Mill Rd, Sevier County, TN", detail: "Townhouse development in the Gatlinburg short-term rental corridor.", status: "In construction" },
+  { name: "Baskin Creek Townhomes", image: "/assets/baskin-creek.jpg", location: "215 Circle Dr, Gatlinburg, TN", detail: "Multi-building townhouse community. Licensed GC partner, institutional construction facility.", status: "Delivered" },
+  { name: "812 Powder Mill", image: "/assets/powder-mill.jpg", location: "Powder Mill Rd, Sevier County, TN", detail: "Townhouse development in the Gatlinburg short-term rental corridor.", status: "In construction" },
   { name: "Franklin Ridge at the Glades", location: "811 Franklin, Sevier County, TN", detail: "Largest of the four projects, carried on a dedicated construction facility.", status: "In construction" },
-  { name: "The Hollies", location: "Sevier County, TN", detail: "Townhouse development, same GC partner and delivery team.", status: "Planning" },
+  { name: "The Hollies", image: "/assets/the-hollies.jpg", location: "Sevier County, TN", detail: "Townhouse development, same GC partner and delivery team.", status: "Planning" },
 ] as const;
 
 export const CONTACT = {
