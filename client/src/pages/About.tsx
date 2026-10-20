@@ -1,5 +1,5 @@
 import { Layout } from "@/components/Layout";
-import { Accent, Eyebrow, PhotoPlaceholder, PrimaryLink, SecondaryLink } from "@/components/ssp";
+import { Accent, Eyebrow, PrimaryLink, SecondaryLink } from "@/components/ssp";
 import { ABOUT_SECTIONS, DONT_DO, LEADERSHIP, OFFERING, PAGE_COPY, STATES, STATS } from "@/content";
 
 export default function About() {
@@ -16,7 +16,7 @@ export default function About() {
       </section>
 
       <section className="px-5 pb-[72px] lg:px-6">
-        <PhotoPlaceholder label="Company photo — renovated exterior" aspect="21/9" className="ssp-container rounded-[var(--radius-panel)] border border-ink-cardline" />
+        <img src="/assets/company-renovated-exterior.jpg" alt="Renovated white house with a covered front porch and landscaped yard" width={1600} height={941} className="ssp-container block aspect-[21/9] w-full rounded-[var(--radius-panel)] border border-ink-cardline object-cover object-top" />
       </section>
 
       {ABOUT_SECTIONS.map((section) => (
