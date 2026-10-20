@@ -1,5 +1,5 @@
 import { Layout } from "@/components/Layout";
-import { Accent, Disclaimer, Eyebrow, PhotoPlaceholder } from "@/components/ssp";
+import { Accent, Disclaimer, Eyebrow } from "@/components/ssp";
 import { DISCLAIMERS, PAGE_COPY, PROJECTS } from "@/content";
 
 export default function Development() {
@@ -22,11 +22,7 @@ export default function Development() {
           <div className="grid gap-[22px] md:grid-cols-2">
             {PROJECTS.map((project) => (
               <article key={project.name} className="overflow-hidden rounded-[var(--radius-card)] border border-ink-cardline bg-white shadow-[var(--shadow-card)]">
-                {"image" in project ? (
-                  <img src={project.image} alt={`${project.name} development`} loading="lazy" decoding="async" className={`aspect-video w-full object-cover ${project.name === "The Hollies" ? "object-[center_65%]" : "object-center"}`} />
-                ) : (
-                  <PhotoPlaceholder label={`${project.name} photo`} aspect="16/9" />
-                )}
+                <img src={project.image} alt={`${project.name} development`} loading="lazy" decoding="async" className={`aspect-video w-full object-cover ${project.name === "The Hollies" ? "object-[center_65%]" : "object-center"}`} />
                 <div className="p-6">
                   <div className="mb-2 flex items-center justify-between gap-4">
                     <h2 className="text-[19px] font-bold tracking-[-0.01em]">{project.name}</h2>
