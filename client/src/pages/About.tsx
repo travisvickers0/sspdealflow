@@ -32,13 +32,13 @@ export default function About() {
         </section>
       ))}
 
-      <section className="px-5 pb-[72px] lg:px-6">
+      <section id="leadership" className="px-5 pb-[72px] lg:px-6">
         <div className="ssp-container grid gap-8 border-t border-ink-hairline pt-11 md:grid-cols-[220px_1fr] lg:gap-14">
           <div><div className="mb-2.5 font-mono text-[11px] tracking-[0.12em] text-brand-accent">06</div><div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-caption">Leadership</div></div>
-          <div className="grid gap-5 lg:grid-cols-3">
+          <div className="grid gap-5 lg:grid-cols-2">
             {LEADERSHIP.map((member) => (
               <article key={member.name} className="grid grid-cols-[96px_1fr] overflow-hidden rounded-[var(--radius-card-mobile)] border border-ink-cardline bg-white shadow-[var(--shadow-card)] lg:block lg:rounded-[var(--radius-card)]">
-                <PhotoPlaceholder label={`${member.name} portrait`} aspect="1/1" className="h-full lg:h-auto" />
+                <img src={member.image} alt={`${member.name} portrait`} width={640} height={800} loading="lazy" decoding="async" className="aspect-[4/5] w-full self-start object-cover object-top" />
                 <div className="p-[18px]"><h2 className="mb-1 text-[15px] font-bold">{member.name}</h2><p className="mb-3 font-mono text-[10px] uppercase tracking-[0.08em] text-brand-accent">{member.role}</p><p className="text-[13px] leading-[1.7] text-ink-body">{member.body}</p></div>
               </article>
             ))}

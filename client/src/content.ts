@@ -157,9 +157,8 @@ export const STATES = [
 ] as const;
 
 export const LEADERSHIP = [
-  { name: "Dustin Cole", role: "Owner", body: "Founder and signatory on all company transactions. Sets acquisition strategy, manages capital relationships, and personally guarantees the notes." },
-  { name: "Travis Vickers", role: "Managing Partner, Operations", body: "Runs day-to-day operations, underwriting analytics, and the operations platform behind every figure the Fund publishes." },
-  { name: "Construction", role: "Renovation management", body: "Scope, contractor bench, draw schedules, and delivery in every active market." },
+  { name: "Dustin Cole", image: "/assets/leadership/dustin-cole.jpg", role: "Owner", body: "Founder and signatory on all company transactions. Sets acquisition strategy, manages capital relationships, and personally guarantees the notes." },
+  { name: "Travis Vickers", image: "/assets/leadership/travis-vickers.jpg", role: "Managing Partner, Operations", body: "Runs day-to-day operations, underwriting analytics, and the operations platform behind every figure the Fund publishes." },
 ] as const;
 
 export const PROJECTS = [
