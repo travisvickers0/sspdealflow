@@ -15,7 +15,7 @@ export default function Development() {
         </div>
       </section>
       <section className="px-5 pb-[72px] lg:px-6">
-        <PhotoPlaceholder label="Development photo — townhouse elevation" aspect="21/9" className="ssp-container rounded-[var(--radius-panel)] border border-ink-cardline" />
+        <img src="/assets/development-townhouses.jpg" alt="Townhouses under construction surrounded by trees" width={1800} height={1013} className="ssp-container block aspect-[21/9] w-full rounded-[var(--radius-panel)] border border-ink-cardline object-cover object-[center_65%]" />
       </section>
       <section className="px-5 pb-[88px] lg:px-6">
         <div className="ssp-container">
