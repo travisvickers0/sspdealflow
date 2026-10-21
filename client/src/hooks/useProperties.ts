@@ -4,11 +4,11 @@ import type { Property, InsertProperty, UpdateProperty } from "@shared/schema";
 const API_BASE = "/api";
 
 // Fetch all properties with optional auto-refresh
-export function useProperties(options?: { refetchInterval?: number; enabled?: boolean }) {
+export function useProperties(options?: { refetchInterval?: number; enabled?: boolean; member?: boolean }) {
   return useQuery<Property[]>({
-    queryKey: ["properties"],
+    queryKey: ["properties", options?.member ? "member" : "public"],
     queryFn: async () => {
-      const response = await fetch(`${API_BASE}/properties`);
+      const response = await fetch(`${API_BASE}${options?.member ? "/member" : ""}/properties`);
       if (!response.ok) {
         throw new Error("Failed to fetch properties");
       }

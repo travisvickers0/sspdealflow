@@ -1357,6 +1357,20 @@ export async function registerRoutes(
   };
 
   // GET /api/properties - Get all properties
+  app.get("/api/member/properties", isAuthenticated, async (_req, res) => {
+    res.set("Cache-Control", "private, no-store");
+    try {
+      const properties = await storage.getAllProperties();
+      res.json(properties.map(property => ({
+        ...toPublicProperty(property),
+        investorProfit: property.investorProfit,
+        sponsorProfit: property.sponsorProfit,
+      })));
+    } catch {
+      res.status(500).json({ error: "Failed to fetch member marketplace" });
+    }
+  });
+
   app.get("/api/member/properties/:id", isAuthenticated, async (req, res) => {
     res.set("Cache-Control", "private, no-store");
     try {

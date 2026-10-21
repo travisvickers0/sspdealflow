@@ -6,6 +6,7 @@ import { DISCLAIMERS, PAGE_COPY, PIPELINE } from "@/content";
 import { formatCompactMoney } from "@/lib/format";
 import { useProperties } from "@/hooks/useProperties";
 import { useAuth } from "@/hooks/useAuth";
+import { marketplaceProfit } from "@/lib/marketplaceMetrics";
 
 function normalizedStatus(status: string) {
   if (status === "AVAILABLE" || status === "needs_funding") return "OPEN";
@@ -22,8 +23,9 @@ function statusDot(status: string) {
   return "bg-info";
 }
 
-function PropertyCard({ property }: { property: Property }) {
+export function PropertyCard({ property, member = false }: { property: Property; member?: boolean }) {
   const status = normalizedStatus(property.status);
+  const profit = marketplaceProfit(property);
   return (
     <Link
       href={`/properties/${property.slug ?? property.id}`}
@@ -44,7 +46,7 @@ function PropertyCard({ property }: { property: Property }) {
         <p className="mb-4 text-xs text-dim-dark">{property.city}, {property.state} · Source on request</p>
         <div className="ssp-grid-dark grid-cols-3 rounded-[var(--radius-metric)] border-0">
           {[
-            { label: "Proj. Profit", value: property.totalProjectProfit ? formatCompactMoney(property.totalProjectProfit) : "On request", gain: true },
+            { label: member ? profit.label : "Proj. Profit", value: member ? (profit.value == null ? "Not provided" : formatCompactMoney(profit.value)) : (property.totalProjectProfit == null ? "On request" : formatCompactMoney(property.totalProjectProfit)), gain: (member ? profit.value ?? 0 : property.totalProjectProfit ?? 0) >= 0 },
             { label: "Capital", value: formatCompactMoney(property.estimatedEquity) },
             { label: "Target Hold", value: property.holdPeriodMonths ? `${property.holdPeriodMonths} mo` : "On request" },
           ].map((metric) => (
@@ -54,14 +56,29 @@ function PropertyCard({ property }: { property: Property }) {
             </div>
           ))}
         </div>
+        {member && <>
+          <div className="mt-3 grid grid-cols-3 gap-3 text-cream">
+            {[
+              ["Purchase", property.purchasePrice],
+              ["Renovation", property.rehabBudget],
+              ["BPO Value", property.bpoValue],
+              ["Investor Profit", property.investorProfit],
+              ["Sponsor Profit", property.sponsorProfit],
+            ].map(([label, value]) => <div key={String(label)}>
+              <div className="font-mono text-[13px]">{value == null ? "Not provided" : formatCompactMoney(Number(value))}</div>
+              <div className="mt-1 text-[8px] uppercase tracking-[0.09em] text-dim-dark">{label}</div>
+            </div>)}
+          </div>
+          {profit.gross && <p className="mt-3 text-[10px] leading-relaxed text-dim-dark">Gross estimate: BPO minus purchase and renovation. Before financing, holding, selling costs, and partner splits; not net profit or an investor return.</p>}
+        </>}
       </div>
     </Link>
   );
 }
 
 export default function Properties() {
-  const { isAuthenticated } = useAuth();
-  const { data: properties = [], isLoading } = useProperties();
+  const { isAuthenticated, isLoading: authLoading } = useAuth();
+  const { data: properties = [], isLoading, error } = useProperties({ member: isAuthenticated, enabled: !authLoading });
   return (
     <Layout creamShell={false}>
       <section className="px-5 pb-24 pt-12 lg:px-6 lg:pt-[72px]">
@@ -73,9 +90,9 @@ export default function Properties() {
           </div>
           <StatGrid items={PIPELINE} dark columns="grid-cols-2 md:grid-cols-5" />
 
-          {isLoading ? <LoadingState dark /> : properties.length ? (
+          {isLoading || authLoading ? <LoadingState dark /> : error ? <p role="alert" className="mt-11 text-muted-dark">Unable to load marketplace details. Please refresh or sign in again.</p> : properties.length ? (
             <div className="mt-11 grid gap-[22px] md:grid-cols-2 lg:grid-cols-3">
-              {properties.map((property) => <PropertyCard key={property.id} property={property} />)}
+              {properties.map((property) => <PropertyCard key={property.id} property={property} member={isAuthenticated} />)}
             </div>
           ) : (
             <div className="mt-11 rounded-[var(--radius-card)] border border-hairline-dark px-6 py-16 text-center">
