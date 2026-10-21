@@ -1198,6 +1198,10 @@ export async function registerRoutes(
   });
   
   // Serve uploaded files from local filesystem (legacy - for documents)
+  app.use("/uploads/documents", isAuthenticated, (_req, res, next) => {
+    res.set("Cache-Control", "private, no-store");
+    next();
+  });
   app.use("/uploads", (req, res, next) => {
     const filePath = path.join(uploadDir, req.path);
     if (fs.existsSync(filePath)) {
@@ -1208,6 +1212,10 @@ export async function registerRoutes(
   });
 
   // Serve files from object storage (persistent storage for photos)
+  app.use("/objects/documents", isAuthenticated, (_req, res, next) => {
+    res.set("Cache-Control", "private, no-store");
+    next();
+  });
   app.get("/objects/:objectPath(*)", async (req, res) => {
     const objectStorageService = new ObjectStorageService();
     try {
@@ -1349,6 +1357,18 @@ export async function registerRoutes(
   };
 
   // GET /api/properties - Get all properties
+  app.get("/api/member/properties/:id", isAuthenticated, async (req, res) => {
+    res.set("Cache-Control", "private, no-store");
+    try {
+      const property = await storage.getProperty(req.params.id) || await storage.getPropertyBySlug(req.params.id);
+      if (!property) return res.status(404).json({ error: "Property not found" });
+      const { dealAlertSentAt, ...details } = property;
+      res.json(details);
+    } catch {
+      res.status(500).json({ error: "Failed to fetch member property" });
+    }
+  });
+
   app.get("/api/properties", async (req: Request, res: Response) => {
     try {
       const properties = await storage.getAllProperties();

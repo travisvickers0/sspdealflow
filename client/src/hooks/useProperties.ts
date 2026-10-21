@@ -20,11 +20,11 @@ export function useProperties(options?: { refetchInterval?: number; enabled?: bo
 }
 
 // Fetch single property
-export function useProperty(id: string | undefined) {
+export function useProperty(id: string | undefined, member = false) {
   return useQuery<Property>({
-    queryKey: ["property", id],
+    queryKey: ["property", id, member ? "member" : "public"],
     queryFn: async () => {
-      const response = await fetch(`${API_BASE}/properties/${id}`);
+      const response = await fetch(`${API_BASE}${member ? "/member" : ""}/properties/${id}`);
       if (!response.ok) {
         throw new Error("Failed to fetch property");
       }

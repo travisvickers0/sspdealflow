@@ -5,6 +5,8 @@ import { Disclaimer, LoadingState, PhotoPlaceholder, PrimaryLink } from "@/compo
 import { DISCLAIMERS } from "@/content";
 import { useProperty } from "@/hooks/useProperties";
 import { formatFullMoney } from "@/lib/format";
+import { useAuth } from "@/hooks/useAuth";
+import { MemberDealDetails } from "@/components/MemberDealDetails";
 
 function statusLabel(status: string) {
   if (status === "AVAILABLE" || status === "needs_funding") return "OPEN";
@@ -18,10 +20,12 @@ export default function PropertyDetail() {
   const [, publicParams] = useRoute("/properties/:slug");
   const [, legacyParams] = useRoute("/property/:slug");
   const slug = publicParams?.slug ?? legacyParams?.slug;
-  const { data: property, isLoading } = useProperty(slug);
+  const { isAuthenticated, isLoading: authLoading } = useAuth();
+  const { data: property, isLoading, error } = useProperty(slug, isAuthenticated);
   const [activeImage, setActiveImage] = useState(0);
 
-  if (isLoading) return <Layout creamShell={false}><LoadingState dark /></Layout>;
+  if (isLoading || authLoading) return <Layout creamShell={false}><LoadingState dark /></Layout>;
+  if (error) return <Layout creamShell={false}><div className="ssp-section text-center text-muted-dark">Unable to load deal details. Please refresh or <Link href="/signin" className="underline">sign in again</Link>.</div></Layout>;
   if (!property) return <Layout creamShell={false}><div className="ssp-section text-center text-muted-dark">Property not found.</div></Layout>;
 
   const images = [property.mainPhotoUrl, ...(property.galleryPhotoUrls ?? [])].filter((image): image is string => Boolean(image));
@@ -103,6 +107,7 @@ export default function PropertyDetail() {
                 ))}
               </div>
               <Disclaimer dark>{DISCLAIMERS.projected}</Disclaimer>
+              {isAuthenticated && <MemberDealDetails property={property} />}
 
               {property.description ? (
                 <div className="mt-10">
@@ -126,7 +131,7 @@ export default function PropertyDetail() {
                   <div className="bg-panel-cell p-3.5"><div className="mb-1.5 font-mono text-[15px] text-cream">{property.holdPeriodMonths ? `${property.holdPeriodMonths} mo` : "On request"}</div><div className="text-[8px] font-semibold uppercase tracking-[0.09em] text-dim-dark">Target Hold</div></div>
                 </div>
                 <Disclaimer dark className="mb-5">{DISCLAIMERS.projected}</Disclaimer>
-                <PrimaryLink href="/qualify" testId="button-request-underwriting" accent>Request Full Underwriting →</PrimaryLink>
+                <PrimaryLink href={isAuthenticated ? "/contact" : "/signin"} testId="button-request-underwriting" accent>{isAuthenticated ? "Discuss This Deal →" : "Log In for Full Details →"}</PrimaryLink>
               </div>
             </aside>
           </div>
@@ -134,7 +139,7 @@ export default function PropertyDetail() {
       </section>
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-hairline-dark bg-panel-raised/96 p-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur lg:hidden [&>a]:w-full">
-        <PrimaryLink href="/qualify" testId="button-request-underwriting-sticky" accent>Request Full Underwriting →</PrimaryLink>
+        <PrimaryLink href={isAuthenticated ? "/contact" : "/signin"} testId="button-request-underwriting-sticky" accent>{isAuthenticated ? "Discuss This Deal →" : "Log In for Full Details →"}</PrimaryLink>
       </div>
     </Layout>
   );

@@ -1,1 +1,2 @@
 - [Performance metric basis](performance-metric-basis.md) — distinguish deployed capital from all-in cost when reconciling operations exports and approved marketing totals.
+- [Marketplace member access](marketplace-access.md) — signed-in membership is sufficient to view available deal details; investing eligibility remains separate.

@@ -104,7 +104,7 @@ export function Layout({ children, creamShell = true }: LayoutProps) {
             <Wordmark />
           </Link>
 
-          <nav className="hidden items-center gap-[26px] xl:flex" aria-label="Primary navigation">
+          <nav className="hidden items-center gap-4 2xl:gap-[26px] xl:flex" aria-label="Primary navigation">
             {NAV_ITEMS.map(([href, label]) => (
               <Link
                 key={href}
@@ -117,13 +117,22 @@ export function Layout({ children, creamShell = true }: LayoutProps) {
             ))}
           </nav>
 
-          <Link
-            href="/qualify"
-            data-testid="button-request-overview-nav"
-            className="hidden min-h-11 items-center rounded-[var(--radius-button)] bg-ink px-5 py-[11px] text-[13px] font-semibold text-white transition-colors hover:bg-brand-accent xl:inline-flex"
-          >
-            Request the Overview
-          </Link>
+          <div className="hidden shrink-0 items-center gap-2 xl:flex">
+            <Link
+              href="/qualify"
+              data-testid="button-request-overview-nav"
+              className="inline-flex min-h-11 items-center rounded-[var(--radius-button)] bg-ink px-5 py-[11px] text-[13px] font-semibold text-white transition-colors hover:bg-brand-accent"
+            >
+              Request the Overview
+            </Link>
+            <Link
+              href={isAuthenticated ? "/properties" : "/signin"}
+              data-testid="button-login-nav"
+              className="inline-flex min-h-11 items-center rounded-[var(--radius-button)] bg-brand-accent px-5 py-[11px] text-[13px] font-semibold text-white transition-colors hover:bg-ink"
+            >
+              {isAuthenticated ? "Member Access" : "Log In"}
+            </Link>
+          </div>
 
           <button
             type="button"
@@ -154,13 +163,22 @@ export function Layout({ children, creamShell = true }: LayoutProps) {
               </Link>
             ))}
           </nav>
+          <div className="grid grid-cols-[1fr_auto] gap-2">
           <Link
             href="/qualify"
             data-testid="button-request-overview-drawer"
-            className="flex min-h-[52px] w-full items-center justify-center rounded-[var(--radius-button)] bg-brand-accent px-6 text-sm font-semibold text-white"
+            className="flex min-h-[52px] w-full items-center justify-center rounded-[var(--radius-button)] bg-paper px-4 text-sm font-semibold text-ink"
           >
             Request the Overview →
           </Link>
+          <Link
+            href={isAuthenticated ? "/properties" : "/signin"}
+            data-testid="button-login-drawer"
+            className="flex min-h-[52px] items-center justify-center rounded-[var(--radius-button)] bg-brand-accent px-4 text-sm font-semibold text-white"
+          >
+            {isAuthenticated ? "Member Access" : "Log In"}
+          </Link>
+          </div>
         </div>
       ) : null}
 

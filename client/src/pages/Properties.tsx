@@ -5,6 +5,7 @@ import { Accent, Disclaimer, Eyebrow, LoadingState, PhotoPlaceholder, PrimaryLin
 import { DISCLAIMERS, PAGE_COPY, PIPELINE } from "@/content";
 import { formatCompactMoney } from "@/lib/format";
 import { useProperties } from "@/hooks/useProperties";
+import { useAuth } from "@/hooks/useAuth";
 
 function normalizedStatus(status: string) {
   if (status === "AVAILABLE" || status === "needs_funding") return "OPEN";
@@ -59,6 +60,7 @@ function PropertyCard({ property }: { property: Property }) {
 }
 
 export default function Properties() {
+  const { isAuthenticated } = useAuth();
   const { data: properties = [], isLoading } = useProperties();
   return (
     <Layout creamShell={false}>
@@ -81,13 +83,13 @@ export default function Properties() {
             </div>
           )}
 
-          <div className="mt-9 flex flex-wrap items-center justify-between gap-8 rounded-[var(--radius-card)] border border-hairline-dark p-6 sm:p-8">
+          {!isAuthenticated && <div className="mt-9 flex flex-wrap items-center justify-between gap-8 rounded-[var(--radius-card)] border border-hairline-dark p-6 sm:p-8">
             <div className="max-w-[640px]">
               <h2 className="mb-2 text-[17px] font-bold text-cream">Full underwriting is gated.</h2>
               <p className="text-sm leading-[1.7] text-muted-dark">{PAGE_COPY.properties.gate}</p>
             </div>
-            <PrimaryLink href="/qualify" testId="button-request-access-market" accent>Request Access →</PrimaryLink>
-          </div>
+            <PrimaryLink href="/signin" testId="button-request-access-market" accent>Member Log In →</PrimaryLink>
+          </div>}
           <Disclaimer dark className="mt-5">{DISCLAIMERS.inventory}</Disclaimer>
         </div>
       </section>

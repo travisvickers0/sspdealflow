@@ -40,7 +40,7 @@ export default function SignIn() {
 
       if (response.ok) {
         trackEvent("portal_signin_succeeded", { method: "email" });
-        window.location.href = "/";
+        window.location.href = "/properties";
       } else {
         const data = await response.json();
         setError(data.message || "Invalid email or password");

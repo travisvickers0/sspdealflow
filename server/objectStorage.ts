@@ -84,7 +84,7 @@ export class ObjectStorageService {
       res.set({
         "Content-Type": contentType,
         "Content-Length": buffer.length,
-        "Cache-Control": "public, max-age=31536000",
+        "Cache-Control": objectPath.startsWith("documents/") ? "private, no-store" : "public, max-age=31536000",
       });
 
       res.send(buffer);
