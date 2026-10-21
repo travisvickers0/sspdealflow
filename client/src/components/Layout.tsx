@@ -8,6 +8,7 @@ import { getRouteMetadata } from "@shared/metadata";
 const NAV_ITEMS = [
   ["/fund", "The Fund"],
   ["/track-record", "Track Record"],
+  ["/properties", "Marketplace"],
   ["/about", "About"],
   ["/development", "Development"],
   ["/submit-a-deal", "Submit a Deal"],
@@ -98,12 +99,12 @@ export function Layout({ children, creamShell = true }: LayoutProps) {
   return (
     <div className={`flex min-h-screen flex-col overflow-x-hidden font-sans ${creamShell ? "bg-paper text-ink" : "bg-panel text-cream"}`}>
       <header className="sticky top-0 z-50 border-b border-ink-hairline bg-paper/92 backdrop-blur-[14px]">
-        <div className="ssp-container flex h-[60px] items-center justify-between gap-5 px-5 lg:h-[68px] lg:px-6">
+        <div className="ssp-container flex h-[60px] items-center justify-between gap-5 px-5 xl:h-[68px] lg:px-6">
           <Link href="/" data-testid="link-home" aria-label="SSP Deal Flow home">
             <Wordmark />
           </Link>
 
-          <nav className="hidden items-center gap-[26px] lg:flex" aria-label="Primary navigation">
+          <nav className="hidden items-center gap-[26px] xl:flex" aria-label="Primary navigation">
             {NAV_ITEMS.map(([href, label]) => (
               <Link
                 key={href}
@@ -119,7 +120,7 @@ export function Layout({ children, creamShell = true }: LayoutProps) {
           <Link
             href="/qualify"
             data-testid="button-request-overview-nav"
-            className="hidden min-h-11 items-center rounded-[var(--radius-button)] bg-ink px-5 py-[11px] text-[13px] font-semibold text-white transition-colors hover:bg-brand-accent lg:inline-flex"
+            className="hidden min-h-11 items-center rounded-[var(--radius-button)] bg-ink px-5 py-[11px] text-[13px] font-semibold text-white transition-colors hover:bg-brand-accent xl:inline-flex"
           >
             Request the Overview
           </Link>
@@ -130,7 +131,7 @@ export function Layout({ children, creamShell = true }: LayoutProps) {
             aria-label={drawerOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={drawerOpen}
             onClick={() => setDrawerOpen((open) => !open)}
-            className="relative flex size-11 flex-col items-center justify-center gap-[6px] lg:hidden"
+            className="relative flex size-11 flex-col items-center justify-center gap-[6px] xl:hidden"
           >
             <span className={`h-px w-5 bg-ink transition-transform duration-200 ${drawerOpen ? "translate-y-[3.5px] rotate-45" : ""}`} />
             <span className={`h-px w-5 bg-ink transition-transform duration-200 ${drawerOpen ? "-translate-y-[3.5px] -rotate-45" : ""}`} />
@@ -139,7 +140,7 @@ export function Layout({ children, creamShell = true }: LayoutProps) {
       </header>
 
       {drawerOpen ? (
-        <div className="fixed inset-0 z-40 flex animate-[drawer-in_240ms_ease-out] flex-col bg-panel px-5 pb-[max(24px,env(safe-area-inset-bottom))] pt-[calc(60px+env(safe-area-inset-top))] lg:hidden">
+        <div className="fixed inset-0 z-40 flex animate-[drawer-in_240ms_ease-out] flex-col bg-panel px-5 pb-[max(24px,env(safe-area-inset-bottom))] pt-[calc(60px+env(safe-area-inset-top))] xl:hidden">
           <nav className="flex flex-1 flex-col justify-center" aria-label="Mobile navigation">
             {NAV_ITEMS.map(([href, label], index) => (
               <Link
