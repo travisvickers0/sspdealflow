@@ -44,30 +44,22 @@ export function PropertyCard({ property, member = false }: { property: Property;
       <div className="p-[18px]">
         <h2 className="mb-1 truncate text-[15px] font-bold text-cream">{property.address}</h2>
         <p className="mb-4 text-xs text-dim-dark">{property.city}, {property.state} · Source on request</p>
-        <div className={`ssp-grid-dark ${member ? "grid-cols-2" : "grid-cols-3"} rounded-[var(--radius-metric)] border-0`}>
-          {[
-            { label: member ? profit.label : "Proj. Profit", value: member ? (profit.value == null ? "Not provided" : formatCompactMoney(profit.value)) : (property.totalProjectProfit == null ? "On request" : formatCompactMoney(property.totalProjectProfit)), gain: (member ? profit.value ?? 0 : property.totalProjectProfit ?? 0) >= 0 },
+        <div className="ssp-grid-dark grid-cols-3 rounded-[var(--radius-metric)] border-0">
+          {(member ? [
+            { label: "Purchase", value: formatCompactMoney(property.purchasePrice) },
+            { label: "BPO Value", value: formatCompactMoney(property.bpoValue) },
+            { label: profit.label, value: profit.value == null ? "Not provided" : formatCompactMoney(profit.value), gain: (profit.value ?? 0) >= 0 },
+          ] : [
+            { label: "Proj. Profit", value: property.totalProjectProfit == null ? "On request" : formatCompactMoney(property.totalProjectProfit), gain: (property.totalProjectProfit ?? 0) >= 0 },
             { label: "Capital", value: formatCompactMoney(property.estimatedEquity) },
-            ...(!member ? [{ label: "Target Hold", value: property.holdPeriodMonths ? `${property.holdPeriodMonths} mo` : "On request" }] : []),
-          ].map((metric) => (
+            { label: "Target Hold", value: property.holdPeriodMonths ? `${property.holdPeriodMonths} mo` : "On request" },
+          ]).map((metric) => (
             <div key={metric.label} className={`min-w-0 bg-panel-cell px-3 ${member ? "py-4" : "py-2.5"}`}>
-              <div className={`mb-1.5 truncate font-mono ${member ? "text-xl" : "text-[13px]"} font-medium leading-none ${"gain" in metric && metric.gain ? "text-gain-dark" : "text-cream"}`}>{metric.value}</div>
+              <div className={`mb-1.5 truncate font-mono ${member ? "text-base sm:text-lg" : "text-[13px]"} font-medium leading-none ${"gain" in metric && metric.gain ? "text-gain-dark" : "text-cream"}`}>{metric.value}</div>
               <div className="text-[9px] font-semibold uppercase tracking-[0.09em] text-dim-dark">{metric.label}</div>
             </div>
           ))}
         </div>
-        {member && (
-          <div className="mt-4 grid grid-cols-3 gap-3 border-t border-hairline-dark pt-4 text-cream">
-            {[
-              ["Purchase", formatCompactMoney(property.purchasePrice)],
-              ["BPO Value", formatCompactMoney(property.bpoValue)],
-              ["Target Hold", property.holdPeriodMonths ? `${property.holdPeriodMonths} mo` : "Not provided"],
-            ].map(([label, value]) => <div key={String(label)}>
-              <div className="font-mono text-[13px]">{value}</div>
-              <div className="mt-1 text-[8px] uppercase tracking-[0.09em] text-dim-dark">{label}</div>
-            </div>)}
-          </div>
-        )}
       </div>
     </Link>
   );
