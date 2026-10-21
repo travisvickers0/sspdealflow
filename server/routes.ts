@@ -14,6 +14,7 @@ import { createRequire } from "module";
 import { extractBPOData } from "./services/openai";
 import { geocodeComps, geocodeAddress } from "./services/geocoding";
 import { setupAuth, isAuthenticated, isAdmin } from "./replitAuth";
+import { registerIncomingDeals } from "./incomingDeals";
 import { ObjectStorageService, ObjectNotFoundError } from "./objectStorage";
 import { sendFacebookPixelEvent, type FacebookPixelEvent, createLeadEvent } from "./services/facebookPixel";
 import nodemailer from "nodemailer";
@@ -463,6 +464,7 @@ export async function registerRoutes(
   
   // Setup Replit Auth
   await setupAuth(app);
+  await registerIncomingDeals(app);
 
   // Auth routes
   app.get('/api/auth/user', async (req: any, res) => {

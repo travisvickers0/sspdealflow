@@ -11,6 +11,7 @@ import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { IncomingDeals } from "@/components/IncomingDeals";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
@@ -477,6 +478,7 @@ export default function Admin() {
         <Tabs defaultValue="properties" className="space-y-6">
           <TabsList>
             <TabsTrigger value="properties" data-testid="tab-properties">Properties</TabsTrigger>
+            <TabsTrigger value="incoming">Incoming Deals</TabsTrigger>
             <TabsTrigger value="leads" data-testid="tab-leads">
               <Users className="h-4 w-4 mr-1.5 inline-block align-middle" />
               Leads
@@ -726,6 +728,7 @@ export default function Admin() {
               </>
             )}
           </TabsContent>
+          <TabsContent value="incoming"><IncomingDeals /></TabsContent>
 
           <TabsContent value="leads">
             <AdminLeadsPanel />

@@ -1,0 +1,87 @@
+import type { Express } from "express";
+import { createHmac, timingSafeEqual } from "crypto";
+import { z } from "zod";
+import { sql } from "drizzle-orm";
+import { db } from "./db";
+import { properties, insertPropertySchema } from "@shared/schema";
+import { isAdmin } from "./replitAuth";
+
+const intake = z.object({
+  source: z.literal("ssp-dashboard"), eventId: z.string().uuid(), eventType: z.literal("lead.created"),
+  sourceProjectId: z.string().uuid(), createdAt: z.string().datetime(), status: z.literal("LEAD"),
+  address: z.string().min(1).max(500), street: z.string().max(300).optional(),
+  city: z.string().max(100).optional(), state: z.string().max(50).optional(), zip: z.string().max(20).optional(),
+  dealType: z.enum(["HUD", "REO", "AUCTION", "OFF_MARKET"]),
+  origin: z.enum(["manual", "bulk", "tracked_bid"]),
+  confirmedWon: z.boolean().optional(),
+}).strict().refine(v => v.origin !== "tracked_bid" || v.confirmedWon === true, "Bid-origin projects require a confirmed win");
+
+export async function registerIncomingDeals(app: Express) {
+  let windowStart=Date.now(), requests=0;
+  await db.execute(sql`CREATE TABLE IF NOT EXISTS incoming_deals (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(), source text NOT NULL, source_project_id uuid NOT NULL,
+    event_id uuid UNIQUE NOT NULL, payload jsonb NOT NULL, draft jsonb NOT NULL DEFAULT '{}',
+    property_id varchar UNIQUE, created_at timestamptz NOT NULL DEFAULT now(),
+    updated_at timestamptz NOT NULL DEFAULT now(), UNIQUE(source, source_project_id))`);
+  app.post("/api/integrations/ssp-dashboard/leads", async (req, res) => {
+    if(Date.now()-windowStart>60000){windowStart=Date.now();requests=0;}
+    if(++requests>120){res.set("Retry-After","60");return res.status(429).json({error:"Retry later"});}
+    const secret = process.env.SSP_DASHBOARD_WEBHOOK_SECRET;
+    if (!secret) return res.status(503).json({ error: "Intake is not configured" });
+    const timestamp = req.get("x-ssp-timestamp") || "";
+    const signature = req.get("x-ssp-signature") || "";
+    if (!/^\d{10}$/.test(timestamp) || Math.abs(Date.now()/1000 - Number(timestamp)) > 300 || !/^[a-f0-9]{64}$/.test(signature))
+      return res.status(401).json({ error: "Invalid signature" });
+    const raw = req.rawBody;
+    if (!Buffer.isBuffer(raw) || raw.length > 16384) return res.status(413).json({ error: "Payload too large" });
+    const expected = createHmac("sha256", secret).update(timestamp + ".").update(raw).digest();
+    if (!timingSafeEqual(expected, Buffer.from(signature, "hex"))) return res.status(401).json({ error: "Invalid signature" });
+    const parsed = intake.safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ error: "Invalid lead event", issues: parsed.error.issues });
+    const p = parsed.data;
+    try {
+      const result = await db.execute(sql`INSERT INTO incoming_deals(source, source_project_id, event_id, payload, draft)
+        VALUES (${p.source}, ${p.sourceProjectId}, ${p.eventId}, ${JSON.stringify(p)}::jsonb,
+        ${JSON.stringify({address:p.street || p.address,city:p.city || "",state:p.state || "",zip:p.zip || ""})}::jsonb)
+        ON CONFLICT DO NOTHING RETURNING id`);
+      const row = result.rows[0] || (await db.execute(sql`SELECT id FROM incoming_deals WHERE source=${p.source} AND source_project_id=${p.sourceProjectId}`)).rows[0];
+      if (!row) return res.status(409).json({ error: "Event ID belongs to another project" });
+      res.status(result.rows.length ? 201 : 200).json({ id: row.id, duplicate: !result.rows.length });
+    } catch { res.status(500).json({ error: "Intake failed; retry delivery" }); }
+  });
+  app.get("/api/admin/incoming-deals", isAdmin, async (_req, res) => {
+    res.set("Cache-Control","private, no-store");
+    try { res.json((await db.execute(sql`SELECT * FROM incoming_deals ORDER BY created_at DESC`)).rows); }
+    catch { res.status(500).json({error:"Unable to load queue"}); }
+  });
+  app.put("/api/admin/incoming-deals/:id", isAdmin, async (req,res) => {
+    const parsed=insertPropertySchema.partial().safeParse(req.body);
+    if (!parsed.success || !z.string().uuid().safeParse(req.params.id).success) return res.status(400).json({error:"Invalid draft"});
+    try {
+      const result=await db.execute(sql`UPDATE incoming_deals SET draft=${JSON.stringify(parsed.data)}::jsonb, updated_at=now()
+        WHERE id=${req.params.id}::uuid AND property_id IS NULL RETURNING id`);
+      res.status(result.rows.length?200:409).json({saved:!!result.rows.length});
+    } catch { res.status(500).json({error:"Unable to save draft"}); }
+  });
+  app.post("/api/admin/incoming-deals/:id/publish", isAdmin, async (req,res) => {
+    if (!z.string().uuid().safeParse(req.params.id).success) return res.status(400).json({error:"Invalid queue ID"});
+    try {
+      const result=await db.transaction(async tx => {
+        const row=(await tx.execute(sql`SELECT * FROM incoming_deals WHERE id=${req.params.id}::uuid FOR UPDATE`)).rows[0];
+        if (!row) throw new Error("Draft not found");
+        if (row.property_id) return {id:row.property_id};
+        const parsed=insertPropertySchema.safeParse(row.draft);
+        if (!parsed.success) throw new Error("Complete all required property fields before publishing");
+        if (!parsed.data.mainPhotoUrl || !parsed.data.address || !parsed.data.city || !parsed.data.state || !parsed.data.zip || !parsed.data.closingDate)
+          throw new Error("A photo, complete address, and closing date are required");
+        const [property]=await tx.insert(properties).values(parsed.data).returning();
+        await tx.execute(sql`UPDATE incoming_deals SET property_id=${property.id},updated_at=now() WHERE id=${req.params.id}::uuid`);
+        return {id:property.id};
+      });
+      res.json(result);
+    } catch(error) {
+      const message=error instanceof Error ? error.message : "";
+      res.status(400).json({error:["Draft not found","Complete all required property fields before publishing","A photo, complete address, and closing date are required"].includes(message)?message:"Publish failed; draft remains private. Check required fields and try again."});
+    }
+  });
+}

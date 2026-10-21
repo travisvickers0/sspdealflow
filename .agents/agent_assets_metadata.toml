@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "1FNLsbYdDx511bFcbHXTt"
+uri = "file://docs/ssp-dashboard-intake.md"
+type = "text"
+title = "SSP Dashboard connection instructions"
+description = "Endpoint, signed request format, approved fields, retry behavior, and sender implementation requirements."
+logical_id = "c4d3c8cb-d3d7-4bb4-95a4-7a3d9a64efdd"
+content_hash = "sha256:e30e9235c7035f04515a0830bf29d4e67e1043b118dbefde75d13efc69a6bc5e"
+size = 4039
+mtime_ms = 1792607485904
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:d55dd652-99d2-4825-982f-d56a203b91df/c4d3c8cb-d3d7-4bb4-95a4-7a3d9a64efdd/7c70679e-d971-4d95-af81-7a68cd6e757d"
+storage_version_token = "1792607637593335"
+content_type = "text/markdown"

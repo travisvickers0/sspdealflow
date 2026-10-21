@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, integer, real, doublePrecision, timestamp, jsonb, index, serial } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, integer, real, doublePrecision, timestamp, jsonb, index, serial, uuid, uniqueIndex } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 import { relations } from "drizzle-orm";
@@ -34,6 +34,18 @@ export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
 
 // Properties table
+export const incomingDeals = pgTable("incoming_deals", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  source: text("source").notNull(),
+  sourceProjectId: uuid("source_project_id").notNull(),
+  eventId: uuid("event_id").notNull().unique(),
+  payload: jsonb("payload").notNull(),
+  draft: jsonb("draft").notNull().default(sql`'{}'::jsonb`),
+  propertyId: varchar("property_id").unique(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+}, table => [uniqueIndex("incoming_deals_source_project_unique").on(table.source, table.sourceProjectId)]);
+
 export const properties = pgTable("properties", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   slug: text("slug").unique(),
