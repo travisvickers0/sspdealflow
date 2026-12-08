@@ -27,6 +27,20 @@ export function IncomingDeals() {
       if(publish)setSelected(null);
     }catch(e){setMessage((e as Error).message);}finally{setBusy(false);}
   }
+  async function pull() {
+    setBusy(true);setMessage("");
+    try {
+      // Keep anything typed so far; the pull only fills blank fields.
+      await request(`/api/admin/incoming-deals/${selected.id}`,"PUT",draft);
+      const result=await request(`/api/admin/incoming-deals/${selected.id}/pull`,"POST");
+      setDraft(result.draft);
+      const parts=[result.photosAdded?`${result.photosAdded} photo${result.photosAdded===1?"":"s"} added`:"no new photos",
+        result.filled.filter((f:string)=>f!=="photos").length?`filled ${result.filled.filter((f:string)=>f!=="photos").map((f:string)=>f.replace(/([A-Z])/g," $1").toLowerCase()).join(", ")}`:""];
+      if(result.photosSkipped)parts.push(`${result.photosSkipped} skipped (not JPEG, PNG or WebP, or over 10 MB)`);
+      setMessage(`Pulled from SSP HQ: ${parts.filter(Boolean).join("; ")}.`);
+      await client.invalidateQueries({queryKey:["incoming-deals"]});
+    }catch(e){setMessage((e as Error).message);}finally{setBusy(false);}
+  }
   async function upload(files: FileList | null) {
     if(!files?.length)return;setBusy(true);
     try {
@@ -47,7 +61,11 @@ export function IncomingDeals() {
     </button>)}
     {message&&<p role="status">{message}</p>}
     {selected&&<form onSubmit={e=>{e.preventDefault();void save();}} className="space-y-4 rounded border p-4">
-      <h3 className="font-bold">Review imported lead</h3>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h3 className="font-bold">Review imported lead</h3>
+        <button disabled={busy} type="button" className="rounded border px-4 py-2" onClick={()=>void pull()}>Pull from SSP HQ</button>
+      </div>
+      <p className="text-sm opacity-75">Pull copies the photos, address, closing date, purchase price and target sale price (as the comparable sale estimate) from SSP HQ. It only fills blank fields and never publishes.</p>
       <div className="grid gap-3 md:grid-cols-2">{fields.map(field=><label key={field} className="grid gap-1 text-sm">
         {field.replace(/([A-Z])/g," $1")}
         <input className="rounded border bg-transparent p-2" disabled={busy} type={numeric.has(field)?"number":field==="closingDate"?"date":"text"} min={numeric.has(field)?0:undefined} step={field==="baths"?"0.5":"1"} value={draft[field]??""} onChange={e=>setDraft(d=>({...d,[field]:numeric.has(field)?(e.target.value===""?undefined:Number(e.target.value)):e.target.value}))}/>

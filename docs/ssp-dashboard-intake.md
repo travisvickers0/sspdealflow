@@ -59,3 +59,21 @@ The receiver creates the additive incoming_deals table on startup; it is also de
 ## Activation checks
 
 Use synthetic events first: valid delivery, duplicate/retry, altered body, stale signature, non-LEAD event, unknown fields, losing/pending tracked bid, incomplete publication, repeated publication, and guest access to all admin endpoints. Confirm no public listing exists until explicit publication and sender outages retain a pending event. Do not backfill real leads during testing.
+
+## Pull from SSP HQ (photos and details)
+
+Admin → Incoming Deals → open a deal → **Pull from SSP HQ** copies, from the SSP HQ dashboard:
+photos (the cover becomes the main photo when none is set), street, city, state, zip, closing date
+(SSP HQ acquisition date), purchase price, and target sale price (into the comparable sale estimate,
+`bpoValue`). It fills blank fields only, never overwrites typed values, and never publishes. Photos
+are copied into this site's object storage; each SSP HQ photo is copied once (`pulled_photos`).
+Press it again after adding photos in SSP HQ to bring the new ones over.
+
+Server route: `POST /api/admin/incoming-deals/:id/pull` (admin only). It calls SSP HQ's read-only
+feed, `GET /api/marketplace-feed/projects/:sourceProjectId` and `.../photos/:photoId`, signed with
+the same `SSP_DASHBOARD_WEBHOOK_SECRET`: `x-ssp-timestamp` (Unix seconds) and `x-ssp-signature` =
+hex HMAC-SHA256 of `timestamp + ".GET " + path`. SSP HQ answers only for deals it already sent to
+this queue, and only while `SSP_MARKETPLACE_DELIVERY_ENABLED=true` there.
+
+Website secrets: `SSP_DASHBOARD_WEBHOOK_SECRET` and `SSP_HQ_ORIGIN` (the dashboard's published
+HTTPS origin, no path). Tests: `npx tsx --test server/sspHqPull.test.ts`.
