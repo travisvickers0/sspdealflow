@@ -5,7 +5,7 @@ import { CONTACT, DISCLAIMERS } from "@/content";
 const sections = [
   {
     title: "Informational use only",
-    body: "This website provides general information about Southern Specialty Properties, LLC, SSP Capital Fund I, LLC, and their activities. Site content may be updated, corrected, or removed at any time and should not be treated as legal, tax, accounting, or investment advice.",
+    body: "This website provides general information about Southern Specialty Properties, LLC and its activities. Site content may be updated, corrected, or removed at any time and should not be treated as legal, tax, accounting, or investment advice.",
   },
   {
     title: "No securities offer",

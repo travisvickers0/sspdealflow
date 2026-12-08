@@ -1,5 +1,5 @@
 export const SITE_URL = "https://sspdealflow.com";
-export const SOCIAL_IMAGE_URL = `${SITE_URL}/og-fund.jpg`;
+export const SOCIAL_IMAGE_URL = `${SITE_URL}/og-ssp.jpg`;
 
 export const DEFAULT_DESCRIPTION =
   "Southern Specialty Properties acquires and renovates distressed homes nationwide. Accredited investors join one deal at a time, see every number, and split the profit at sale.";
@@ -20,7 +20,7 @@ const ROUTE_TITLES: Record<string, string> = {
   "/track-record": "Track Record | SSP Deal Flow",
   "/about": "About | SSP Deal Flow",
   "/properties": "Current Inventory | SSP Deal Flow",
-  "/qualify": "Request the Overview | SSP Deal Flow",
+  "/qualify": "Request Info | SSP Deal Flow",
   "/contact": "Contact | SSP Deal Flow",
 };
 

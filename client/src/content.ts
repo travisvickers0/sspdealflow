@@ -157,8 +157,8 @@ export const STATES = [
 ] as const;
 
 export const LEADERSHIP = [
-  { name: "Dustin Cole", image: "/assets/leadership/dustin-cole.jpg", role: "Owner", body: "Founder and signatory on all company transactions. Sets acquisition strategy, manages capital relationships, and personally guarantees the notes." },
-  { name: "Travis Vickers", image: "/assets/leadership/travis-vickers.jpg", role: "Managing Partner, Operations", body: "Runs day-to-day operations, underwriting analytics, and the operations platform behind every figure the Fund publishes." },
+  { name: "Dustin Cole", image: "/assets/leadership/dustin-cole.jpg", role: "Owner", body: "Founder and signatory on all company transactions. Sets acquisition strategy, and manages capital relationships." },
+  { name: "Travis Vickers", image: "/assets/leadership/travis-vickers.jpg", role: "Managing Partner, Operations", body: "Runs day-to-day operations, underwriting analytics, and the operations platform behind every figure the company publishes." },
 ] as const;
 
 export const PROJECTS = [
@@ -229,7 +229,7 @@ export const PROCESS = [
 ] as const;
 
 export const ABOUT_SECTIONS = [
-  { n: "01", label: "What we do", title: "Buy the house nobody else can close on.", paragraphs: ["Southern Specialty Properties is a Georgia-based real estate operating company. We acquire distressed single-family homes, renovate them to retail condition, and sell them to owner-occupants. That is the whole business.", "The operating company is not a fund; it buys and sells houses. SSP Capital Fund I, LLC is a separate single-purpose entity that finances that inventory with secured notes, and its noteholders are creditors rather than partners in any individual property. We put our own capital into every acquisition and bring in a joint-venture partner on the deals where additional equity makes sense.", "Eighty deals have closed and eighty are in the pipeline today, out of one hundred sixty tracked lifetime across fifteen states."], quote: "Three months, not three years. The hold period is the product." },
+  { n: "01", label: "What we do", title: "Buy the house nobody else can close on.", paragraphs: ["Southern Specialty Properties is a Georgia-based real estate operating company. We acquire distressed single-family homes, renovate them to retail condition, and sell them to owner-occupants. That is the whole business.", "The operating company is not a fund; it buys and sells houses. We put our own capital into every acquisition and bring in a joint-venture partner on the deals where additional equity makes sense.", "Eighty deals have closed and eighty are in the pipeline today, out of one hundred sixty tracked lifetime across fifteen states."], quote: "Three months, not three years. The hold period is the product." },
   { n: "02", label: "How we source", title: "Bank-owned homes, on the day they post.", paragraphs: ["When banks and institutional sellers take title to a foreclosed property, it enters a structured disposition process with a defined bidding timeline. Bids are often sealed. Price matters, but so does certainty — sellers favor buyers who can close without financing contingencies and lengthy delays.", "We monitor new bank-owned and institutional listings nationally, run a first-pass underwrite within hours, and bid with proof of funds. Speed and cash certainty are the edge. Most of our closed deals originated through institutional disposition channels; the balance came from bank REO desks and foreclosure auctions."] },
   { n: "03", label: "How we underwrite", title: "The walk-away number comes first.", paragraphs: ["Every property gets three numbers before it gets a bid: the comparable sale price for a renovated home on that street, a line-item renovation scope priced against our cost codes, and the all-in cost including closing, carry, and selling expenses. The maximum bid falls out of the arithmetic.", "Most properties we underwrite, we pass on. One hundred sixty deals have gone through the model to produce eighty closings. The discipline is in the bids we do not place."], quote: "We publish the seven deals that lost money. A track record without losses is a track record you have not seen all of." },
   { n: "04", label: "How we renovate", title: "A scope, a schedule, and a bench of contractors.", paragraphs: ["Renovations run against a fixed written scope with line-item pricing, not a time-and-materials handshake. We maintain a general contractor bench in each active market, walk the property on day one, and hold draws against completed work.", "Median hold across all closed deals is 86 days; capital-weighted, 93. That number is a renovation-management number more than an acquisition number."] },
@@ -240,7 +240,7 @@ export const DONT_DO = [
   "We do not hold long-term rentals for investors.",
   "We do not pool equity or take discretion over your capital.",
   "We do not wholesale contracts to strangers.",
-  "We do not promise returns beyond a note's contractual coupon.",
+  "We do not promise returns.",
   "We do not charge fees of any kind on JV capital.",
   "We do not name our investors publicly.",
 ] as const;
@@ -254,11 +254,11 @@ export const DISCLAIMERS = {
   terms: "Indicative terms for SSP Capital Fund I, LLC. Offering documents are in preparation by securities counsel; the Private Placement Memorandum will contain complete terms and risk factors and will control. Offered only to investors verified as accredited under SEC Rule 506(c).",
   termSheet: "Terms are indicative and subject to final documentation prepared by securities counsel. The Private Placement Memorandum will contain complete terms and risk factors and will control in all respects.",
   coupon: "Interest at the stated contractual rate on a $50,000 minimum note, assuming no default and no early redemption. Principal returns at maturity. Self-directed IRA capital is accepted; interest is reported as 1099-INT income. Consult your own tax adviser.",
-  record: "ROI is net profit as a percentage of cash deployed on the deal, realized at sale. Not annualized. Median hold 86 days; capital-weighted, 93. Deal-level figures are the operator's economics and are not a return to noteholders. Past results are not indicative of future performance. Real estate investment involves risk, including loss of principal.",
+  record: "ROI is net profit as a percentage of cash deployed on the deal, realized at sale. Not annualized. Median hold 86 days; capital-weighted, 93. Past results are not indicative of future performance. Real estate investment involves risk, including loss of principal.",
   inventory: "Accredited investors only. Projected figures are estimates based on current underwriting and are not guarantees. Past results are not indicative of future performance.",
-  projected: "Projected figures are estimates from current underwriting, not guarantees, and are not a return to noteholders — the note pays a fixed coupon regardless of any individual property's outcome.",
+  projected: "Projected figures are estimates from current underwriting, not guarantees. Actual results may differ.",
   qualification: "This is not an offer to sell or a solicitation of an offer to buy any security. Investment opportunities are available to verified accredited investors only. Past results are not indicative of future performance; real estate investment involves risk, including loss of principal.",
-  development: "The development line is financed by SSP and its construction lenders. It is not open to joint-venture investment and nothing on this page is an offer of a security. This line sits outside the Fund and is not part of the note collateral.",
+  development: "The development line is financed by SSP and its construction lenders. It is not open to joint-venture investment and nothing on this page is an offer of a security.",
   contact: "Southern Specialty Properties, LLC is a Georgia limited liability company. Nothing on this site is an offer to sell or a solicitation of an offer to buy any security. Investment opportunities are available to verified accredited investors only. Past results are not indicative of future performance. Real estate investment involves risk, including loss of principal.",
 } as const;
 
@@ -288,7 +288,7 @@ export const PAGE_COPY = {
     gate: "Comparable sales, the line-item rehab budget, contractor bids, and the exit model are available to verified accredited investors. Public pages describe the structure; the portal shows the deals.",
   },
   about: {
-    lede: "An operating company, and now a fund alongside it. Eighty realized exits across fifteen states, tracked deal by deal, with the seven that lost money published beside the rest.",
+    lede: "An operating company. Eighty realized exits across fifteen states, tracked deal by deal, with the seven that lost money published beside the rest.",
   },
   development: {
     lede: "Ground-up construction in Gatlinburg and Sevier County, Tennessee, built with a licensed general contractor and financed through institutional construction facilities. This is not an offering. It is on the site because it is what makes our renovation schedules credible.",

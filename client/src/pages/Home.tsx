@@ -484,7 +484,7 @@ export default function Home() {
           </h2>
           <p className="text-[16px] leading-[1.75] text-[rgba(13,12,11,0.62)] m-0 mb-[30px] text-pretty">
             Verified accredited investors get full underwriting on every open deal: purchase price, rehab scope and
-            budget, comparable sales, timeline, and the exit math. Request access and we respond within one business day.
+            budget, comparable sales, timeline, and the exit math. Request info and we respond within one business day.
           </p>
           <button
             type="button"
@@ -492,7 +492,7 @@ export default function Home() {
             data-testid="button-request-access-footer"
             className="bg-[#0d0c0b] hover:bg-[#e8432d] text-white font-semibold text-[14px] px-[30px] py-[15px] rounded-[12px] transition-colors"
           >
-            Request Access →
+            Request Info →
           </button>
           <p className="text-[12px] text-[rgba(13,12,11,0.42)] mt-[26px] mb-0">
             Accredited investors only. Past results are not indicative of future performance.

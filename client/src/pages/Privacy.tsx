@@ -38,7 +38,7 @@ export default function Privacy() {
           <h1 className="mb-5 text-[clamp(40px,4.6vw,58px)] font-bold leading-[0.96] tracking-[-0.03em]">Privacy <Accent>Policy.</Accent></h1>
           <p className="mb-12 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-caption">Last updated September 5, 2026</p>
           <div className="space-y-10">
-            <p className="text-base leading-[1.8] text-ink-body">This policy explains how Southern Specialty Properties, LLC and SSP Capital Fund I, LLC collect, use, and share information through this website.</p>
+            <p className="text-base leading-[1.8] text-ink-body">This policy explains how Southern Specialty Properties, LLC collects, uses, and shares information through this website.</p>
             {sections.map((section) => (
               <section key={section.title}>
                 <h2 className="mb-3 text-xl font-bold tracking-[-0.02em] text-ink">{section.title}</h2>

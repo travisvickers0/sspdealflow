@@ -116,13 +116,13 @@ export default function SignIn() {
             </h1>
 
             <p className="text-[15px] text-[rgba(255,255,255,0.45)] leading-[1.75] max-w-[340px] mb-8">
-              Secure access to offering materials, diligence, and investor communications for SSP Capital Fund I.
+              Secure access to deal materials, diligence, and investor communications.
             </p>
 
             <div className="flex flex-col gap-3 mb-8">
               {[
                 {
-                  text: "Offering documents and Fund materials",
+                  text: "Deal documents and underwriting",
                   bold: "Offering documents",
                   color: "rgba(232,67,45,0.12)",
                   border: "rgba(232,67,45,0.2)",
@@ -192,7 +192,7 @@ export default function SignIn() {
                     Investor Portal
                   </div>
                   <div className="text-[11px] text-[rgba(255,255,255,0.35)]">
-                    Verified access · SSP Capital Fund I
+                    Verified access · SSP Deal Flow
                   </div>
                 </div>
               </div>
