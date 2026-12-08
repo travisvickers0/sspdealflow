@@ -15,32 +15,37 @@ export type PlatformDeal = {
   wholesale: boolean;
 };
 
+import { PLATFORM, PLATFORM_AS_OF } from "@/data/platform-stats";
+
+// Lifetime and yearly figures below are hand-kept. When the tape is refreshed
+// (scripts/refresh-track-record.mjs), add the new deals it reports to the 2026
+// rows, the lifetime totals and Era IV. Last refreshed from the SSP Dashboard on Dec 8, 2026.
+
 export const TRACK_RECORD_COPY = {
   tierOneEyebrow: "Realized Track Record · 2015–2026",
   tierOneTitleStart: "Eleven years.",
-  tierOneTitleAccent: "824 properties.",
+  tierOneTitleAccent: "854 properties.",
   tierOneTitleEnd: "Every one of them counted.",
   tierOneLede:
-    "Every closed deal Southern Specialty Properties has records for, by year — 798 foreclosure flips, 23 Gatlinburg cabins built from the ground up, and 3 lot resales — including the 173 that lost money. Twelve years, twelve profitable years. Below it, the last twelve months deal by deal, tracked in the operations database with settlement statements available in diligence.",
+    "Every closed deal Southern Specialty Properties has records for, by year — 828 foreclosure flips, 23 Gatlinburg cabins built from the ground up, and 3 lot resales — including the 179 that lost money. Twelve years, twelve profitable years. Below it, every deal since September 2025, tracked in the operations database with settlement statements available in diligence.",
   tierTwoEyebrow: "Tier Two · The Verified Tape",
-  tierTwoTitleStart: "The last twelve months,",
+  tierTwoTitleStart: "Since September 2025,",
   tierTwoTitleAccent: "deal by deal.",
-  tierTwoLede:
-    "Eighty exits from September 2025 through August 2026, every one tracked in the operations database from bid to closing. Seven lost money; sort by lowest margin and read them first. Settlement statements for each are available to verified investors.",
-  csvButton: "Download the 80-deal CSV",
+  tierTwoLede: `${PLATFORM.exits} exits from September 2025 through ${PLATFORM_AS_OF}, every one tracked in the operations database from bid to closing. ${PLATFORM.losses} lost money; sort by lowest margin and read them first. Settlement statements for each are available to verified investors.`,
+  csvButton: `Download the ${PLATFORM.exits}-deal CSV`,
   disclosure:
     "Management-prepared from company records and the operations database; unaudited. Profit to SSP is the deal-level result after joint-venture partner splits and before company overhead. Margin on basis is net profit as a percentage of purchase, renovation, carrying and selling costs as booked; it is not annualized. Three platform-era exits were same-day or next-day assignments or double closings; they are included in counts and profit and excluded from hold-time and margin statistics. Past performance does not guarantee future results.",
 } as const;
 
 export const LIFETIME_STATS = [
   {
-    value: "824",
+    value: "854",
     label: "Realized exits",
-    detail: "798 flips · 23 cabin builds · 3 lots",
+    detail: "828 flips · 23 cabin builds · 3 lots",
     accent: false,
   },
   {
-    value: "$8.69M",
+    value: "$9.06M",
     label: "Profit to SSP",
     detail: "after joint-venture splits",
     accent: true,
@@ -54,7 +59,7 @@ export const LIFETIME_STATS = [
   {
     value: "21%",
     label: "Deals that lost money",
-    detail: "173 of 824 · 8.8% in the platform era",
+    detail: `179 of 854 · ${((PLATFORM.losses / PLATFORM.exits) * 100).toFixed(1)}% in the platform era`,
     accent: false,
   },
 ] as const;
@@ -71,14 +76,14 @@ export const YEARLY_RECORD = [
   { year: 2023, deals: 21, tn: 13, profit: 936_778, losers: 4 },
   { year: 2024, deals: 11, tn: 11, profit: 1_015_984, losers: 2 },
   { year: 2025, deals: 7, tn: 1, profit: 155_512, losers: 0 },
-  { year: 2026, deals: 74, tn: 0, profit: 1_400_855, losers: 7 },
+  { year: 2026, deals: 104, tn: 0, profit: 1_770_916, losers: 13 },
 ] as const;
 
 export const TRACK_RECORD_CHARTS = {
   dealMax: 180,
   dealAxis: ["180", "90", "0"],
-  profitMax: 1_500_000,
-  profitAxis: ["$1.5M", "$750k", "$0"],
+  profitMax: 2_000_000,
+  profitAxis: ["$2M", "$1M", "$0"],
 } as const;
 
 export const ERAS = [
@@ -114,11 +119,11 @@ export const ERAS = [
     numeral: "IV",
     years: "2025–present",
     title: "Foreclosures return",
-    exits: "81",
-    profit: "$1.56M",
-    lost: "8.6%",
+    exits: "111",
+    profit: "$1.93M",
+    lost: "11.7%",
     description:
-      "The core market came back Q4 2025; 80 foreclosure flips on the operations platform, 86-day median hold.",
+      `The core market came back Q4 2025; ${PLATFORM.exits} foreclosure flips on the operations platform, ${PLATFORM.medianHoldDays}-day median hold.`,
   },
 ] as const;
 
@@ -146,19 +151,19 @@ export const YEARLY_TABLE_ROWS = [
   ["2023", "e", "21", "13", "$936,778", "4", "19.0%", "$44,608", "$2,215,371", "595"],
   ["2024", "b", "11", "11", "$1,015,984", "2", "18.2%", "$92,362", "$822,457", "796"],
   ["2025", "", "7", "1", "$155,512", "0", "0.0%", "$22,216", "$997,194", "56"],
-  ["2026 YTD", "d", "74", "—", "$1,400,855", "7", "9.5%", "$18,930", "$13,187,846", "103"],
+  ["2026 YTD", "d", "104", "—", "$1,770,916", "13", "12.5%", "$17,028", "$18,480,176", "112"],
 ] as const;
 
 export const YEARLY_TOTAL_ROW = [
   "Total",
   "",
-  "824",
+  "854",
   "26",
-  "$8,694,423",
-  "173",
+  "$9,064,484",
+  "179",
   "21.0%",
-  "$10,551",
-  "$52,553,765",
+  "$10,614",
+  "$57,846,095",
   "—",
 ] as const;
 
@@ -184,7 +189,7 @@ export const TRACK_RECORD_FOOTNOTES = [
   },
   {
     key: "d",
-    text: "2026 is January through August. Deal-level profit before partner splits for the 80 platform-era deals is $2.05M; the $1.40M shown here is SSP's share, on the same basis as every earlier year.",
+    text: `2026 is January through ${PLATFORM_AS_OF}. Deal-level profit before partner splits for the ${PLATFORM.exits} platform-era deals is $${(PLATFORM.netProfit / 1_000_000).toFixed(2)}M; the $1.77M shown here is SSP's share, on the same basis as every earlier year.`,
   },
   {
     key: "e",

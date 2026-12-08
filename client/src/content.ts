@@ -1,3 +1,5 @@
+import { PLATFORM } from "@/data/platform-stats";
+
 export const OFFERING = {
   entity: "SSP Capital Fund I, LLC",
   raise: 10_000_000,
@@ -18,27 +20,33 @@ export const OFFERING = {
   copyright: "© 2026 Southern Specialty Properties",
 } as const;
 
+// Platform-era figures come from the deal tape (data/platform-deals.json) so every
+// page agrees with the Track Record. Fields marked "Fund model" feed the hidden Fund
+// page only and are still the Aug 31, 2026 snapshot.
+const compactMoney = (value: number) =>
+  value >= 1_000_000 ? `$${(value / 1_000_000).toFixed(2)}M` : `$${Math.round(value / 1000)}k`;
+
 export const STATS = {
-  realizedExits: 80,
-  realizedExitsDisplay: "80",
-  closedIn2026Display: "74",
-  capitalDeployed: 8_490_000,
-  capitalDeployedDisplay: "$8.49M",
-  profitRealized: 2_050_000,
-  profitRealizedDisplay: "$2.05M",
-  medianProfit: 24_902,
-  medianProfitDisplay: "$24,902",
-  medianHoldDays: 86,
-  medianHoldDisplay: "86d",
-  capitalWeightedHoldDays: 93,
-  profitableClosings: 91,
-  profitableClosingsDisplay: "91%",
-  losingDeals: 7,
-  lossCapitalShareDisplay: "1.12%",
-  trackedLifetime: 160,
-  pipelineTotal: 80,
-  jvDeals: 40,
-  jvProfitDisplay: "$1.01M",
+  realizedExits: PLATFORM.exits,
+  realizedExitsDisplay: String(PLATFORM.exits),
+  closedIn2026Display: String(PLATFORM.closedInLatestYear),
+  capitalDeployed: PLATFORM.allInBasis,
+  capitalDeployedDisplay: compactMoney(PLATFORM.allInBasis),
+  profitRealized: PLATFORM.netProfit,
+  profitRealizedDisplay: compactMoney(PLATFORM.netProfit),
+  medianProfit: PLATFORM.medianProfit,
+  medianProfitDisplay: `$${PLATFORM.medianProfit.toLocaleString("en-US")}`,
+  medianHoldDays: PLATFORM.medianHoldDays,
+  medianHoldDisplay: `${PLATFORM.medianHoldDays}d`,
+  capitalWeightedHoldDays: 93, // Fund model
+  profitableClosings: Math.round((PLATFORM.profitable / PLATFORM.exits) * 100),
+  profitableClosingsDisplay: `${Math.round((PLATFORM.profitable / PLATFORM.exits) * 100)}%`,
+  losingDeals: PLATFORM.losses,
+  lossCapitalShareDisplay: "1.12%", // Fund model
+  trackedLifetime: 160, // Fund model
+  pipelineTotal: 80, // Fund model
+  jvDeals: PLATFORM.jvDeals,
+  jvProfitDisplay: compactMoney(PLATFORM.jvNetProfit),
 } as const;
 
 export const COVERAGE = [
@@ -232,8 +240,8 @@ export const ABOUT_SECTIONS = [
   { n: "01", label: "What we do", title: "Buy the house nobody else can close on.", paragraphs: ["Southern Specialty Properties is a Georgia-based real estate operating company. We acquire distressed single-family homes, renovate them to retail condition, and sell them to owner-occupants. That is the whole business.", "The operating company is not a fund; it buys and sells houses. We put our own capital into every acquisition and bring in a joint-venture partner on the deals where additional equity makes sense.", "Eighty deals have closed and eighty are in the pipeline today, out of one hundred sixty tracked lifetime across fifteen states."], quote: "Three months, not three years. The hold period is the product." },
   { n: "02", label: "How we source", title: "Bank-owned homes, on the day they post.", paragraphs: ["When banks and institutional sellers take title to a foreclosed property, it enters a structured disposition process with a defined bidding timeline. Bids are often sealed. Price matters, but so does certainty — sellers favor buyers who can close without financing contingencies and lengthy delays.", "We monitor new bank-owned and institutional listings nationally, run a first-pass underwrite within hours, and bid with proof of funds. Speed and cash certainty are the edge. Most of our closed deals originated through institutional disposition channels; the balance came from bank REO desks and foreclosure auctions."] },
   { n: "03", label: "How we underwrite", title: "The walk-away number comes first.", paragraphs: ["Every property gets three numbers before it gets a bid: the comparable sale price for a renovated home on that street, a line-item renovation scope priced against our cost codes, and the all-in cost including closing, carry, and selling expenses. The maximum bid falls out of the arithmetic.", "Most properties we underwrite, we pass on. One hundred sixty deals have gone through the model to produce eighty closings. The discipline is in the bids we do not place."], quote: "We publish the seven deals that lost money. A track record without losses is a track record you have not seen all of." },
-  { n: "04", label: "How we renovate", title: "A scope, a schedule, and a bench of contractors.", paragraphs: ["Renovations run against a fixed written scope with line-item pricing, not a time-and-materials handshake. We maintain a general contractor bench in each active market, walk the property on day one, and hold draws against completed work.", "Median hold across all closed deals is 86 days; capital-weighted, 93. That number is a renovation-management number more than an acquisition number."] },
-  { n: "05", label: "How we finance", title: "Our capital, institutional debt, and one partner per deal.", paragraphs: ["Each deal is capitalized three ways: SSP equity, an institutional lender, and — when the equity gap warrants it — a joint-venture investor. We hold financing relationships with Kiavi for acquisition and rehab debt and Groundfloor for construction.", "Investor capital is committed deal by deal. Forty of the eighty closed deals were JV structures, producing $1.01M in net profit split with partners at sale. No management fee, no acquisition fee, no asset management fee, no promote. We make money when the partner makes money."] },
+  { n: "04", label: "How we renovate", title: "A scope, a schedule, and a bench of contractors.", paragraphs: ["Renovations run against a fixed written scope with line-item pricing, not a time-and-materials handshake. We maintain a general contractor bench in each active market, walk the property on day one, and hold draws against completed work.", `Median hold across all closed deals is ${PLATFORM.medianHoldDays} days; average ${PLATFORM.avgHoldDays}. That number is a renovation-management number more than an acquisition number.`] },
+  { n: "05", label: "How we finance", title: "Our capital, institutional debt, and one partner per deal.", paragraphs: ["Each deal is capitalized three ways: SSP equity, an institutional lender, and — when the equity gap warrants it — a joint-venture investor. We hold financing relationships with Kiavi for acquisition and rehab debt and Groundfloor for construction.", `Investor capital is committed deal by deal. ${PLATFORM.jvDeals} of the ${PLATFORM.exits} closed deals were JV structures, producing $${(PLATFORM.jvNetProfit / 1_000_000).toFixed(2)}M in net profit split with partners at sale. No management fee, no acquisition fee, no asset management fee, no promote. We make money when the partner makes money.`] },
 ] as const;
 
 export const DONT_DO = [
@@ -281,14 +289,14 @@ export const PAGE_COPY = {
     closing: "Verified accredited investors receive the complete investor overview, the 80-deal realized tape with settlement statements, and the fund model with every assumption open to change. We respond within one business day.",
   },
   track: {
-    lede: "Eighty closed acquisitions across fifteen states, with purchase price, all-in cost, sale price, net profit, ROI, and days held on each one. Seven lost money. They are in the default view. Sort by lowest ROI and read them first.",
+    lede: `${PLATFORM.exits} closed acquisitions across ${PLATFORM.states} states, with purchase price, all-in cost, sale price, net profit, ROI, and days held on each one. ${PLATFORM.losses} lost money. They are in the default view. Sort by lowest ROI and read them first.`,
   },
   properties: {
     lede: "Seventy-one properties currently have an open equity position within the broader pipeline. Full underwriting, comps, and rehab budgets are available to verified accredited investors.",
     gate: "Comparable sales, the line-item rehab budget, contractor bids, and the exit model are available to verified accredited investors. Public pages describe the structure; the portal shows the deals.",
   },
   about: {
-    lede: "An operating company. Eighty realized exits across fifteen states, tracked deal by deal, with the seven that lost money published beside the rest.",
+    lede: `An operating company. ${PLATFORM.exits} realized exits across ${PLATFORM.states} states, tracked deal by deal, with the ${PLATFORM.losses} that lost money published beside the rest.`,
   },
   development: {
     lede: "Ground-up construction in Gatlinburg and Sevier County, Tennessee, built with a licensed general contractor and financed through institutional construction facilities. This is not an offering. It is on the site because it is what makes our renovation schedules credible.",

@@ -16,13 +16,13 @@ const STATE_NAMES: Record<string, string> = {
 const platformDeals = rawDeals as PlatformDeal[];
 
 export const LIFETIME_RECORD = {
-  exits: 824,
-  flips: 798,
+  exits: 854,
+  flips: 828,
   cabins: 23,
   lots: 3,
-  profitToSSP: 8_694_423,
+  profitToSSP: 9_064_484,
   yearsProfitable: "12 of 12",
-  asOf: "2026-08-31",
+  asOf: "2026-12-08",
 } as const;
 
 export const PLATFORM_RECORD = {

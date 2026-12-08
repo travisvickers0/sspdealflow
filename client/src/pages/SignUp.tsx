@@ -2,6 +2,7 @@ import { Apple, Eye, EyeOff, Github } from "lucide-react";
 import { useState } from "react";
 import { Link } from "wouter";
 import { STATS } from "@/content";
+import { PLATFORM } from "@/data/platform-stats";
 import { trackEvent } from "@/lib/analytics";
 
 const inputClassName =
@@ -145,7 +146,7 @@ export default function SignUp() {
                   check: "rgba(255,255,255,0.6)",
                 },
                 {
-                  text: `${STATS.realizedExitsDisplay} realized exits · Sep 2025–Aug 2026`,
+                  text: `${STATS.realizedExitsDisplay} realized exits · ${PLATFORM.span}`,
                   bold: `${STATS.realizedExitsDisplay} realized exits`,
                   color: "rgba(74,222,128,0.08)",
                   border: "rgba(74,222,128,0.15)",

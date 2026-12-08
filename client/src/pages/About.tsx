@@ -70,7 +70,7 @@ export default function About() {
       <section className="px-5 pb-24 text-center lg:px-6">
         <div className="mx-auto max-w-[820px]">
           <h2 className="ssp-h2 mb-5">Start with the <Accent>record.</Accent></h2>
-          <p className="mb-7 text-base leading-[1.75] text-ink-body">{STATS.realizedExitsDisplay} closed deals, including the seven that lost money, with purchase price, all-in cost, sale price, and days held on every one.</p>
+          <p className="mb-7 text-base leading-[1.75] text-ink-body">{STATS.realizedExitsDisplay} closed deals, including the {STATS.losingDeals} that lost money, with purchase price, all-in cost, sale price, and days held on every one.</p>
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
             <PrimaryLink href="/track-record" testId="button-track-record-about">View Track Record →</PrimaryLink>
             <SecondaryLink href="/qualify" testId="button-request-access-about">Request Info</SecondaryLink>
