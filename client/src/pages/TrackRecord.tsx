@@ -42,7 +42,7 @@ function ChartTooltip({ index }: { index: number }) {
       className={`absolute bottom-[calc(100%+8px)] z-10 whitespace-nowrap rounded-lg bg-ink px-3 py-2.5 text-left font-mono text-[11px] leading-[1.6] text-cream ${tipPosition(index)}`}
     >
       <span className="block font-medium text-brand-accent">
-        {record.year === 2026 ? "2026 · Jan–Aug" : record.year}
+        {record.year === 2026 ? "2026 · year to date" : record.year}
       </span>
       <span className="block">
         {record.deals} deals{record.tn ? ` (${record.tn} TN)` : ""}
@@ -66,7 +66,7 @@ function ChartYearLabels({ axisWidth }: { axisWidth: string }) {
             ’{String(record.year).slice(2)}
             {record.year === 2026 ? (
               <div className="whitespace-nowrap text-[8px] tracking-[0.02em] text-brand-accent">
-                Jan–Aug
+                YTD
               </div>
             ) : null}
           </div>
@@ -298,7 +298,7 @@ function downloadCsv() {
   const url = URL.createObjectURL(new Blob([contents], { type: "text/csv;charset=utf-8" }));
   const anchor = document.createElement("a");
   anchor.href = url;
-  anchor.download = "ssp-verified-tape-80-deals.csv";
+  anchor.download = `ssp-verified-tape-${deals.length}-deals.csv`;
   anchor.click();
   URL.revokeObjectURL(url);
 }

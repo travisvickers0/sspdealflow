@@ -2,11 +2,12 @@ import baskinCreekPhoto from "@assets/DJI_0684_1787154396399.jpg";
 import powderMillPhoto from "@assets/IMG_2790_1787154574509.JPG";
 import franklinRidgePhoto from "@assets/20260728_134641_1787154760741.jpg";
 
-import { OFFERING, STATS as CURRENT } from "@/content";
+import { STATS as CURRENT } from "@/content";
+import { PLATFORM, PLATFORM_AS_OF } from "@/data/platform-stats";
 
 // Figures below read from the current site data in content.ts so the homepage
 // stays in step with the Track Record page.
-export const TRACK_RECORD_AS_OF = OFFERING.asOf;
+export const TRACK_RECORD_AS_OF = PLATFORM_AS_OF;
 
 export const STATS = {
   dealsClosed: CURRENT.realizedExits,
@@ -21,10 +22,10 @@ export const STATS = {
   medianRoi: 1.05,
   avgHoldDays: 99,
   medianHoldDays: CURRENT.medianHoldDays,
-  profitableDeals: 72,
+  profitableDeals: PLATFORM.profitable,
   hudSourced: 71,
-  jvDealsClosed: 40,
-  jvNetProfit: 1_010_000,
+  jvDealsClosed: PLATFORM.jvDeals,
+  jvNetProfit: PLATFORM.jvNetProfit,
 } as const;
 
 export const INVESTOR_CAPITAL = {
