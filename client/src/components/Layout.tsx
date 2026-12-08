@@ -18,7 +18,7 @@ function Wordmark({ footer = false }: { footer?: boolean }) {
   return (
     <span className={`inline-flex items-baseline font-wordmark leading-none tracking-[0.08em] ${footer ? "text-[17px]" : "text-[22px]"}`}>
       <span className="text-brand-accent">[</span>
-      <span className={`px-0.5 ${footer ? "text-cream" : "text-ink"}`}>SSP DEAL FLOW</span>
+      <span className={`px-0.5 ${footer ? "text-cream" : "text-ink"}`}>{footer ? "SSP DEAL FLOW" : "SSP"}</span>
       <span className="text-brand-accent">]</span>
     </span>
   );
