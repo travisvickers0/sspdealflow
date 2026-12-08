@@ -53,14 +53,7 @@ export function IncomingDeals() {
       setDraft(d=>({...d,mainPhotoUrl:d.mainPhotoUrl||urls[0],galleryPhotoUrls:[...(d.galleryPhotoUrls||[]),...urls.filter(u=>u!==(d.mainPhotoUrl||urls[0]))]}));
     }catch(e){setMessage((e as Error).message);}finally{setBusy(false);}
   }
-  return <section className="space-y-5 p-4">
-    <h2 className="text-xl font-bold">Incoming Deals</h2>
-    <p>Imports stay private until you publish. No deal-alert emails are sent automatically.</p>
-    {isLoading?<p>Loading queue…</p>:error?<p role="alert">Unable to load incoming deals.</p>:!rows.length?<p>No incoming leads yet. Connect SSP Dashboard using the integration instructions.</p>:rows.map((row:any)=><button key={row.id} disabled={!!row.property_id||busy} onClick={()=>{setSelected(row);setDraft(row.draft);setMessage("");}} className="block w-full rounded border p-4 text-left">
-      {row.payload.address} — {row.property_id?"Published":"Pending review"}
-    </button>)}
-    {message&&<p role="status">{message}</p>}
-    {selected&&<form onSubmit={e=>{e.preventDefault();void save();}} className="space-y-4 rounded border p-4">
+  const editor=selected&&<form onSubmit={e=>{e.preventDefault();void save();}} className="space-y-4 rounded border p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="font-bold">Review imported lead</h3>
         <button disabled={busy} type="button" className="rounded border px-4 py-2" onClick={()=>void pull()}>Pull from SSP HQ</button>
@@ -77,6 +70,15 @@ export function IncomingDeals() {
         <button disabled={busy} type="button" className="rounded bg-red-600 px-4 py-2 text-white" onClick={()=>void save(true)}>Publish to Marketplace</button>
         <button disabled={busy} type="button" onClick={()=>setSelected(null)}>Close</button>
       </div>
-    </form>}
+    </form>;
+  return <section className="space-y-5 p-4">
+    <h2 className="text-xl font-bold">Incoming Deals</h2>
+    <p>Imports stay private until you publish. No deal-alert emails are sent automatically.</p>
+    {isLoading?<p>Loading queue…</p>:error?<p role="alert">Unable to load incoming deals.</p>:!rows.length?<p>No incoming leads yet. Connect SSP Dashboard using the integration instructions.</p>:rows.map((row:any)=><div key={row.id} className="space-y-3"><button disabled={!!row.property_id||busy} onClick={()=>{setSelected(row);setDraft(row.draft);setMessage("");}} className="block w-full rounded border p-4 text-left">
+      {row.payload.address} — {row.property_id?"Published":selected?.id===row.id?"Open below":"Pending review · click to review"}
+    </button>
+      {selected?.id===row.id&&<>{message&&<p role="status">{message}</p>}{editor}</>}
+    </div>)}
+    {!selected&&message&&<p role="status">{message}</p>}
   </section>;
 }
