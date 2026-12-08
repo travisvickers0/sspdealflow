@@ -991,12 +991,11 @@ export async function registerRoutes(
         !parsedLead.data.capitalRange.trim() ||
         !parsedLead.data.investmentTimeline.trim() ||
         !parsedLead.data.primaryInterest.trim() ||
-        !parsedLead.data.couponPreference ||
         !parsedLead.data.fundingSource ||
         !parsedLead.data.existingPartner
       ) {
         return res.status(400).json({
-          error: "Name, email, accreditation basis, check size, timeline, coupon preference, funding source, and partner status are required",
+          error: "Name, email, accreditation basis, check size, timeline, funding source, and partner status are required",
         });
       }
 
@@ -1087,7 +1086,7 @@ export async function registerRoutes(
         capitalRange,
         timeline: investmentTimeline,
         interest: primaryInterest,
-        couponPreference,
+        couponPreference: couponPreference ?? "",
         fundingSource,
         existingPartner,
       });

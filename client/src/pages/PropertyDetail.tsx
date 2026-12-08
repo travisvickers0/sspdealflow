@@ -101,7 +101,7 @@ export default function PropertyDetail() {
                     <span className="text-[13px] text-muted-dark">{row.label}</span>
                     <div className="text-right">
                       <span className="font-mono text-sm font-medium tracking-[-0.02em] text-cream">{row.value}</span>
-                      {row.projected ? <span className="mt-1 block max-w-[190px] text-[9px] leading-[1.4] text-dim-dark">Estimate; not a return to noteholders.</span> : null}
+                      {row.projected ? <span className="mt-1 block max-w-[190px] text-[9px] leading-[1.4] text-dim-dark">Estimate; not a guarantee.</span> : null}
                     </div>
                   </div>
                 ))}
@@ -125,7 +125,7 @@ export default function PropertyDetail() {
               <div className="p-6">
                 <div className="mb-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-dim-dark">Capital required</div>
                 <div className="mb-1 font-mono text-[38px] font-medium leading-none tracking-[-0.02em] text-cream">{formatFullMoney(property.estimatedEquity)}</div>
-                <p className="mb-[22px] text-[9px] text-dim-dark">Estimate; not a return to noteholders.</p>
+                <p className="mb-[22px] text-[9px] text-dim-dark">Estimate; not a guarantee.</p>
                 <div className="ssp-grid-dark mb-[22px] grid-cols-2 rounded-[var(--radius-metric)] border-0">
                   <div className="bg-panel-cell p-3.5"><div className="mb-1.5 font-mono text-[15px] text-gain-dark">{property.totalProjectProfit ? formatFullMoney(property.totalProjectProfit) : "On request"}</div><div className="text-[8px] font-semibold uppercase tracking-[0.09em] text-dim-dark">Proj. Profit</div></div>
                   <div className="bg-panel-cell p-3.5"><div className="mb-1.5 font-mono text-[15px] text-cream">{property.holdPeriodMonths ? `${property.holdPeriodMonths} mo` : "On request"}</div><div className="text-[8px] font-semibold uppercase tracking-[0.09em] text-dim-dark">Target Hold</div></div>

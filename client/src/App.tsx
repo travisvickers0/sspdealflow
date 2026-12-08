@@ -5,7 +5,6 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
-import Fund from "@/pages/Fund";
 import SignIn from "@/pages/SignIn";
 import SignUp from "@/pages/SignUp";
 import Properties from "@/pages/Properties";
@@ -64,13 +63,14 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
-      <Route path="/fund" component={Fund} />
+      {/* Fund page hidden for now. To bring it back, restore: <Route path="/fund" component={Fund} /> and its menu links in Layout.tsx. */}
+      <Route path="/fund">{() => <Redirect to="/" />}</Route>
       <Route path="/signin" component={SignIn} />
       <Route path="/signup" component={SignUp} />
       <Route path="/properties" component={Properties} />
-      <Route path="/how-it-works">{() => <Redirect to="/fund" />}</Route>
-      <Route path="/investor-intro">{() => <Redirect to="/fund" />}</Route>
-      <Route path="/investors">{() => <Redirect to="/fund" />}</Route>
+      <Route path="/how-it-works">{() => <Redirect to="/" />}</Route>
+      <Route path="/investor-intro">{() => <Redirect to="/" />}</Route>
+      <Route path="/investors">{() => <Redirect to="/" />}</Route>
       <Route path="/qualify" component={Qualify} />
       <Route path="/thank-you" component={ThankYou} />
       <Route path="/track-record" component={TrackRecord} />

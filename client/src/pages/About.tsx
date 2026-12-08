@@ -73,7 +73,7 @@ export default function About() {
           <p className="mb-7 text-base leading-[1.75] text-ink-body">{STATS.realizedExitsDisplay} closed deals, including the seven that lost money, with purchase price, all-in cost, sale price, and days held on every one.</p>
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
             <PrimaryLink href="/track-record" testId="button-track-record-about">View Track Record →</PrimaryLink>
-            <SecondaryLink href="/qualify" testId="button-request-access-about">Request Access</SecondaryLink>
+            <SecondaryLink href="/qualify" testId="button-request-access-about">Request Info</SecondaryLink>
           </div>
         </div>
       </section>

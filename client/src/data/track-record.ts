@@ -29,7 +29,7 @@ export const TRACK_RECORD_COPY = {
     "Eighty exits from September 2025 through August 2026, every one tracked in the operations database from bid to closing. Seven lost money; sort by lowest margin and read them first. Settlement statements for each are available to verified investors.",
   csvButton: "Download the 80-deal CSV",
   disclosure:
-    "Management-prepared from company records and the operations database; unaudited. Profit to SSP is the deal-level result after joint-venture partner splits and before company overhead. Margin on basis is net profit as a percentage of purchase, renovation, carrying and selling costs as booked; it is not annualized. Three platform-era exits were same-day or next-day assignments or double closings; they are included in counts and profit and excluded from hold-time and margin statistics. Deal-level figures are the operator's economics and are not a return to noteholders. Past performance does not guarantee future results.",
+    "Management-prepared from company records and the operations database; unaudited. Profit to SSP is the deal-level result after joint-venture partner splits and before company overhead. Margin on basis is net profit as a percentage of purchase, renovation, carrying and selling costs as booked; it is not annualized. Three platform-era exits were same-day or next-day assignments or double closings; they are included in counts and profit and excluded from hold-time and margin statistics. Past performance does not guarantee future results.",
 } as const;
 
 export const LIFETIME_STATS = [

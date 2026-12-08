@@ -5,7 +5,7 @@ import { CONTACT, DISCLAIMERS } from "@/content";
 import { trackEvent } from "@/lib/analytics";
 
 const audiences = [
-  { title: "Investors", body: "Accreditation, open deals, and portal access.", href: "/qualify", cta: "Request Access →", primary: true },
+  { title: "Investors", body: "Accreditation, open deals, and portal access.", href: "/qualify", cta: "Request Info →", primary: true },
   { title: "Agents & sellers", body: "Have a property. Cash, any condition, fifteen states.", href: "/submit-a-deal", cta: "Submit a Deal →", primary: false },
   { title: "Lenders & partners", body: "Deal-level records, volume, and loss experience on request.", href: "/track-record", cta: "Track Record →", primary: false },
 ] as const;

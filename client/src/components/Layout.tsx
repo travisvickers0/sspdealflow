@@ -6,7 +6,6 @@ import { posthog } from "@/lib/posthog";
 import { getRouteMetadata } from "@shared/metadata";
 
 const NAV_ITEMS = [
-  ["/fund", "The Fund"],
   ["/track-record", "Track Record"],
   ["/properties", "Marketplace"],
   ["/about", "About"],
@@ -123,7 +122,7 @@ export function Layout({ children, creamShell = true }: LayoutProps) {
               data-testid="button-request-overview-nav"
               className="inline-flex min-h-11 items-center rounded-[var(--radius-button)] bg-ink px-5 py-[11px] text-[13px] font-semibold text-white transition-colors hover:bg-brand-accent"
             >
-              Request the Overview
+              Request Info
             </Link>
             <Link
               href={isAuthenticated ? "/properties" : "/signin"}
@@ -169,7 +168,7 @@ export function Layout({ children, creamShell = true }: LayoutProps) {
             data-testid="button-request-overview-drawer"
             className="flex min-h-[52px] w-full items-center justify-center rounded-[var(--radius-button)] bg-paper px-4 text-sm font-semibold text-ink"
           >
-            Request the Overview →
+            Request Info →
           </Link>
           <Link
             href={isAuthenticated ? "/properties" : "/signin"}
@@ -190,12 +189,12 @@ export function Layout({ children, creamShell = true }: LayoutProps) {
             <div>
               <Wordmark footer />
               <p className="mb-[18px] mt-[18px] max-w-[340px] text-sm leading-[1.7] text-muted-dark">
-                A division of Southern Specialty Properties, LLC. National residential foreclosure acquisition and renovation. SSP Capital Fund I is available only to verified accredited investors.
+                A division of Southern Specialty Properties, LLC. National residential foreclosure acquisition and renovation.
               </p>
               <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-dim-dark">Georgia LLC · Est. 2019</p>
             </div>
             {[
-              { title: "Invest", links: [["/fund", "The Fund"], ["/track-record", "Track Record"], ["/properties", "Current Inventory"], ["/qualify", "Request the Overview"]] },
+              { title: "Invest", links: [["/track-record", "Track Record"], ["/properties", "Current Inventory"], ["/qualify", "Request Info"]] },
               { title: "Company", links: [["/about", "About SSP"], ["/development", "Development"], ["/contact", "Contact"]] },
               { title: "Partners", links: [["/submit-a-deal", "Submit a Deal"], ["/privacy", "Privacy Policy"], ["/terms", "Terms"]] },
             ].map((column) => (
