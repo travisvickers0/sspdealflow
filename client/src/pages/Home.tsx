@@ -1,369 +1,504 @@
-import { useEffect, useRef, useState } from "react";
-import { Link } from "wouter";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import type { Property } from "@shared/schema";
 import { Layout } from "@/components/Layout";
-import { MarketSection } from "@/components/home/MarketSection";
-import { Accent, Disclaimer, Eyebrow, HairlineLink, PhotoPlaceholder, PrimaryLink, SecondaryLink, SectionHeading, StatGrid } from "@/components/ssp";
-import { DISCLAIMERS, HEADLINE_TERMS, OFFERING, PAGE_COPY, SPREAD_ROWS, STATS } from "@/content";
-import { getHomepageStates, LIFETIME_RECORD, PLATFORM_RECORD } from "@/data/homepage";
-import { formatCompactMoney } from "@/lib/format";
+import { AccentPill, AccentWord, HairlinePill, PhotoSlot } from "@/components/marketing";
+import {
+  DEV_PROJECTS,
+  HOME_STEPS,
+  MATH_ROWS,
+  PAST_PERFORMANCE,
+  ROI_DEFINITION,
+  STATES,
+  STATS,
+  TRACK_RECORD_AS_OF,
+} from "@/content-home-original";
 import { useProperties } from "@/hooks/useProperties";
+import { useAuth } from "@/hooks/useAuth";
+import { formatCompactMoney, formatRoiPct } from "@/lib/format";
+import { Loader2 } from "lucide-react";
+import { useLocation } from "wouter";
 
-const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
-
-function InventoryCard({ property }: { property: Property }) {
-  const projectedProfit = Math.max(0, property.bpoValue - property.purchasePrice - property.rehabBudget);
-  const status = property.status === "needs_funding" || property.status === "AVAILABLE" ? "OPEN" : property.status.toUpperCase();
-  return (
-    <Link
-      href={`/properties/${property.slug ?? property.id}`}
-      role="button"
-      tabIndex={0}
-      data-testid={`card-property-${property.id}`}
-      className="card-hover overflow-hidden rounded-[var(--radius-card)] border border-ink-cardline bg-white shadow-[var(--shadow-card)]"
-    >
-      <div className="relative">
-        <PhotoPlaceholder label="Property photo" src={property.mainPhotoUrl} alt={property.address} />
-        <span className="absolute left-3 top-3 rounded-[var(--radius-status)] bg-brand-accent px-2.5 py-1 text-[8px] font-bold uppercase tracking-[0.07em] text-white">{status}</span>
-      </div>
-      <div className="p-[18px]">
-        <h3 className="mb-1 truncate text-[15px] font-bold">{property.address}</h3>
-        <p className="mb-4 text-xs text-ink-caption">{property.city}, {property.state}</p>
-        <div className="ssp-grid-light grid-cols-3 rounded-[var(--radius-metric)] border-0">
-          {[
-            { label: "Proj. Profit", value: projectedProfit ? money.format(projectedProfit) : "—", gain: true },
-            { label: "Capital", value: money.format(property.estimatedEquity) },
-            { label: "Target Hold", value: property.holdPeriodMonths ? `${property.holdPeriodMonths} mo` : "—" },
-          ].map((metric) => (
-            <div key={metric.label} className="min-w-0 bg-paper px-3 py-2.5">
-              <div className={`mb-1 truncate font-mono text-sm font-medium leading-none ${metric.gain ? "text-gain" : "text-ink"}`}>{metric.value}</div>
-              <div className="text-[8px] font-semibold uppercase tracking-[0.09em] text-ink-caption">{metric.label}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </Link>
-  );
-}
+const normalizeStatus = (s: string) =>
+  s === "needs_funding" || s === "committed" ? "AVAILABLE" : s === "funded" || s === "archived" ? "FUNDED" : s;
 
 export default function Home() {
-  const { data: properties = [] } = useProperties();
-  const heroRef = useRef<HTMLElement>(null);
-  const [heroVisible, setHeroVisible] = useState(true);
-  const [heroPaused, setHeroPaused] = useState(false);
-  const [heroIndex, setHeroIndex] = useState(0);
-  const reduceMotion = useReducedMotion();
-  const states = getHomepageStates(properties);
+  const { data: properties, isLoading } = useProperties();
+  const { isAuthenticated } = useAuth();
+  const [, setLocation] = useLocation();
 
-  const heroProperties = properties
-    .filter((property) => property.status !== "SOLD" && property.mainPhotoUrl)
-    .slice()
-    .sort((a, b) => {
-      const dateA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
-      const dateB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
-      return dateB - dateA;
-    })
-    .slice(0, 5);
-  const heroProperty = heroProperties[heroIndex % Math.max(heroProperties.length, 1)];
+  const tickerStates = STATES.map((s) => s.name);
+  const tickerLoop = [...tickerStates, ...tickerStates];
 
-  useEffect(() => {
-    const hero = heroRef.current;
-    if (!hero) return;
-    const observer = new IntersectionObserver(([entry]) => setHeroVisible(entry.isIntersecting), { threshold: 0.05 });
-    observer.observe(hero);
-    return () => observer.disconnect();
-  }, []);
+  const sortedProperties = (properties || []).slice().sort((a, b) => {
+    const dateA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+    const dateB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+    return dateB - dateA;
+  });
 
-  useEffect(() => {
-    setHeroIndex(0);
-  }, [heroProperties.map((property) => property.id).join(",")]);
+  const openForFunding = sortedProperties.filter((p) => p.status === "needs_funding" || p.status === "AVAILABLE");
+  // Hero picks the newest deal with a photo automatically. Among deals added in the
+  // same newest batch (same day), prefer HERO_PREFERRED_SLUG if it's one of them.
+  const HERO_PREFERRED_SLUG = "1634-road-5102-cleveland-tx";
+  const newestWithPhoto = sortedProperties.find((p) => p.mainPhotoUrl);
+  const newestDay = newestWithPhoto?.createdAt ? String(newestWithPhoto.createdAt).slice(0, 10) : null;
+  const preferred = sortedProperties.find(
+    (p) =>
+      p.mainPhotoUrl &&
+      p.slug === HERO_PREFERRED_SLUG &&
+      p.createdAt &&
+      String(p.createdAt).slice(0, 10) === newestDay,
+  );
+  const heroProperty = preferred ?? newestWithPhoto ?? sortedProperties[0];
+  const featuredProperties = openForFunding.slice(0, 3);
 
-  useEffect(() => {
-    if (reduceMotion || heroPaused || !heroVisible || heroProperties.length < 2) return;
-    const interval = window.setInterval(
-      () => setHeroIndex((current) => (current + 1) % heroProperties.length),
-      7000,
-    );
-    return () => window.clearInterval(interval);
-  }, [heroPaused, heroProperties.length, heroVisible, reduceMotion]);
+  const goToProperty = (property: { slug?: string | null; id: string }) => {
+    if (isAuthenticated) {
+      setLocation(`/property/${property.slug || property.id}`);
+    } else {
+      setLocation("/qualify");
+    }
+  };
 
-  const recordStats = [
-    { label: `Realized exits · ${LIFETIME_RECORD.flips} flips · ${LIFETIME_RECORD.cabins} cabin builds · ${LIFETIME_RECORD.lots} lots`, value: String(LIFETIME_RECORD.exits) },
-    { label: "Profit to SSP · after joint-venture splits", value: formatCompactMoney(LIFETIME_RECORD.profitToSSP), tone: "gain" as const },
-    { label: "Years profitable · 2015–2026", value: LIFETIME_RECORD.yearsProfitable },
-    { label: "Median hold · platform era, 80 deals", value: "86d" },
-  ];
+  const getPropertyImage = (property: { mainPhotoUrl?: string | null; galleryPhotoUrls?: string[] | null }) =>
+    property?.mainPhotoUrl || property?.galleryPhotoUrls?.[0] || null;
 
   return (
-    <Layout>
-      <section ref={heroRef} className="px-5 pb-14 pt-12 lg:px-6 lg:pb-14 lg:pt-16">
-        <div className="ssp-container grid items-center gap-12 lg:grid-cols-2 lg:gap-14">
+    <Layout transparentNavDark creamShell>
+      <div className="bg-[#f7f4ef] text-[#0d0c0b]">
+      <section className="px-5 sm:px-6 pt-6 pb-14 sm:pt-16 sm:pb-14">
+        <div className="max-w-[1360px] mx-auto grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-14 items-center">
           <div>
-            <Eyebrow live>{PAGE_COPY.home.eyebrow}</Eyebrow>
-            <h1 className="mb-[22px] text-[40px] font-bold leading-[0.92] tracking-[-0.03em] sm:text-[clamp(44px,5.3vw,76px)] sm:leading-[0.88]">
-              <span className="relative -left-[2px]">Twelve percent,</span><br />secured by houses<br />we own <Accent>{PAGE_COPY.home.accent}</Accent>
+            <div className="mb-5 sm:mb-7">
+              <AccentPill />
+            </div>
+            <h1
+              className="font-bold tracking-[-0.03em] text-[#0d0c0b] m-0 mb-[22px]"
+              style={{ fontSize: "clamp(60px,13vw,76px)", lineHeight: "0.9" }}
+            >
+              We are an
+              <br />
+              <AccentWord>operator,</AccentWord>
+              <br />
+              not a fund.
             </h1>
-            <p className="mb-8 max-w-[520px] text-base leading-[1.75] text-ink-body">SSP Capital Fund I, LLC is raising $10,000,000 in secured promissory notes at a 12% annual coupon over a 36-month term. The Fund buys, renovates, and resells distressed single-family homes on an 86-day median cycle, and owns its inventory free and clear — no debt ahead of noteholders. {LIFETIME_RECORD.exits} realized exits over eleven years — 80 of them in the last twelve months, tracked deal by deal — and {formatCompactMoney(LIFETIME_RECORD.profitToSSP)} of profit to the company. Verified accredited investors only.</p>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <PrimaryLink href="/fund" testId="button-see-offering">See the offering →</PrimaryLink>
-              <SecondaryLink href="/track-record" testId="button-track-record-hero">Read the track record</SecondaryLink>
+            <p className="text-[16px] leading-[1.75] text-[rgba(13,12,11,0.62)] max-w-[520px] m-0 mb-8 text-pretty">
+              Southern Specialty Properties acquires and renovates distressed homes across {STATS.states} states.{" "}
+              {STATS.dealsClosed} deals closed. Investors join one deal at a time, see every number, and split the profit
+              50/50 at sale. No fees. No pooled capital.
+            </p>
+            <div className="flex gap-3 flex-wrap">
+              <button
+                type="button"
+                onClick={() => setLocation("/properties")}
+                data-testid="button-view-open-deals"
+                className="bg-[#0d0c0b] hover:bg-[#e8432d] text-white font-semibold text-[14px] px-7 py-3.5 rounded-[12px] transition-colors"
+              >
+                View Open Deals →
+              </button>
+              <button
+                type="button"
+                onClick={() => setLocation("/how-it-works")}
+                data-testid="button-how-it-works"
+                className="bg-white text-[rgba(13,12,11,0.65)] font-medium text-[14px] px-6 py-3.5 rounded-[12px] border border-[rgba(13,12,11,0.10)] hover:border-[rgba(13,12,11,0.25)] hover:text-[#0d0c0b] transition-all"
+              >
+                How It Works
+              </button>
             </div>
           </div>
+
           <div className="grid grid-cols-2 gap-3.5">
-            <Link
-              href={heroProperty ? `/properties/${heroProperty.slug ?? heroProperty.id}` : "/properties"}
-              aria-label={heroProperty ? `View ${heroProperty.address}` : "View current inventory"}
-              onMouseEnter={() => setHeroPaused(true)}
-              onMouseLeave={() => setHeroPaused(false)}
-              onFocus={() => setHeroPaused(true)}
-              onBlur={() => setHeroPaused(false)}
-              className="group relative col-span-2 block aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] border border-ink-cardline bg-paper shadow-[var(--shadow-hero)]"
+            <div
+              className="col-span-2 relative aspect-[16/10] rounded-[20px] overflow-hidden border border-[rgba(13,12,11,0.06)] cursor-pointer group bg-gradient-to-br from-[#e6e0d6] to-[#d5cec1]"
+              role="button"
+              tabIndex={0}
+              onClick={() => heroProperty && goToProperty(heroProperty)}
+              onKeyDown={(e) => {
+                if ((e.key === "Enter" || e.key === " ") && heroProperty) {
+                  e.preventDefault();
+                  goToProperty(heroProperty);
+                }
+              }}
             >
-              <AnimatePresence initial={false}>
-                {heroProperty?.mainPhotoUrl ? (
-                  <motion.img
-                    key={heroProperty.id}
-                    src={heroProperty.mainPhotoUrl}
-                    alt={`${heroProperty.address}, ${heroProperty.city}, ${heroProperty.state}`}
-                    className="absolute inset-0 size-full object-cover"
-                    initial={{ opacity: 0, scale: reduceMotion ? 1 : 1.025 }}
-                    animate={{ opacity: 1, scale: reduceMotion ? 1 : 1.065 }}
-                    exit={{ opacity: 0 }}
-                    transition={{
-                      opacity: { duration: reduceMotion ? 0 : 1.1, ease: "easeInOut" },
-                      scale: { duration: 7.5, ease: "linear" },
-                    }}
-                  />
-                ) : (
-                  <PhotoPlaceholder label="Property photo" className="absolute inset-0" />
-                )}
-              </AnimatePresence>
-              <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/65 to-transparent" />
-              <div className="absolute left-3.5 top-3.5 rounded-[var(--radius-status)] bg-brand-accent px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.07em] text-white">Current inventory · Southern Specialty Properties</div>
-              {heroProperty && (
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 text-white">
-                  <div>
-                    <div className="text-sm font-bold">{heroProperty.address}</div>
-                    <div className="mt-0.5 text-[11px] text-white/75">{heroProperty.city}, {heroProperty.state}</div>
-                  </div>
-                  <span className="text-xs font-semibold opacity-80 transition-transform group-hover:translate-x-0.5">View property →</span>
+              {heroProperty && getPropertyImage(heroProperty) ? (
+                <img
+                  src={getPropertyImage(heroProperty)!}
+                  alt={heroProperty.address}
+                  className="w-full h-full object-cover object-[50%_40%] transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              ) : (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <span className="font-mono text-[9px] tracking-[0.14em] uppercase text-[rgba(13,12,11,0.3)]">
+                    Property photo
+                  </span>
                 </div>
               )}
-            </Link>
-            <div className="rounded-[var(--radius-card)] bg-brand-accent p-5 text-white">
-              <div className="mb-1.5 font-mono text-[clamp(32px,3.2vw,44px)] font-medium leading-none tracking-[-0.02em]">{OFFERING.couponDisplay}</div>
-              <div className="text-[10px] font-semibold uppercase tracking-[0.1em] text-white/55">Annual Coupon</div>
+              <div className="absolute left-3.5 top-3.5 bg-[#e8432d] text-white text-[9px] font-bold tracking-[0.07em] uppercase px-2.5 py-1 rounded-[5px]">
+                {heroProperty && normalizeStatus(heroProperty.status) === "AVAILABLE"
+                  ? "Open · Needs Funding"
+                  : "Open · Needs Funding"}
+              </div>
             </div>
-            <div className="rounded-[var(--radius-card)] border border-ink-cardline bg-white p-5 shadow-[var(--shadow-hero)]">
-              <div className="mb-1.5 font-mono text-[clamp(34px,3.4vw,46px)] font-medium leading-none tracking-[-0.02em]">{OFFERING.raiseShort}</div>
-              <div className="text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-micro">Target Raise</div>
+            <div
+              className="bg-white border border-[rgba(13,12,11,0.06)] rounded-[20px] p-5 shadow-[0_2px_12px_rgba(0,0,0,0.05)]"
+              data-testid="card-deals-closed"
+            >
+              <div
+                className="font-mono font-medium leading-none tracking-[-0.02em] mb-1.5"
+                style={{ fontSize: "clamp(34px,3.4vw,46px)" }}
+                data-testid="text-deals-count"
+              >
+                {STATS.dealsClosed}
+              </div>
+              <div className="text-[10px] font-semibold tracking-[0.1em] uppercase text-[rgba(13,12,11,0.3)]">
+                Deals Closed
+              </div>
+            </div>
+            <div className="bg-[#e8432d] rounded-[20px] p-5" data-testid="card-total-equity">
+              <div
+                className="font-mono font-medium text-white leading-none tracking-[-0.02em] mb-1.5"
+                style={{ fontSize: "clamp(32px,3.2vw,44px)" }}
+                data-testid="text-equity-amount"
+              >
+                {formatCompactMoney(STATS.profitRealized)}
+              </div>
+              <div className="text-[10px] font-semibold tracking-[0.1em] uppercase text-[rgba(255,255,255,0.55)]">
+                Profit Realized
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <div className="flex items-center overflow-hidden bg-ink py-3.5">
-        <div className="shrink-0 border-r border-white/7 px-5 font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-white/25 lg:px-6">Active across</div>
-        <div className="ticker-mask flex-1 overflow-hidden">
-          <div className="ssp-ticker flex w-max items-center">
-            {[...states, ...states].map((state, index) => (
-              <span key={`${state.code}-${index}`} className="flex items-center gap-2 border-r border-white/7 px-[22px]">
-                <span className="size-1 rounded-full bg-brand-accent" />
-                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-white/50">{state.name}</span>
+      <div className="bg-[#0d0c0b] py-3.5 overflow-hidden flex items-center">
+        <div className="flex-shrink-0 px-6 font-mono text-[9px] font-medium tracking-[0.14em] uppercase text-[rgba(255,255,255,0.25)] border-r border-[rgba(255,255,255,0.07)] mr-5 whitespace-nowrap">
+          Active across
+        </div>
+        <div
+          className="overflow-hidden flex-1"
+          style={{
+            maskImage: "linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%)",
+            WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%)",
+          }}
+        >
+          <div className="flex items-center w-max" style={{ animation: "tape-scroll-h 52s linear infinite" }}>
+            {tickerLoop.map((state, i) => (
+              <span
+                key={`${state}-${i}`}
+                className="flex items-center gap-2 px-[22px] border-r border-[rgba(255,255,255,0.07)]"
+              >
+                <span className="w-1 h-1 bg-[#e8432d] rounded-full flex-shrink-0" />
+                <span className="font-mono text-[10px] tracking-[0.12em] uppercase text-[rgba(255,255,255,0.5)]">
+                  {state}
+                </span>
               </span>
             ))}
           </div>
         </div>
       </div>
 
-      <section className="px-5 py-14 lg:px-6 lg:py-20">
-        <div className="ssp-container">
-          <Eyebrow>Indicative Terms</Eyebrow>
-          <StatGrid items={HEADLINE_TERMS} columns="grid-cols-2 lg:grid-cols-3" />
-          {/* TODO: counsel review */}
-          <Disclaimer className="mt-3.5 max-w-[900px]">{DISCLAIMERS.terms}</Disclaimer>
+      <section className="px-6 py-14">
+        <div className="max-w-[1360px] mx-auto">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[rgba(13,12,11,0.10)] border border-[rgba(13,12,11,0.10)] rounded-[20px] overflow-hidden">
+            {[
+              { val: String(STATS.dealsClosed), label: "Deals Closed" },
+              { val: formatCompactMoney(STATS.profitRealized), label: "Profit Realized" },
+              { val: formatRoiPct(STATS.medianRoi * 100), label: "Median Deal ROI" },
+              { val: `${STATS.avgHoldDays}d`, label: "Avg. Hold" },
+            ].map((stat) => (
+              <div key={stat.label} className="bg-[#f7f4ef] px-6 py-7">
+                <div
+                  className="font-mono font-medium leading-none tracking-[-0.02em] mb-2"
+                  style={{ fontSize: "clamp(32px,3.2vw,44px)" }}
+                >
+                  {stat.val}
+                </div>
+                <div className="text-[10px] font-semibold tracking-[0.1em] uppercase text-[rgba(13,12,11,0.3)]">
+                  {stat.label}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="flex justify-between gap-6 flex-wrap mt-3.5">
+            <p className="font-mono text-[10px] tracking-[0.1em] uppercase text-[rgba(13,12,11,0.42)] m-0">
+              Updated {TRACK_RECORD_AS_OF}
+            </p>
+            <p className="text-[12px] text-[rgba(13,12,11,0.42)] m-0 max-w-[620px] text-pretty">
+              ROI is {ROI_DEFINITION.charAt(0).toLowerCase() + ROI_DEFINITION.slice(1)} Average hold {STATS.avgHoldDays}{" "}
+              days. {PAST_PERFORMANCE}
+            </p>
+          </div>
         </div>
       </section>
 
-      <section id="realized-record" className="px-5 lg:px-6">
-        <div className="ssp-container border-t border-ink-hairline py-14 lg:py-20">
-          <Eyebrow>The Realized Record · 2015–2026</Eyebrow>
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-ink-body">Eleven years, {LIFETIME_RECORD.exits} exits, twelve profitable years.</p>
-            <HairlineLink href="/track-record" testId="link-full-record">See the full record →</HairlineLink>
-          </div>
-          <StatGrid items={recordStats} columns="grid-cols-2 lg:grid-cols-4" />
-          <Link href="/track-record#tape" className="mt-3 block">
-            <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-caption">Last twelve months, deal by deal · Sep 2025–Aug 2026</p>
-            <div className="ssp-grid-light grid grid-cols-2 rounded-[var(--radius-card)] lg:grid-cols-4">
-              {[
-                `${PLATFORM_RECORD.exits} realized exits`,
-                `${formatCompactMoney(PLATFORM_RECORD.netProfit)} net profit realized`,
-                "Capital deployed unavailable",
-                `${PLATFORM_RECORD.losses} losses · share unavailable`,
-              ].map((item) => <div key={item} className="bg-paper px-5 py-3 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-caption">{item}</div>)}
-            </div>
-          </Link>
-          <div className="mt-3.5 flex flex-wrap justify-between gap-6">
-            <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-caption">Unaudited · As of {OFFERING.asOf}</p>
-            <Disclaimer className="max-w-[660px]">Platform-era deals are tracked in the company's operations database with settlement statements available in diligence; earlier years are from company records. Unaudited. Past performance does not guarantee future results.</Disclaimer>
+      <section className="px-6 py-10 pb-20">
+        <div className="max-w-[1360px] mx-auto grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-16 items-center">
+          <PhotoSlot aspect="4/3" label="Renovation photo" className="rounded-[20px]" />
+          <div>
+            <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#e8432d] mb-[18px]">Who We Are</p>
+            <h2
+              className="font-bold tracking-[-0.025em] leading-none m-0 mb-6"
+              style={{ fontSize: "clamp(36px,4vw,50px)" }}
+            >
+              An operator, not
+              <br />
+              a <AccentWord>fund.</AccentWord>
+            </h2>
+            <p className="text-[16px] leading-[1.75] text-[rgba(13,12,11,0.62)] m-0 mb-[18px] text-pretty">
+              Southern Specialty Properties is a Georgia-based real estate operating company. We buy distressed
+              single-family homes — overwhelmingly HUD-owned foreclosures, plus bank REO and auction product — renovate
+              them, and resell them. Ninety percent of our closed deals started as HUD homes.
+            </p>
+            <p className="text-[16px] leading-[1.75] text-[rgba(13,12,11,0.62)] m-0 mb-8 text-pretty">
+              We put our own capital into every deal. When we bring in an investor, it is on one named property with one
+              set of numbers, not a pooled vehicle. We also build ground-up: four townhouse developments in Sevier
+              County, Tennessee, with a licensed GC partner and institutional construction financing.
+            </p>
+            <HairlinePill href="/about" testId="link-about">
+              About the company →
+            </HairlinePill>
           </div>
         </div>
       </section>
 
-      <section className="px-5 pb-14 lg:px-6 lg:pb-20">
-        <div className="ssp-container rounded-[var(--radius-panel)] bg-panel px-[22px] py-[26px] lg:px-12 lg:py-14">
-          <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-14">
+      <section className="bg-[#ede9e1] px-6 py-20">
+        <div className="max-w-[1360px] mx-auto">
+          <div className="flex items-end justify-between gap-6 mb-9 flex-wrap">
             <div>
-              <SectionHeading eyebrow="The Spread" dark>What the machine earns,<br />and what the note <Accent>costs.</Accent></SectionHeading>
-              <div className="mt-5 space-y-4 text-[15px] leading-[1.75] text-muted-dark">{PAGE_COPY.home.spreadBody.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
-              <p className="mt-[22px] font-mono text-[10px] uppercase tracking-[0.1em] text-dim-dark">{STATS.realizedExitsDisplay} realized exits · Sep 2025–Aug 2026 · Unaudited</p>
+              <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#e8432d] mb-3.5">Live Pipeline</p>
+              <h2
+                className="font-bold tracking-[-0.025em] leading-none m-0"
+                style={{ fontSize: "clamp(36px,4vw,50px)" }}
+              >
+                Open deals
+              </h2>
             </div>
-            <div>
-              <div className="overflow-hidden rounded-[var(--radius-card)] border border-hairline-dark">
-              {SPREAD_ROWS.map((row) => (
-                <div key={row.label} className={`flex items-center justify-between gap-5 border-b border-hairline-dark px-5 py-4 last:border-b-0 ${row.accent ? "bg-brand-accent/10" : ""}`}>
-                  <span className={`text-[13px] font-medium ${row.strong || row.accent ? "text-cream" : "text-muted-dark"}`}>{row.label}</span>
-                  <span className={`font-mono text-[15px] font-medium tracking-[-0.02em] ${row.accent ? "text-brand-accent" : row.gain ? "text-gain-dark" : "text-cream"}`}>{row.value}</span>
-                </div>
-              ))}
-              </div>
-              <p className="mt-2 font-mono text-[10px] text-dim-dark">$2.05M is booked net profit; $2.37M restates the same 80 deals with financing costs added back — see method.</p>
+            <HairlinePill href="/properties" testId="link-all-deals">
+              View All →
+            </HairlinePill>
+          </div>
+          {isLoading ? (
+            <div className="flex justify-center py-12">
+              <Loader2 className="h-8 w-8 animate-spin text-[#e8432d]" />
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="who-we-are" className="bg-band px-5 py-14 lg:px-6 lg:py-20">
-        <div className="ssp-container grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="order-2 grid grid-cols-2 gap-2.5 sm:gap-3 lg:order-1">
-              <div className="flex aspect-square min-w-0 flex-col justify-between gap-2 overflow-hidden rounded-[16px] border border-ink-cardline bg-white p-3 shadow-[var(--shadow-card)] sm:gap-4 sm:rounded-[20px] sm:p-6">
-                <div>
-                  <div className="font-mono text-[clamp(36px,5vw,56px)] font-medium leading-[0.95] tracking-[-0.03em] text-ink">
-                    {LIFETIME_RECORD.exits}
-                  </div>
-                  <p className="mt-2 text-[9px] font-semibold uppercase tracking-[0.12em] text-ink-micro">Realized exits</p>
-                </div>
-                <div className="flex h-6 items-end gap-0.5 sm:h-9 sm:gap-1" aria-hidden="true">
-                  {[60, 60, 65, 70, 75, 80, 85, 90, 95, 100].map((height, index) => (
-                    <span
-                      key={`${height}-${index}`}
-                      className={`flex-1 rounded-full ${index === 9 ? "bg-brand-accent" : index > 4 ? "bg-[#d5cec1]" : "bg-[#e6e0d6]"}`}
-                      style={{ height: `${height}%` }}
-                    />
-                  ))}
-                </div>
-                <div className="flex items-end justify-between gap-1.5">
-                  <div>
-                    <div className="text-[8px] font-semibold sm:text-[11px]">2015–2026</div>
-                    <div className="mt-0.5 text-[7px] text-ink-caption sm:text-[9px]">{LIFETIME_RECORD.flips} flips · {LIFETIME_RECORD.cabins} cabin builds · {LIFETIME_RECORD.lots} lots</div>
-                  </div>
-                  <div className="flex items-center gap-1 font-mono text-[6px] uppercase tracking-[0.05em] text-gain sm:text-[7px] sm:tracking-[0.08em]"><span className="size-1 rounded-full bg-gain sm:size-1.5" />Unaudited</div>
-                </div>
-              </div>
-              <div className="relative flex aspect-square min-w-0 flex-col justify-between gap-2 overflow-hidden rounded-[16px] bg-brand-accent p-3 text-white shadow-[var(--shadow-card)] sm:gap-4 sm:rounded-[20px] sm:p-6">
-                <div className="absolute -bottom-16 -right-10 size-52 rounded-full bg-black/10" />
-                <div className="absolute -bottom-8 right-5 size-28 rounded-full bg-black/10" />
-                <p className="relative text-[9px] font-semibold uppercase tracking-[0.12em] text-white/70">Profit to SSP</p>
-                <div className="relative">
-                  <div className="font-mono text-[clamp(28px,4vw,52px)] font-medium leading-[0.9] tracking-[-0.04em]">
-                    {formatCompactMoney(LIFETIME_RECORD.profitToSSP)}
-                  </div>
-                  <p className="mt-2 font-serif text-[10px] italic leading-[1.2] text-white/85 sm:mt-3 sm:text-[clamp(12px,1.5vw,18px)] sm:leading-[1.3]">
-                    after JV splits, across {LIFETIME_RECORD.exits} exits in eleven years.
-                  </p>
-                </div>
-                <div className="relative flex items-center gap-2">
-                  <div className="flex">
-                    {states.slice(0, 4).map((state, index) => <span key={state.code} className={`grid size-5 place-items-center rounded-full border-2 border-brand-accent bg-ink font-mono text-[6px] ${index ? "-ml-1.5" : ""}`}>{state.code}</span>)}
-                  </div>
-                  <span className="text-[8px] font-semibold sm:text-[10px]">{states.length} states</span>
-                </div>
-              </div>
-              <div className="flex aspect-square min-w-0 flex-col justify-between gap-2 overflow-hidden rounded-[16px] bg-ink p-3 text-cream shadow-[var(--shadow-card)] sm:gap-4 sm:rounded-[20px] sm:p-6">
-                <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#6b6158]">Median hold</p>
-                <div>
-                  <div className="mb-2 flex justify-between font-mono text-[6px] uppercase tracking-[0.07em] text-[#6b6158]">
-                    <span>Buy</span><span>Renovate</span><span>List</span><span>Close</span>
-                  </div>
-                  <div className="flex h-2 gap-0.5">
-                    <div className="flex-[8] rounded-full bg-[#2a2724]" /><div className="flex-[38] rounded-full bg-[#6b6158]" /><div className="flex-[20] rounded-full bg-[#a89e91]" /><div className="flex-[20] rounded-full bg-brand-accent" />
-                  </div>
-                  <div className="mt-2 flex justify-between font-mono text-[8px] text-[#a89e91]">
-                    <span>Day 0</span><span>Day 86</span>
-                  </div>
-                </div>
-                <div className="flex items-end justify-between gap-2">
-                  <div className="font-mono text-[clamp(32px,4vw,44px)] font-medium leading-[0.95] tracking-[-0.03em]">{STATS.medianHoldDisplay}</div>
-                  <div className="text-right text-[6px] leading-[1.4] text-[#a89e91] sm:text-[8px] sm:leading-[1.5]">
-                    <div>{STATS.capitalWeightedHoldDays}d capital-weighted</div>
-                    <div>Median of 80 exits</div>
-                  </div>
-                </div>
-              </div>
-              <div className="flex aspect-square min-w-0 flex-col justify-between gap-2 overflow-hidden rounded-[16px] border border-ink-cardline bg-[#e6e0d6] p-3 shadow-[var(--shadow-card)] sm:gap-4 sm:rounded-[20px] sm:p-6">
-                  <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-ink-caption">States active</p>
-                  <div className="grid grid-cols-5 gap-1">
-                    {states.map((state, index) => (
-                      <span key={state.code} className={`rounded py-1 text-center font-mono text-[6px] sm:rounded-md sm:py-1.5 sm:text-[7px] ${index < 5 ? "bg-ink text-cream" : "bg-white/60 text-ink-caption"}`}>
-                        {state.code}
-                      </span>
-                    ))}
-                  </div>
-                <div className="flex justify-end">
-                  <div className="text-right font-mono text-[clamp(36px,5vw,56px)] font-medium leading-[0.95] tracking-[-0.03em] text-ink">{states.length}</div>
-                </div>
-              </div>
-          </div>
-          <div className="order-1 lg:order-2">
-            <SectionHeading eyebrow="Who We Are">An operating company<br />behind a secured <Accent>note.</Accent></SectionHeading>
-            <div className="mt-6 space-y-[18px] text-base leading-[1.75] text-ink-body">
-              <p>Southern Specialty Properties LLC is a residential real estate investment company owned by Dustin Cole, operating across 15 states with concentration in Georgia, Tennessee, Alabama, Arizona, and Texas. It buys at prices set by distressed-sale processes — principally bank-owned and institutional foreclosure channels — renovates to a repeatable standard through a vetted contractor network, and sells into the entry-level segment.</p>
-              <p>When the pandemic-era foreclosure moratorium shut that market, the company built and sold {LIFETIME_RECORD.cabins} cabins in Gatlinburg and Pigeon Forge to get through it. Foreclosures returned in late 2025, and the company came back to them with eleven years of process behind it. {LIFETIME_RECORD.exits} deals closed since 2015; 80 in the pipeline today; 74 closed between January and August 2026.</p>
-              <p>The Fund is a separate single-purpose entity. Noteholders are its creditors, secured by a first-position blanket lien on inventory the Fund owns free and clear, with no debt senior to or alongside the notes, plus the personal guaranty of the owner. The Manager charges no fees and is paid only from what remains after the coupon and expenses.</p>
-            </div>
-            <div className="mt-8"><HairlineLink href="/about" testId="link-about">About the company →</HairlineLink></div>
-          </div>
-        </div>
-      </section>
-
-      <MarketSection />
-
-      <section id="current-inventory" className="px-5 py-14 lg:px-6 lg:py-20">
-        <div className="ssp-container">
-          <div className="mb-9 flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading eyebrow="Current Inventory · Operating Company">What the capital buys.</SectionHeading>
-            <HairlineLink href="/properties" testId="link-all-deals">View All →</HairlineLink>
-          </div>
-          {properties.length ? (
-            <div className="grid gap-[22px] md:grid-cols-3">{properties.slice(0, 3).map((property) => <InventoryCard key={property.id} property={property} />)}</div>
+          ) : featuredProperties.length === 0 ? (
+            <div className="text-center py-12 text-[rgba(13,12,11,0.4)]">No open deals right now. Check back soon.</div>
           ) : (
-            <div className="ssp-grid-light grid-cols-1 rounded-[var(--radius-card)] md:grid-cols-3">
-              {["Acquisition inventory", "Renovation inventory", "Listed inventory"].map((label) => <PhotoPlaceholder key={label} label={label} className="bg-paper" />)}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[22px]">
+              {featuredProperties.map((property) => {
+                const img = getPropertyImage(property);
+                return (
+                  <div
+                    key={property.id}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => goToProperty(property)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        goToProperty(property);
+                      }
+                    }}
+                    className="bg-white border border-[rgba(13,12,11,0.06)] rounded-[20px] overflow-hidden cursor-pointer shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_48px_rgba(0,0,0,0.10)]"
+                  >
+                    <div className="relative aspect-[16/10] bg-gradient-to-br from-[#e6e0d6] to-[#d5cec1]">
+                      {img ? (
+                        <img src={img} alt={property.address} className="w-full h-full object-cover" />
+                      ) : (
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <span className="font-mono text-[9px] tracking-[0.14em] uppercase text-[rgba(13,12,11,0.3)]">
+                            Photo
+                          </span>
+                        </div>
+                      )}
+                      <div className="absolute left-3 top-3 bg-[#e8432d] text-white text-[8px] font-bold tracking-[0.07em] uppercase px-2.5 py-1 rounded-[5px]">
+                        Open · Needs Funding
+                      </div>
+                    </div>
+                    <div className="p-[18px]">
+                      <div className="text-[15px] font-bold mb-1">{property.address}</div>
+                      <div className="text-[12px] text-[rgba(13,12,11,0.42)] mb-4">
+                        {property.city}, {property.state}
+                      </div>
+                      <div className="grid grid-cols-3 gap-px bg-[rgba(13,12,11,0.07)] rounded-[10px] overflow-hidden">
+                        <div className="bg-[#f7f4ef] px-3 py-2.5">
+                          <div className="font-mono text-[14px] font-medium text-[#16a34a] leading-none mb-1">
+                            {formatCompactMoney(property.estimatedEquity)}
+                          </div>
+                          <div className="text-[8px] font-semibold tracking-[0.09em] uppercase text-[rgba(13,12,11,0.35)]">
+                            Proj. Profit
+                          </div>
+                        </div>
+                        <div className="bg-[#f7f4ef] px-3 py-2.5">
+                          <div className="font-mono text-[14px] font-medium leading-none mb-1">
+                            {formatCompactMoney(property.rehabBudget || property.purchasePrice)}
+                          </div>
+                          <div className="text-[8px] font-semibold tracking-[0.09em] uppercase text-[rgba(13,12,11,0.35)]">
+                            Capital
+                          </div>
+                        </div>
+                        <div className="bg-[#f7f4ef] px-3 py-2.5">
+                          <div className="font-mono text-[14px] font-medium leading-none mb-1">{STATS.avgHoldDays}d</div>
+                          <div className="text-[8px] font-semibold tracking-[0.09em] uppercase text-[rgba(13,12,11,0.35)]">
+                            Target Hold
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           )}
-          <Disclaimer className="mt-[22px] max-w-[820px]">These properties are held by Southern Specialty Properties on its existing capital; Fund acquisitions begin at first closing. Projected figures are estimates from current underwriting, not guarantees, and are not a return to noteholders — the note pays a fixed coupon regardless of any individual property's outcome.</Disclaimer>
         </div>
       </section>
 
-      <section className="px-5 text-center lg:px-6">
-        <div className="ssp-container border-t border-ink-hairline py-14 lg:py-20">
-          <div className="mx-auto max-w-[820px]">
-          <h2 className="ssp-h2 mb-[22px]">Read the offering<br />before you <Accent>lend.</Accent></h2>
-          <p className="mb-[30px] text-base leading-[1.75] text-ink-body">{PAGE_COPY.home.closing}</p>
-          <PrimaryLink href="/qualify" testId="button-request-overview-home-footer">Request the Overview →</PrimaryLink>
-          {/* TODO: counsel review */}
-          <Disclaimer className="mt-[26px]">{DISCLAIMERS.homeClosing}</Disclaimer>
+      <section className="px-6 py-20">
+        <div className="max-w-[1360px] mx-auto">
+          <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#e8432d] mb-3.5">How It Works</p>
+          <h2
+            className="font-bold tracking-[-0.025em] leading-none m-0 mb-11"
+            style={{ fontSize: "clamp(36px,4vw,50px)" }}
+          >
+            Four steps, about ninety days.
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-[rgba(13,12,11,0.10)] border border-[rgba(13,12,11,0.10)] rounded-[20px] overflow-hidden">
+            {HOME_STEPS.map((step) => (
+              <div key={step.n} className="bg-[#f7f4ef] px-[26px] py-[30px]">
+                <div className="font-mono text-[11px] tracking-[0.1em] text-[#e8432d] mb-[22px]">{step.n}</div>
+                <div className="text-[19px] font-bold tracking-[-0.01em] mb-2.5">{step.title}</div>
+                <div className="text-[14px] leading-[1.7] text-[rgba(13,12,11,0.62)] text-pretty">{step.body}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {!heroVisible ? (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ink-hairline bg-paper/96 p-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur-[14px] sm:hidden [&>a]:w-full">
-          <PrimaryLink href="/qualify" testId="button-request-overview-sticky">Request the Overview →</PrimaryLink>
+      <section className="px-6 pb-20">
+        <div className="max-w-[1360px] mx-auto bg-[#0f0e0d] rounded-[24px] px-8 py-14 sm:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-start">
+            <div>
+              <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#e8432d] mb-3.5">The Math</p>
+              <h2
+                className="font-bold tracking-[-0.025em] leading-[1.02] text-[#f0ebe3] m-0 mb-5"
+                style={{ fontSize: "clamp(32px,3.4vw,44px)" }}
+              >
+                One deal, start
+                <br />
+                to <AccentWord>finish.</AccentWord>
+              </h2>
+              <p className="text-[15px] leading-[1.75] text-[#a89e91] m-0 mb-2 text-pretty">
+                A closed HUD acquisition in Macon, Georgia. Purchased at auction, renovated in six weeks, sold to an
+                owner-occupant. The investor funded the equity gap; a lender carried the rest.
+              </p>
+              <p className="font-mono text-[10px] tracking-[0.1em] uppercase text-[#6b6158] mt-[22px] mb-0">
+                Representative closed deal · Sold Mar 2026
+              </p>
+            </div>
+            <div className="border border-[#2a2724] rounded-[20px] overflow-hidden">
+              {MATH_ROWS.map((row) => (
+                <div
+                  key={row.label}
+                  className="flex items-center justify-between gap-5 px-6 py-4 border-b border-[#2a2724] last:border-b-0"
+                  style={{ background: row.tone === "accent" ? "rgba(232,67,45,0.10)" : "transparent" }}
+                >
+                  <span
+                    className={`text-[13px] font-medium ${
+                      row.tone === "strong" || row.tone === "accent" || row.tone === "green"
+                        ? "text-[#f0ebe3]"
+                        : "text-[#a89e91]"
+                    }`}
+                  >
+                    {row.label}
+                  </span>
+                  <span
+                    className={`font-mono text-[15px] font-medium tracking-[-0.02em] ${
+                      row.tone === "green"
+                        ? "text-[#22c55e]"
+                        : row.tone === "accent"
+                          ? "text-[#e8432d]"
+                          : "text-[#f0ebe3]"
+                    }`}
+                  >
+                    {row.value}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
-      ) : null}
+      </section>
+
+      <section className="bg-[#ede9e1] px-6 py-20">
+        <div className="max-w-[1360px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+          <div>
+            <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#e8432d] mb-3.5">Development Arm</p>
+            <h2
+              className="font-bold tracking-[-0.025em] leading-[1.02] m-0 mb-5"
+              style={{ fontSize: "clamp(32px,3.4vw,44px)" }}
+            >
+              We also build from the ground up.
+            </h2>
+            <p className="text-[16px] leading-[1.75] text-[rgba(13,12,11,0.62)] m-0 mb-[26px] text-pretty">
+              Four townhouse developments in the Gatlinburg and Sevier County market, built with a licensed general
+              contractor and financed through institutional construction facilities. This line is not an offering. It is
+              here because construction competence is what makes a renovation schedule credible.
+            </p>
+            <HairlinePill href="/development" testId="link-development">
+              See the projects →
+            </HairlinePill>
+          </div>
+          <div className="grid grid-cols-3 gap-3">
+            <div className="aspect-[3/4] rounded-[16px] overflow-hidden border border-[rgba(13,12,11,0.06)]">
+              <img
+                src={DEV_PROJECTS[0].photo}
+                alt="Baskin Creek Townhomes — Gatlinburg, TN"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="aspect-[3/4] rounded-[16px] overflow-hidden border border-[rgba(13,12,11,0.06)]">
+              <img
+                src={DEV_PROJECTS[1].photo}
+                alt="812 Powder Mill — townhouse development in construction, Sevier County, TN"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="aspect-[3/4] rounded-[16px] overflow-hidden border border-[rgba(13,12,11,0.06)]">
+              <img
+                src={DEV_PROJECTS[2].photo}
+                alt="Franklin Ridge at the Glades — foundation pour, Sevier County, TN"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-6 py-24">
+        <div className="max-w-[820px] mx-auto text-center">
+          <h2
+            className="font-bold tracking-[-0.03em] leading-[0.98] m-0 mb-[22px]"
+            style={{ fontSize: "clamp(38px,4.4vw,56px)" }}
+          >
+            See the numbers
+            <br />
+            before you <AccentWord>commit.</AccentWord>
+          </h2>
+          <p className="text-[16px] leading-[1.75] text-[rgba(13,12,11,0.62)] m-0 mb-[30px] text-pretty">
+            Verified accredited investors get full underwriting on every open deal: purchase price, rehab scope and
+            budget, comparable sales, timeline, and the exit math. Request access and we respond within one business day.
+          </p>
+          <button
+            type="button"
+            onClick={() => setLocation("/qualify")}
+            data-testid="button-request-access-footer"
+            className="bg-[#0d0c0b] hover:bg-[#e8432d] text-white font-semibold text-[14px] px-[30px] py-[15px] rounded-[12px] transition-colors"
+          >
+            Request Access →
+          </button>
+          <p className="text-[12px] text-[rgba(13,12,11,0.42)] mt-[26px] mb-0">
+            Accredited investors only. Past results are not indicative of future performance.
+          </p>
+        </div>
+      </section>
+      </div>
     </Layout>
   );
 }
