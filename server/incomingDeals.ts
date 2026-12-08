@@ -9,6 +9,7 @@ import { ObjectStorageService } from "./objectStorage";
 import { feedDeal, feedPath, mergeDraft, MAX_PHOTO_BYTES, PHOTO_TYPES, signedGetHeaders, sspHqOrigin } from "./sspHqPull";
 
 class PullError extends Error {}
+class PublishError extends Error {}
 
 async function sspHqGet(origin: string, secret: string, path: string) {
   try {
@@ -129,10 +130,14 @@ export async function registerIncomingDeals(app: Express) {
         const row=(await tx.execute(sql`SELECT * FROM incoming_deals WHERE id=${req.params.id}::uuid FOR UPDATE`)).rows[0];
         if (!row) throw new Error("Draft not found");
         if (row.property_id) return {id:row.property_id};
-        const parsed=insertPropertySchema.safeParse(row.draft);
-        if (!parsed.success) throw new Error("Complete all required property fields before publishing");
+        // New listings go up as Available unless the draft says otherwise.
+        const parsed=insertPropertySchema.safeParse({status:"AVAILABLE",...(row.draft as object)});
+        if (!parsed.success) {
+          const fields=Array.from(new Set(parsed.error.issues.map(i=>String(i.path[0]??"")).filter(Boolean)));
+          throw new PublishError(`Fix these fields before publishing: ${fields.join(", ")}`);
+        }
         if (!parsed.data.mainPhotoUrl || !parsed.data.address || !parsed.data.city || !parsed.data.state || !parsed.data.zip || !parsed.data.closingDate)
-          throw new Error("A photo, complete address, and closing date are required");
+          throw new PublishError("A photo, complete address, and closing date are required");
         const [property]=await tx.insert(properties).values(parsed.data).returning();
         await tx.execute(sql`UPDATE incoming_deals SET property_id=${property.id},updated_at=now() WHERE id=${req.params.id}::uuid`);
         return {id:property.id};
@@ -140,7 +145,7 @@ export async function registerIncomingDeals(app: Express) {
       res.json(result);
     } catch(error) {
       const message=error instanceof Error ? error.message : "";
-      res.status(400).json({error:["Draft not found","Complete all required property fields before publishing","A photo, complete address, and closing date are required"].includes(message)?message:"Publish failed; draft remains private. Check required fields and try again."});
+      res.status(400).json({error:error instanceof PublishError||message==="Draft not found"?message:"Publish failed; draft remains private. Check required fields and try again."});
     }
   });
 }
