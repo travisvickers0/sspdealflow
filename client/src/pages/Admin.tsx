@@ -475,7 +475,16 @@ export default function Admin() {
           </Card>
         </div>
 
-        <Tabs defaultValue="properties" className="space-y-6">
+        <Tabs
+          defaultValue={new URLSearchParams(window.location.search).get("tab") || "properties"}
+          onValueChange={(tab) => {
+            // Keep the open tab in the address bar, so /admin?tab=incoming opens Incoming Deals.
+            const url = new URL(window.location.href);
+            if (tab === "properties") url.searchParams.delete("tab"); else url.searchParams.set("tab", tab);
+            window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+          }}
+          className="space-y-6"
+        >
           <TabsList>
             <TabsTrigger value="properties" data-testid="tab-properties">Properties</TabsTrigger>
             <TabsTrigger value="incoming">Incoming Deals</TabsTrigger>
