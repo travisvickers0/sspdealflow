@@ -2,7 +2,7 @@ export const SITE_URL = "https://sspdealflow.com";
 export const SOCIAL_IMAGE_URL = `${SITE_URL}/og-fund.jpg`;
 
 export const DEFAULT_DESCRIPTION =
-  "SSP Capital Fund I is raising $10M in 12% secured promissory notes backed by houses the Fund owns free and clear. 824 exits since 2015. Verified accredited investors only.";
+  "Southern Specialty Properties acquires and renovates distressed homes nationwide. Accredited investors join one deal at a time, see every number, and split the profit at sale.";
 
 export interface RouteMetadata {
   title: string;
@@ -16,8 +16,7 @@ export function getRequestPathname(request: { originalUrl: string }): string {
 }
 
 const ROUTE_TITLES: Record<string, string> = {
-  "/": "SSP Capital Fund I — 12% Secured Notes | SSP Deal Flow",
-  "/fund": "SSP Capital Fund I — The Fund | SSP Deal Flow",
+  "/": "SSP Deal Flow — Real Estate Deals for Accredited Investors",
   "/track-record": "Track Record | SSP Deal Flow",
   "/about": "About | SSP Deal Flow",
   "/properties": "Current Inventory | SSP Deal Flow",
