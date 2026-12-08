@@ -41,6 +41,8 @@ export const incomingDeals = pgTable("incoming_deals", {
   eventId: uuid("event_id").notNull().unique(),
   payload: jsonb("payload").notNull(),
   draft: jsonb("draft").notNull().default(sql`'{}'::jsonb`),
+  // SSP HQ photo id -> this site's copy, so "Pull from SSP HQ" never copies a photo twice.
+  pulledPhotos: jsonb("pulled_photos").notNull().default(sql`'{}'::jsonb`),
   propertyId: varchar("property_id").unique(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
