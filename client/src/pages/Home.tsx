@@ -5,16 +5,16 @@ import {
   HOME_STEPS,
   MATH_ROWS,
   PAST_PERFORMANCE,
-  ROI_DEFINITION,
   STATES,
   STATS,
   TRACK_RECORD_AS_OF,
 } from "@/content-home-original";
 import { useProperties } from "@/hooks/useProperties";
 import { useAuth } from "@/hooks/useAuth";
-import { formatCompactMoney, formatRoiPct } from "@/lib/format";
+import { formatCompactMoney } from "@/lib/format";
 import { Loader2 } from "lucide-react";
 import { useLocation } from "wouter";
+import { getHomepageStates } from "@/data/homepage";
 
 const normalizeStatus = (s: string) =>
   s === "needs_funding" || s === "committed" ? "AVAILABLE" : s === "funded" || s === "archived" ? "FUNDED" : s;
@@ -24,7 +24,9 @@ export default function Home() {
   const { isAuthenticated } = useAuth();
   const [, setLocation] = useLocation();
 
-  const tickerStates = STATES.map((s) => s.name);
+  const liveStates = getHomepageStates(properties || []);
+  const tickerStates = (liveStates.length ? liveStates : STATES).map((s) => s.name);
+  const stateCount = liveStates.length || STATS.states;
   const tickerLoop = [...tickerStates, ...tickerStates];
 
   const sortedProperties = (properties || []).slice().sort((a, b) => {
@@ -80,7 +82,7 @@ export default function Home() {
               not a fund.
             </h1>
             <p className="text-[16px] leading-[1.75] text-[rgba(13,12,11,0.62)] max-w-[520px] m-0 mb-8 text-pretty">
-              Southern Specialty Properties acquires and renovates distressed homes across {STATS.states} states.{" "}
+              Southern Specialty Properties acquires and renovates distressed homes across {stateCount} states.{" "}
               {STATS.dealsClosed} deals closed. Investors join one deal at a time, see every number, and split the profit
               50/50 at sale. No fees. No pooled capital.
             </p>
@@ -200,8 +202,8 @@ export default function Home() {
             {[
               { val: String(STATS.dealsClosed), label: "Deals Closed" },
               { val: formatCompactMoney(STATS.profitRealized), label: "Profit Realized" },
-              { val: formatRoiPct(STATS.medianRoi * 100), label: "Median Deal ROI" },
-              { val: `${STATS.avgHoldDays}d`, label: "Avg. Hold" },
+              { val: STATS.medianProfitDisplay, label: "Median Profit Per Deal" },
+              { val: `${STATS.medianHoldDays}d`, label: "Median Hold" },
             ].map((stat) => (
               <div key={stat.label} className="bg-[#f7f4ef] px-6 py-7">
                 <div
@@ -221,8 +223,7 @@ export default function Home() {
               Updated {TRACK_RECORD_AS_OF}
             </p>
             <p className="text-[12px] text-[rgba(13,12,11,0.42)] m-0 max-w-[620px] text-pretty">
-              ROI is {ROI_DEFINITION.charAt(0).toLowerCase() + ROI_DEFINITION.slice(1)} Average hold {STATS.avgHoldDays}{" "}
-              days. {PAST_PERFORMANCE}
+              Unaudited. {PAST_PERFORMANCE}
             </p>
           </div>
         </div>

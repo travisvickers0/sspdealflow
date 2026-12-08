@@ -6,7 +6,7 @@ import { posthog } from "@/lib/posthog";
 import { getRouteMetadata } from "@shared/metadata";
 
 const NAV_ITEMS = [
-  ["/fund", "The Fund"],
+  ["/fund", "Note Offering"],
   ["/track-record", "Track Record"],
   ["/properties", "Marketplace"],
   ["/about", "About"],
@@ -195,7 +195,7 @@ export function Layout({ children, creamShell = true }: LayoutProps) {
               <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-dim-dark">Georgia LLC · Est. 2019</p>
             </div>
             {[
-              { title: "Invest", links: [["/fund", "The Fund"], ["/track-record", "Track Record"], ["/properties", "Current Inventory"], ["/qualify", "Request the Overview"]] },
+              { title: "Invest", links: [["/fund", "Note Offering"], ["/track-record", "Track Record"], ["/properties", "Current Inventory"], ["/qualify", "Request the Overview"]] },
               { title: "Company", links: [["/about", "About SSP"], ["/development", "Development"], ["/contact", "Contact"]] },
               { title: "Partners", links: [["/submit-a-deal", "Submit a Deal"], ["/privacy", "Privacy Policy"], ["/terms", "Terms"]] },
             ].map((column) => (

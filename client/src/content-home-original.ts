@@ -2,20 +2,25 @@ import baskinCreekPhoto from "@assets/DJI_0684_1787154396399.jpg";
 import powderMillPhoto from "@assets/IMG_2790_1787154574509.JPG";
 import franklinRidgePhoto from "@assets/20260728_134641_1787154760741.jpg";
 
-export const TRACK_RECORD_AS_OF = "Aug 18, 2026";
+import { OFFERING, STATS as CURRENT } from "@/content";
+
+// Figures below read from the current site data in content.ts so the homepage
+// stays in step with the Track Record page.
+export const TRACK_RECORD_AS_OF = OFFERING.asOf;
 
 export const STATS = {
-  dealsClosed: 79,
+  dealsClosed: CURRENT.realizedExits,
   activeDeals: 71,
   propertiesUnderwritten: 150,
-  states: 17,
-  capitalDeployed: 8_400_000,
-  profitRealized: 2_050_000,
+  states: 19,
+  capitalDeployed: CURRENT.capitalDeployed,
+  profitRealized: CURRENT.profitRealized,
+  medianProfitDisplay: CURRENT.medianProfitDisplay,
   // Ratio (1.05 = 105%). Spec figure for marketing copy; live closed_deals
   // median investorRoi is a different series (~11%) — confirm before publish.
   medianRoi: 1.05,
   avgHoldDays: 99,
-  medianHoldDays: 85,
+  medianHoldDays: CURRENT.medianHoldDays,
   profitableDeals: 72,
   hudSourced: 71,
   jvDealsClosed: 40,
