@@ -74,6 +74,8 @@ export function mergeDraft(
   fill("closingDate", deal.closingDate);
   fill("purchasePrice", deal.purchasePrice);
   fill("bpoValue", deal.targetSalePrice);
+  // Estimated equity = comparable sale estimate - purchase price, the same rule as Add Property.
+  if (!blank(next.purchasePrice) && !blank(next.bpoValue)) fill("estimatedEquity", Math.max(0, Number(next.bpoValue) - Number(next.purchasePrice)));
 
   const existing = new Set([next.mainPhotoUrl, ...(next.galleryPhotoUrls || [])].filter(Boolean));
   const fresh = newPhotos.filter((p) => !existing.has(p.url));

@@ -38,7 +38,8 @@ test("fills blanks only and keeps typed values", () => {
   assert.equal(draft.purchasePrice, 99000);
   assert.equal(draft.bpoValue, 210000);
   assert.equal(draft.closingDate, "2026-12-20");
-  assert.deepEqual(filled.sort(), ["bpoValue", "city", "closingDate", "state", "zip"]);
+  assert.equal(draft.estimatedEquity, 210000 - 99000);
+  assert.deepEqual(filled.sort(), ["bpoValue", "city", "closingDate", "estimatedEquity", "state", "zip"]);
 });
 
 test("cover becomes main photo, others go to the gallery, no duplicates", () => {
@@ -49,4 +50,9 @@ test("cover becomes main photo, others go to the gallery, no duplicates", () => 
   const kept = mergeDraft({ mainPhotoUrl: "/objects/photos/mine.jpg", galleryPhotoUrls: ["/objects/photos/2.jpg"] }, deal, photos).draft;
   assert.equal(kept.mainPhotoUrl, "/objects/photos/mine.jpg");
   assert.deepEqual(kept.galleryPhotoUrls, ["/objects/photos/2.jpg", "/objects/photos/1.jpg"]);
+});
+
+test("equity is sale estimate minus purchase, and a typed value is kept", () => {
+  assert.equal(mergeDraft({}, deal, []).draft.estimatedEquity, 210000 - 123457);
+  assert.equal(mergeDraft({ estimatedEquity: 5 }, deal, []).draft.estimatedEquity, 5);
 });
