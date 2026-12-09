@@ -5,7 +5,6 @@ import {
   HOME_STEPS,
   MATH_ROWS,
   PAST_PERFORMANCE,
-  STATES,
   STATS,
   TRACK_RECORD_AS_OF,
 } from "@/content-home-original";
@@ -14,7 +13,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { formatCompactMoney } from "@/lib/format";
 import { Loader2 } from "lucide-react";
 import { useLocation } from "wouter";
-import { getHomepageStates } from "@/data/homepage";
+import { getHomepageStates, LIFETIME_RECORD } from "@/data/homepage";
 
 const normalizeStatus = (s: string) =>
   s === "needs_funding" || s === "committed" ? "AVAILABLE" : s === "funded" || s === "archived" ? "FUNDED" : s;
@@ -25,9 +24,7 @@ export default function Home() {
   const [, setLocation] = useLocation();
 
   const liveStates = getHomepageStates(properties || []);
-  const tickerStates = (liveStates.length ? liveStates : STATES).map((s) => s.name);
   const stateCount = liveStates.length || STATS.states;
-  const tickerLoop = [...tickerStates, ...tickerStates];
 
   const sortedProperties = (properties || []).slice().sort((a, b) => {
     const dateA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
@@ -73,18 +70,14 @@ export default function Home() {
             </div>
             <h1
               className="font-bold tracking-[-0.03em] text-[#0d0c0b] m-0 mb-[22px]"
-              style={{ fontSize: "clamp(60px,13vw,76px)", lineHeight: "0.9" }}
+              style={{ fontSize: "clamp(42px,9.5vw,66px)", lineHeight: "0.96" }}
             >
-              We are an
-              <br />
-              <AccentWord>operator,</AccentWord>
-              <br />
-              not a fund.
+              We buy, renovate and resell <AccentWord>foreclosed homes.</AccentWord>
             </h1>
             <p className="text-[16px] leading-[1.75] text-[rgba(13,12,11,0.62)] max-w-[520px] m-0 mb-8 text-pretty">
-              Southern Specialty Properties acquires and renovates distressed homes across {stateCount} states.{" "}
-              {STATS.dealsClosed} deals closed. Investors join one deal at a time, see every number, and split the profit
-              50/50 at sale. No fees. No pooled capital.
+              Southern Specialty Properties has sold {LIFETIME_RECORD.exits} homes since 2015 and is active across{" "}
+              {stateCount} states. Investors join one deal at a time, see every number, and split the profit 50/50 at
+              sale. No fees. No pooled capital.
             </p>
             <div className="flex gap-3 flex-wrap">
               <button
@@ -147,10 +140,10 @@ export default function Home() {
                 style={{ fontSize: "clamp(34px,3.4vw,46px)" }}
                 data-testid="text-deals-count"
               >
-                {STATS.dealsClosed}
+                {LIFETIME_RECORD.exits}
               </div>
-              <div className="text-[10px] font-semibold tracking-[0.1em] uppercase text-[rgba(13,12,11,0.3)]">
-                Deals Closed
+              <div className="text-[10px] font-semibold tracking-[0.1em] uppercase text-[rgba(13,12,11,0.45)]">
+                Homes Sold Since 2015
               </div>
             </div>
             <div className="bg-[#e8432d] rounded-[20px] p-5" data-testid="card-total-equity">
@@ -159,45 +152,21 @@ export default function Home() {
                 style={{ fontSize: "clamp(32px,3.2vw,44px)" }}
                 data-testid="text-equity-amount"
               >
-                {formatCompactMoney(STATS.profitRealized)}
+                {formatCompactMoney(LIFETIME_RECORD.profitToSSP)}
               </div>
-              <div className="text-[10px] font-semibold tracking-[0.1em] uppercase text-[rgba(255,255,255,0.55)]">
-                Profit Realized
+              <div className="text-[10px] font-semibold tracking-[0.1em] uppercase text-[rgba(255,255,255,0.8)]">
+                Profit to SSP Since 2015
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <div className="bg-[#0d0c0b] py-3.5 overflow-hidden flex items-center">
-        <div className="flex-shrink-0 px-6 font-mono text-[9px] font-medium tracking-[0.14em] uppercase text-[rgba(255,255,255,0.25)] border-r border-[rgba(255,255,255,0.07)] mr-5 whitespace-nowrap">
-          Active across
-        </div>
-        <div
-          className="overflow-hidden flex-1"
-          style={{
-            maskImage: "linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%)",
-            WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%)",
-          }}
-        >
-          <div className="flex items-center w-max" style={{ animation: "tape-scroll-h 52s linear infinite" }}>
-            {tickerLoop.map((state, i) => (
-              <span
-                key={`${state}-${i}`}
-                className="flex items-center gap-2 px-[22px] border-r border-[rgba(255,255,255,0.07)]"
-              >
-                <span className="w-1 h-1 bg-[#e8432d] rounded-full flex-shrink-0" />
-                <span className="font-mono text-[10px] tracking-[0.12em] uppercase text-[rgba(255,255,255,0.5)]">
-                  {state}
-                </span>
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <section className="px-6 py-14">
+      <section className="px-6 pt-2 pb-14">
         <div className="max-w-[1360px] mx-auto">
+          <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#e8432d] mb-3.5">
+            Since September 2025
+          </p>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[rgba(13,12,11,0.10)] border border-[rgba(13,12,11,0.10)] rounded-[20px] overflow-hidden">
             {[
               { val: String(STATS.dealsClosed), label: "Deals Closed" },
@@ -226,12 +195,28 @@ export default function Home() {
               Unaudited. {PAST_PERFORMANCE}
             </p>
           </div>
+          <div className="mt-6">
+            <HairlinePill href="/track-record" testId="link-full-record">
+              See the full record since 2015 →
+            </HairlinePill>
+          </div>
         </div>
       </section>
 
       <section className="px-6 py-10 pb-20">
         <div className="max-w-[1360px] mx-auto grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-16 items-center">
-          <PhotoSlot aspect="4/3" label="Renovation photo" className="rounded-[20px]" />
+          <div className="relative">
+            <PhotoSlot
+              aspect="4/3"
+              label="Baskin Creek Townhomes"
+              src="/assets/baskin-creek.jpg"
+              alt="Finished kitchen and living area at Baskin Creek Townhomes, Gatlinburg, TN"
+              className="rounded-[20px]"
+            />
+            <div className="absolute left-3.5 bottom-3.5 bg-white/95 text-[#0d0c0b] text-[11px] font-semibold px-3 py-1.5 rounded-[8px] shadow-[0_2px_10px_rgba(0,0,0,0.12)]">
+              Built by SSP · Baskin Creek Townhomes, Gatlinburg, TN
+            </div>
+          </div>
           <div>
             <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#e8432d] mb-[18px]">Who We Are</p>
             <h2
@@ -358,7 +343,7 @@ export default function Home() {
             className="font-bold tracking-[-0.025em] leading-none m-0 mb-11"
             style={{ fontSize: "clamp(36px,4vw,50px)" }}
           >
-            Four steps, about ninety days.
+            Four steps, about {STATS.medianHoldDays} days.
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-[rgba(13,12,11,0.10)] border border-[rgba(13,12,11,0.10)] rounded-[20px] overflow-hidden">
             {HOME_STEPS.map((step) => (
