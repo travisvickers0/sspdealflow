@@ -27,7 +27,7 @@ const SECTIONS: { title: string; fields: Field[] }[] = [
   { title: "Numbers", fields: [
     { key: "purchasePrice", label: "Purchase price", kind: "money", required: true },
     { key: "bpoValue", label: "Comparable sale estimate", kind: "money", required: true },
-    { key: "estimatedEquity", label: "Capital required", kind: "money", required: true },
+    { key: "estimatedEquity", label: "Estimated equity (sale estimate − purchase)", kind: "money", required: true },
     { key: "rehabBudget", label: "Rehab budget", kind: "money" },
     { key: "holdPeriodMonths", label: "Hold period (months)", kind: "number" },
   ]},
@@ -45,6 +45,13 @@ function missing(draft: Record<string, any>): string[] {
   const out = REQUIRED.filter(f => blank(draft[f.key])).map(f => f.label);
   if (!draft.mainPhotoUrl) out.unshift("Main photo");
   return out;
+}
+
+/** Equity is the comparable sale estimate minus the purchase price, as on Add Property. Recomputed when either changes. */
+function withEquity(d: Record<string, any>, changed: string): Record<string, any> {
+  if ((changed === "purchasePrice" || changed === "bpoValue") && !blank(d.purchasePrice) && !blank(d.bpoValue))
+    return { ...d, estimatedEquity: Math.max(0, Number(d.bpoValue) - Number(d.purchasePrice)) };
+  return d;
 }
 
 const DEAL_TYPE: Record<string, string> = { HUD: "HUD", REO: "REO", AUCTION: "Auction", OFF_MARKET: "Off market" };
@@ -159,7 +166,7 @@ export function IncomingDeals() {
             type={f.kind==="money"||f.kind==="number"?"number":f.kind==="date"?"date":"text"}
             min={f.kind==="money"||f.kind==="number"?0:undefined} step={f.step||"1"}
             value={draft[f.key]??""}
-            onChange={e=>{const v=e.target.value;setDraft(d=>({...d,[f.key]:f.kind==="money"||f.kind==="number"?(v===""?undefined:Number(v)):v}));}}/>
+            onChange={e=>{const v=e.target.value;setDraft(d=>withEquity({...d,[f.key]:f.kind==="money"||f.kind==="number"?(v===""?undefined:Number(v)):v},f.key));}}/>
         </div>
       </div>)}</div>
     </section>)}
