@@ -27,8 +27,8 @@ const intake = z.object({
   confirmedWon: z.boolean().optional(),
 }).strict().refine(v => v.origin !== "tracked_bid" || v.confirmedWon === true, "Bid-origin projects require a confirmed win");
 
-export async function registerIncomingDeals(app: Express) {
-  let windowStart=Date.now(), requests=0;
+/** Creates the queue table and its later columns if they are missing. Safe to run any time. */
+async function ensureIncomingDealsTable() {
   await db.execute(sql`CREATE TABLE IF NOT EXISTS incoming_deals (
     id uuid PRIMARY KEY DEFAULT gen_random_uuid(), source text NOT NULL, source_project_id uuid NOT NULL,
     event_id uuid UNIQUE NOT NULL, payload jsonb NOT NULL, draft jsonb NOT NULL DEFAULT '{}',
@@ -36,6 +36,11 @@ export async function registerIncomingDeals(app: Express) {
     updated_at timestamptz NOT NULL DEFAULT now(), UNIQUE(source, source_project_id))`);
   // Which SSP HQ photos were already copied here (SSP HQ photo id -> this site's URL).
   await db.execute(sql`ALTER TABLE incoming_deals ADD COLUMN IF NOT EXISTS pulled_photos jsonb NOT NULL DEFAULT '{}'::jsonb`);
+}
+
+export async function registerIncomingDeals(app: Express) {
+  let windowStart=Date.now(), requests=0;
+  await ensureIncomingDealsTable();
   app.post("/api/integrations/ssp-dashboard/leads", async (req, res) => {
     if(Date.now()-windowStart>60000){windowStart=Date.now();requests=0;}
     if(++requests>120){res.set("Retry-After","60");return res.status(429).json({error:"Retry later"});}
@@ -64,8 +69,18 @@ export async function registerIncomingDeals(app: Express) {
   });
   app.get("/api/admin/incoming-deals", isAdmin, async (_req, res) => {
     res.set("Cache-Control","private, no-store");
-    try { res.json((await db.execute(sql`SELECT * FROM incoming_deals ORDER BY created_at DESC`)).rows); }
-    catch { res.status(500).json({error:"Unable to load queue"}); }
+    const load=async()=>(await db.execute(sql`SELECT * FROM incoming_deals ORDER BY created_at DESC`)).rows;
+    try { res.json(await load()); }
+    catch(first) {
+      // A deploy-time migration can drop the table or a column the app adds at startup. Re-create and retry once.
+      console.error("Incoming deals load failed; repairing table", first);
+      try { await ensureIncomingDealsTable(); res.json(await load()); }
+      catch(error) {
+        console.error("Incoming deals load failed after repair", error);
+        const code=(error as {code?:string})?.code;
+        res.status(500).json({error:`Unable to load the queue${code?` (database error ${code})`:""}. Check the deployment logs.`});
+      }
+    }
   });
   app.put("/api/admin/incoming-deals/:id", isAdmin, async (req,res) => {
     const parsed=insertPropertySchema.partial().safeParse(req.body);

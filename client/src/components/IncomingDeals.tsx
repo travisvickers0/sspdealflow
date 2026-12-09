@@ -10,8 +10,8 @@ import { Badge } from "@/components/ui/badge";
 
 async function request(url: string, method = "GET", data?: unknown) {
   const response = await fetch(url, {method, headers: {"Content-Type":"application/json"}, body:data === undefined ? undefined : JSON.stringify(data)});
-  const result = await response.json();
-  if (!response.ok) throw new Error(result.error || "Request failed");
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(response.status===401?"Your sign-in expired. Sign in again to see the queue.":response.status===403?"This account isn't an admin.":result.error || result.message || "Request failed");
   return result;
 }
 
@@ -202,7 +202,7 @@ export function IncomingDeals() {
     {!selected&&notice}
 
     {isLoading?<div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-[var(--text-tertiary)]"/></div>
-    :error?<p role="alert" className="text-sm text-[var(--accent-hex)]">Unable to load incoming deals.</p>
+    :error?<p role="alert" className="text-sm text-[var(--accent-hex)]">Unable to load incoming deals: {(error as Error).message}</p>
     :!shown.length?<div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-[var(--line)] py-14 text-center">
       <Inbox className="h-8 w-8 text-[var(--text-tertiary)]"/>
       <p className="text-sm text-[var(--text-secondary)]">{view==="pending"?"Nothing waiting for review.":"Nothing published from the queue yet."}</p>
