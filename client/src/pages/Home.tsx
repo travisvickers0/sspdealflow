@@ -13,11 +13,11 @@ import { formatCompactMoney, formatTapeDate, formatTapeMoney } from "@/lib/forma
 
 const deals = rawDeals as PlatformDeal[];
 
-const HERO_PHOTOS = [
-  { src: "/assets/home/renovated-blue-house.webp", alt: "A renovated SSP home with a navy exterior and yellow front door", label: "Residential renovation" },
-  { src: "/assets/development-townhouses.jpg", alt: "SSP townhome development in Sevier County, Tennessee", label: "Ground-up development" },
-  { src: "/assets/baskin-creek.jpg", alt: "Finished living room at Baskin Creek Townhomes", label: "Finished interiors" },
-] as const;
+// Fixed homepage hero (Travis's pick, Dec 2026).
+const HERO_PHOTO = {
+  src: "/assets/company-renovated-exterior.jpg",
+  alt: "A cream farmhouse-style home with a covered front porch at golden hour",
+} as const;
 
 // The worked example in "Inside a flip". Picked from the tape by id so its figures
 // always match the track record.
@@ -99,8 +99,7 @@ function PillLink({ href, children, variant }: { href: string; children: React.R
 /* ---------- sections ---------- */
 
 function Hero() {
-  const [index, setIndex] = useState(0);
-  const photo = HERO_PHOTOS[index];
+  const photo = HERO_PHOTO;
   const stats = [
     { value: String(LIFETIME_RECORD.exits), label: "Completed sales" },
     { value: formatCompactMoney(LIFETIME_RECORD.profitToSSP), label: "Profit to SSP" },
@@ -119,7 +118,7 @@ function Hero() {
 
   return (
     <section className="relative -mt-[84px] overflow-hidden bg-[#0a0a0a] text-white">
-      <img key={photo.src} src={photo.src} alt={photo.alt} className="absolute inset-0 h-full w-full object-cover object-[60%_center] motion-safe:animate-[fade-in_600ms_ease-out]" />
+      <img src={photo.src} alt={photo.alt} className="absolute inset-0 h-full w-full object-cover object-[60%_center] motion-safe:animate-[fade-in_600ms_ease-out]" />
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.9),rgba(0,0,0,0.55)_45%,rgba(0,0,0,0.1)_85%),linear-gradient(0deg,#0a0a0a,transparent_40%)] max-md:bg-[linear-gradient(0deg,#0a0a0a_8%,rgba(0,0,0,0.75)_50%,rgba(0,0,0,0.15)_92%)]" />
       <div className="absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent" />
       <div className={`${WRAP} relative pb-4 pt-[200px] max-md:pt-[300px]`}>
@@ -138,32 +137,7 @@ function Hero() {
           <PillLink href="/track-record" variant="ghost">Track Record →</PillLink>
         </div>
 
-        <div className="mt-16 flex items-center justify-between gap-6">
-          <div className="flex items-center gap-4 font-mono text-[11px] text-white/60 max-sm:hidden">
-            <span>{String(index + 1).padStart(2, "0")}</span>
-            <span className="relative h-px w-28 bg-white/25">
-              <span className="absolute inset-y-0 left-0 bg-[#e8432d] transition-all" style={{ width: `${((index + 1) / HERO_PHOTOS.length) * 100}%` }} />
-            </span>
-            <span>{String(HERO_PHOTOS.length).padStart(2, "0")}</span>
-            <span className="font-sans text-[13px] font-medium text-white">{photo.label}</span>
-          </div>
-          <div className="flex gap-2">
-            {HERO_PHOTOS.map((p, i) => (
-              <button
-                key={p.src}
-                type="button"
-                aria-label={`Show photo: ${p.label}`}
-                aria-pressed={i === index}
-                onClick={() => setIndex(i)}
-                className={`h-10 w-14 shrink-0 overflow-hidden sm:h-12 sm:w-[72px] rounded-[8px] border-2 transition-colors ${i === index ? "border-white" : "border-transparent opacity-70 hover:opacity-100"}`}
-              >
-                <img src={p.src} alt="" className="h-full w-full object-cover" />
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-9 grid grid-cols-4 border-y border-white/15 py-9 max-md:grid-cols-2 max-md:gap-y-8">
+        <div className="mt-20 grid grid-cols-4 border-y border-white/15 py-9 max-md:grid-cols-2 max-md:gap-y-8">
           {stats.map((s, i) => (
             <div key={s.label} className={`px-[clamp(0px,3vw,48px)] first:pl-0 ${i ? "md:border-l md:border-white/15" : ""} max-md:odd:pl-0 max-md:even:border-l max-md:even:border-white/15 max-md:even:pl-5`}>
               <div className="text-[clamp(36px,4vw,56px)] font-semibold leading-none tracking-[-0.05em]">{s.value}</div>
