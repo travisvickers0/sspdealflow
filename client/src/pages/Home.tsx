@@ -219,7 +219,7 @@ function Marketplace() {
                 <div className="p-6">
                   <div className="text-[18px] font-semibold tracking-[-0.03em]">{p.city}, {p.state}</div>
                   <div className="mt-1 text-[15px] text-[#0d0c0b]/65">
-                    {p.beds} beds · {p.baths} baths{p.squareFeet ? ` · ${p.squareFeet.toLocaleString("en-US")} sq ft` : ""}
+                    {p.beds} {p.beds === 1 ? "bed" : "beds"} · {p.baths} {p.baths === 1 ? "bath" : "baths"}{p.squareFeet ? ` · ${p.squareFeet.toLocaleString("en-US")} sq ft` : ""}
                   </div>
                   <div className="mt-6 flex items-end justify-between border-t border-black/10 pt-5">
                     <div>
