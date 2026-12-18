@@ -33,11 +33,14 @@ interface LayoutProps {
   transparentNav?: boolean;
   transparentNavDark?: boolean;
   creamShell?: boolean;
-  /** Floating dark pill nav that sits over a full-bleed dark hero (homepage). */
+  /** Kept for the homepage call site; every public page now uses the dark site look. */
   darkNav?: boolean;
+  /** Admin keeps the original cream workspace look. */
+  admin?: boolean;
 }
 
-export function Layout({ children, creamShell = true, darkNav = false }: LayoutProps) {
+export function Layout({ children, creamShell = true, admin = false }: LayoutProps) {
+  const darkNav = !admin;
   const [location] = useLocation();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const { user, isAuthenticated, isAdmin, isLoading } = useAuth();
@@ -102,7 +105,7 @@ export function Layout({ children, creamShell = true, darkNav = false }: LayoutP
   const isActive = (href: string) => location === href || (href !== "/" && location.startsWith(`${href}/`));
 
   return (
-    <div className={`flex min-h-screen flex-col overflow-x-hidden font-sans ${creamShell ? "bg-paper text-ink" : "bg-panel text-cream"}`}>
+    <div className={`flex min-h-screen flex-col overflow-x-hidden font-sans ${darkNav ? "site-dark bg-paper text-ink" : creamShell ? "bg-paper text-ink" : "bg-panel text-cream"}`}>
       <header className={darkNav ? "sticky top-0 z-50 h-[84px] px-3 pt-3 sm:px-5" : "sticky top-0 z-50 border-b border-ink-hairline bg-paper/92 backdrop-blur-[14px]"}>
         <div
           className={

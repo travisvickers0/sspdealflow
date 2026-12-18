@@ -27,7 +27,7 @@ export function PrimaryLink({ href, children, testId, accent = false }: { href: 
       href={href}
       data-testid={testId}
       className={`inline-flex min-h-12 items-center justify-center rounded-[var(--radius-button)] px-7 py-3.5 text-sm font-semibold text-white transition-colors ${
-        accent ? "bg-brand-accent hover:bg-brand-accent-hover" : "bg-ink hover:bg-brand-accent"
+        accent ? "bg-brand-accent hover:bg-brand-accent-hover" : "bg-white !text-[#0a0a0a] hover:bg-brand-accent hover:!text-white"
       }`}
     >
       {children}
@@ -43,7 +43,7 @@ export function SecondaryLink({ href, children, testId, dark = false }: { href: 
       className={`inline-flex min-h-12 items-center justify-center rounded-[var(--radius-button)] border px-6 py-3.5 text-sm font-medium transition-colors ${
         dark
           ? "border-hairline-dark text-muted-dark hover:border-dim-dark hover:text-cream"
-          : "border-ink-hairline bg-white text-ink-body hover:border-ink hover:text-ink"
+          : "border-ink-hairline bg-transparent text-ink-body hover:border-ink hover:text-ink"
       }`}
     >
       {children}
@@ -59,7 +59,7 @@ export function HairlineLink({ href, children, testId, dark = false }: { href: s
       className={`inline-flex min-h-11 items-center justify-center rounded-[var(--radius-pill)] border px-5 py-2.5 text-[13px] font-semibold transition-colors ${
         dark
           ? "border-hairline-dark text-muted-dark hover:border-cream hover:text-cream"
-          : "border-ink-hairline text-ink hover:bg-ink hover:text-white"
+          : "border-ink-hairline text-ink hover:bg-white hover:text-[#0a0a0a]"
       }`}
     >
       {children}
