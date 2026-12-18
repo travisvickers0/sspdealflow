@@ -188,17 +188,17 @@ function Marketplace() {
   if (!listings.length) return null;
 
   return (
-    <section className="bg-[#f4f4f4] py-24 text-[#0d0c0b]">
+    <section className="bg-[#131314] py-24 text-white">
       <div className={WRAP}>
-        <Eyebrow>Marketplace</Eyebrow>
+        <Eyebrow dark>Marketplace</Eyebrow>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <h2 className={H2}>Inside the marketplace.</h2>
-            <p className="mt-5 max-w-[600px] text-[16px] leading-[1.6] text-[#0d0c0b]/70">
+            <p className="mt-5 max-w-[600px] text-[16px] leading-[1.6] text-white/70">
               Current SSP deals. Verified investors can open each one for the budget, comparable sales and timeline.
             </p>
           </div>
-          <PillLink href="/properties" variant="dark">Explore marketplace ↗</PillLink>
+          <PillLink href="/properties" variant="light">Explore marketplace ↗</PillLink>
         </div>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {listings.map((p) => {
@@ -208,9 +208,9 @@ function Marketplace() {
                 key={p.id}
                 type="button"
                 onClick={() => setLocation(isAuthenticated ? `/properties/${p.slug || p.id}` : "/qualify")}
-                className="group overflow-hidden rounded-[18px] border border-black/10 bg-white text-left transition-shadow hover:shadow-[0_14px_40px_rgba(0,0,0,0.08)]"
+                className="group overflow-hidden rounded-[18px] border border-white/10 bg-[#1b1b1d] text-left transition-shadow hover:shadow-none"
               >
-                <div className="relative aspect-[1.6] overflow-hidden bg-[#e9e9e9]">
+                <div className="relative aspect-[1.6] overflow-hidden bg-[#222224]">
                   <img src={p.mainPhotoUrl || p.galleryPhotoUrls?.[0] || ""} alt={p.address} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
                   <span className="absolute left-4 top-4 rounded-full bg-[#0d0c0b]/85 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white">
                     {open ? "Open" : "Funded"}
@@ -218,12 +218,12 @@ function Marketplace() {
                 </div>
                 <div className="p-6">
                   <div className="text-[18px] font-semibold tracking-[-0.03em]">{p.city}, {p.state}</div>
-                  <div className="mt-1 text-[15px] text-[#0d0c0b]/65">
+                  <div className="mt-1 text-[15px] text-white/65">
                     {p.beds} {p.beds === 1 ? "bed" : "beds"} · {p.baths} {p.baths === 1 ? "bath" : "baths"}{p.squareFeet ? ` · ${p.squareFeet.toLocaleString("en-US")} sq ft` : ""}
                   </div>
-                  <div className="mt-6 flex items-end justify-between border-t border-black/10 pt-5">
+                  <div className="mt-6 flex items-end justify-between border-t border-white/10 pt-5">
                     <div>
-                      <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#0d0c0b]/60">Purchase</div>
+                      <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/60">Purchase</div>
                       <div className="mt-1 text-[24px] font-semibold tracking-[-0.04em]">{formatTapeMoney(p.purchasePrice)}</div>
                     </div>
                     <span className="text-[#e8432d]">↗</span>
@@ -256,21 +256,21 @@ function ProfitableExits() {
   const selected = deals.find((d) => d.id === selectedId) ?? profitable[0];
 
   return (
-    <section className="bg-[#f4f4f4] pb-20 pt-8 text-[#0d0c0b]">
-      <div className={`${WRAP} border-t border-black/10 pt-20`}>
-        <Eyebrow>Closed sales · {PLATFORM_AS_OF}</Eyebrow>
+    <section className="bg-[#131314] pb-20 pt-8 text-white">
+      <div className={`${WRAP} border-t border-white/10 pt-20`}>
+        <Eyebrow dark>Closed sales · {PLATFORM_AS_OF}</Eyebrow>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <h2 className={H2}>Profitable exits.</h2>
-            <p className="mt-5 max-w-[640px] text-[16px] leading-[1.6] text-[#0d0c0b]/70">
+            <p className="mt-5 max-w-[640px] text-[16px] leading-[1.6] text-white/70">
               {profitable.length} of the {PLATFORM.exits} deals we’ve closed since September 2025 made money. The full record of {LIFETIME_RECORD.exits} sales since 2015 includes every loss.
             </p>
           </div>
-          <PillLink href="/track-record" variant="dark">View full track record ↗</PillLink>
+          <PillLink href="/track-record" variant="light">View full track record ↗</PillLink>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-[1.25fr_1fr]">
-          <div className="min-w-0 rounded-[22px] border border-black/10 bg-white p-6 shadow-[0_12px_44px_rgba(0,0,0,0.03)]">
+          <div className="min-w-0 rounded-[22px] border border-white/10 bg-[#1b1b1d] p-6 shadow-none">
             <input
               value={query}
               onChange={(e) => {
@@ -279,7 +279,7 @@ function ProfitableExits() {
               }}
               placeholder="City, state or address"
               aria-label="Search profitable sales"
-              className="mb-2 w-full rounded-[10px] border border-black/15 bg-[#fafafa] px-4 py-3 text-sm outline-none focus:border-[#e8432d]"
+              className="mb-2 w-full rounded-[10px] border border-white/15 bg-[#0a0a0a] placeholder:text-white/40 px-4 py-3 text-sm outline-none focus:border-[#e8432d]"
             />
             {shown.map((d) => (
               <button
@@ -287,32 +287,32 @@ function ProfitableExits() {
                 type="button"
                 onClick={() => setSelectedId(d.id)}
                 aria-pressed={d.id === selected.id}
-                className={`flex w-full items-center gap-4 rounded-[10px] px-3 py-3.5 text-left transition-colors ${d.id === selected.id ? "bg-[#fff1ee] shadow-[inset_3px_0_#e8432d]" : "hover:bg-[#f7f7f7]"}`}
+                className={`flex w-full items-center gap-4 rounded-[10px] px-3 py-3.5 text-left transition-colors ${d.id === selected.id ? "bg-[#e8432d]/15 shadow-[inset_3px_0_#e8432d]" : "hover:bg-white/5"}`}
               >
-                <span className={`grid size-11 shrink-0 place-items-center rounded-[10px] border font-mono text-sm ${d.id === selected.id ? "border-[#0d0c0b] bg-[#0d0c0b] text-white" : "border-black/15"}`}>{d.st}</span>
+                <span className={`grid size-11 shrink-0 place-items-center rounded-[10px] border font-mono text-sm ${d.id === selected.id ? "border-[#e8432d] bg-[#e8432d] text-white" : "border-white/15"}`}>{d.st}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold">{d.city}</span>
-                  <span className="block truncate font-mono text-[11px] uppercase tracking-[0.12em] text-[#0d0c0b]/60">{d.address}</span>
+                  <span className="block truncate font-mono text-[11px] uppercase tracking-[0.12em] text-white/60">{d.address}</span>
                 </span>
                 <span className="text-right">
                   <span className="block font-semibold">{formatTapeMoney(d.net)}</span>
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#0d0c0b]/60">Net profit</span>
+                  <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-white/60">Net profit</span>
                 </span>
               </button>
             ))}
-            {!shown.length ? <p className="px-3 py-6 text-sm text-[#0d0c0b]/60">No profitable sales match that search.</p> : null}
+            {!shown.length ? <p className="px-3 py-6 text-sm text-white/60">No profitable sales match that search.</p> : null}
             <div className="mt-4 flex items-center justify-between">
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0d0c0b]/60">
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">
                 {filtered.length ? `${page * perPage + 1}–${Math.min(filtered.length, (page + 1) * perPage)} of ${filtered.length}` : "0 of 0"}
               </span>
               <div className="flex gap-2">
-                <button type="button" aria-label="Previous" disabled={page === 0} onClick={() => setPage((p) => p - 1)} className="grid size-10 place-items-center rounded-[10px] border border-black/15 disabled:opacity-30">←</button>
-                <button type="button" aria-label="Next" disabled={page >= pages - 1} onClick={() => setPage((p) => p + 1)} className="grid size-10 place-items-center rounded-[10px] border border-black/15 disabled:opacity-30">→</button>
+                <button type="button" aria-label="Previous" disabled={page === 0} onClick={() => setPage((p) => p - 1)} className="grid size-10 place-items-center rounded-[10px] border border-white/15 disabled:opacity-30">←</button>
+                <button type="button" aria-label="Next" disabled={page >= pages - 1} onClick={() => setPage((p) => p + 1)} className="grid size-10 place-items-center rounded-[10px] border border-white/15 disabled:opacity-30">→</button>
               </div>
             </div>
           </div>
 
-          <div className="min-w-0 rounded-[22px] bg-[#0a0a0a] p-6 text-white sm:p-8">
+          <div className="min-w-0 rounded-[22px] border border-white/10 bg-[#0a0a0a] p-6 text-white sm:p-8">
             <div className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-white/70">
               <span className="size-[7px] rounded-full bg-[#e8432d]" />
               Sold · {formatTapeDate(selected.sold)}
@@ -337,7 +337,7 @@ function ProfitableExits() {
             <div className="mt-1 text-[clamp(38px,3.6vw,52px)] font-semibold tracking-[-0.05em]">{formatTapeMoney(selected.net)}</div>
           </div>
         </div>
-        <p className="mt-5 text-[13px] text-[#0d0c0b]/60">
+        <p className="mt-5 text-[13px] text-white/60">
           These sales are a subset of SSP’s lifetime record. Project profit differs from investor returns. Past results do not guarantee future performance.
         </p>
       </div>
@@ -355,19 +355,19 @@ function InsideAFlip() {
   const max = Math.ceil((deal.sale * 1.12) / 5000) * 5000;
 
   return (
-    <section className="bg-[#f4f4f4] pb-28 pt-8 text-[#0d0c0b]">
-      <div className={`${WRAP} grid gap-12 border-t border-black/10 pt-20 lg:grid-cols-[1fr_1fr] lg:gap-[7%]`}>
+    <section className="bg-[#131314] pb-28 pt-8 text-white">
+      <div className={`${WRAP} grid gap-12 border-t border-white/10 pt-20 lg:grid-cols-[1fr_1fr] lg:gap-[7%]`}>
         <div>
-          <Eyebrow>Inside a flip · {deal.city}, {deal.st}</Eyebrow>
+          <Eyebrow dark>Inside a flip · {deal.city}, {deal.st}</Eyebrow>
           <h2 className={H2}>
             {deal.days} days from
             <br />
             <Accent>purchase to sale.</Accent>
           </h2>
-          <p className="mt-6 max-w-[520px] text-[16px] leading-[1.6] text-[#0d0c0b]/70">
+          <p className="mt-6 max-w-[520px] text-[16px] leading-[1.6] text-white/70">
             Here’s how the numbers worked at {deal.address}. Change the resale price to see where this project would have broken even.
           </p>
-          <ol className="mt-9 border-l border-black/15 pl-7">
+          <ol className="mt-9 border-l border-white/15 pl-7">
             {[
               [`${formatTapeDate(deal.bought)} · Acquisition`, `Purchased for ${formatTapeMoney(deal.buy)}`, `SSP bought the ${deal.source} using ${deal.capital.toLowerCase().replace("lender-financed", "lender financing")}.`],
               ["Ownership & sale costs", `${formatTapeMoney(extra)} beyond the purchase price`, `Recorded costs brought the break-even price to ${formatTapeMoney(deal.allIn)}.`],
@@ -375,31 +375,31 @@ function InsideAFlip() {
             ].map(([meta, title, body]) => (
               <li key={meta} className="relative mb-8 list-none last:mb-0">
                 <span className="absolute -left-[33px] top-1 size-[9px] rounded-full bg-[#e8432d]" />
-                <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0d0c0b]/70">{meta}</div>
+                <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/70">{meta}</div>
                 <div className="mt-1.5 text-[19px] font-semibold tracking-[-0.03em]">{title}</div>
-                <p className="mt-1 text-[15px] text-[#0d0c0b]/70">{body}</p>
+                <p className="mt-1 text-[15px] text-white/70">{body}</p>
               </li>
             ))}
           </ol>
-          <Link href="/track-record" className="mt-8 inline-block border-b border-[#0d0c0b] text-sm font-semibold hover:border-[#e8432d] hover:text-[#d63621]">
+          <Link href="/track-record" className="mt-8 inline-block border-b border-white text-sm font-semibold hover:border-[#e8432d] hover:text-[#d63621]">
             See it on the track record ↗
           </Link>
         </div>
 
-        <div className="self-start rounded-[22px] bg-white p-[clamp(24px,3vw,44px)] shadow-[0_12px_44px_rgba(0,0,0,0.04)]">
-          <div className="flex justify-between font-mono text-[11px] uppercase tracking-[0.16em] text-[#0d0c0b]/70">
+        <div className="self-start rounded-[22px] bg-[#1b1b1d] p-[clamp(24px,3vw,44px)] shadow-none">
+          <div className="flex justify-between font-mono text-[11px] uppercase tracking-[0.16em] text-white/70">
             <span>{deal.city}, {deal.st} · {deal.source}</span>
             <button type="button" onClick={() => setPrice(deal.sale)} className="normal-case tracking-normal underline">Reset</button>
           </div>
           <h3 className="mt-3 text-[clamp(24px,2.2vw,30px)] font-semibold tracking-[-0.04em]">{deal.address}</h3>
-          <p className="text-sm text-[#0d0c0b]/65">Sold {formatTapeDate(deal.sold)}</p>
+          <p className="text-sm text-white/65">Sold {formatTapeDate(deal.sold)}</p>
           <dl className="mt-6">
             {[
               ["Purchase price", formatTapeMoney(deal.buy)],
               ["Additional costs", formatTapeMoney(extra)],
               ["Total cost", formatTapeMoney(deal.allIn)],
             ].map(([k, v]) => (
-              <div key={k} className="flex justify-between border-b border-black/10 py-3.5">
+              <div key={k} className="flex justify-between border-b border-white/10 py-3.5">
                 <dt>{k}</dt>
                 <dd className="m-0 font-semibold">{v}</dd>
               </div>
@@ -419,15 +419,15 @@ function InsideAFlip() {
             onChange={(e) => setPrice(Number(e.target.value))}
             className="mt-4 w-full accent-[#e8432d]"
           />
-          <div className="mt-1 flex justify-between font-mono text-[11px] text-[#0d0c0b]/60">
+          <div className="mt-1 flex justify-between font-mono text-[11px] text-white/60">
             <span>{formatTapeMoney(min)}</span>
             <span>{formatTapeMoney(max)}</span>
           </div>
           <div className="mt-8 flex items-end justify-between gap-4">
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0d0c0b]/70">Net project {net < 0 ? "loss" : "profit"}</span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/70">Net project {net < 0 ? "loss" : "profit"}</span>
             <span className={`text-[clamp(34px,3.4vw,46px)] font-semibold tracking-[-0.05em] ${net < 0 ? "text-[#d63621]" : ""}`}>{formatTapeMoney(net)}</span>
           </div>
-          <p className="mt-4 text-[13px] leading-[1.6] text-[#0d0c0b]/65">
+          <p className="mt-4 text-[13px] leading-[1.6] text-white/65">
             Move the slider to change the sale price while keeping costs fixed. This shows the project result before any investor split.
           </p>
         </div>

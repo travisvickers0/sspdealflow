@@ -218,6 +218,9 @@ export default function SignIn() {
 
       <div className="bg-[#0a0a0a] flex flex-col justify-center px-6 sm:px-12 lg:px-16 py-12 overflow-y-auto min-h-screen">
         <div className="w-full max-w-[460px] mx-auto">
+          <Link href="/" aria-label="SSP home" className="mb-10 inline-block lg:hidden">
+            <img src="/brand/ssp-logo-dark.svg" alt="SSP" className="block h-[30px] w-auto" />
+          </Link>
           <div className="flex gap-0 bg-[rgba(245,243,239,0.06)] rounded-full p-1 mb-8 w-fit">
             <Link
               href="/signup"
