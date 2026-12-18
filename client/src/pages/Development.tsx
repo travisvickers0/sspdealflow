@@ -21,7 +21,7 @@ export default function Development() {
         <div className="ssp-container">
           <div className="grid gap-[22px] md:grid-cols-2">
             {PROJECTS.map((project) => (
-              <article key={project.name} className="overflow-hidden rounded-[var(--radius-card)] border border-ink-cardline bg-white shadow-[var(--shadow-card)]">
+              <article key={project.name} className="overflow-hidden rounded-[var(--radius-card)] border border-ink-cardline bg-panel shadow-[var(--shadow-card)]">
                 <img src={project.image} alt={`${project.name} development`} loading="lazy" decoding="async" className={`aspect-video w-full object-cover ${project.name === "The Hollies" ? "object-[center_65%]" : "object-center"}`} />
                 <div className="p-6">
                   <div className="mb-2 flex items-center justify-between gap-4">

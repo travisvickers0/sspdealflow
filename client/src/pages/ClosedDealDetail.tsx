@@ -88,7 +88,7 @@ export default function ClosedDealDetail() {
   if (isLoading) {
     return (
       <Layout>
-        <div className="flex items-center justify-center min-h-[60vh] bg-[#f7f4ef]">
+        <div className="flex items-center justify-center min-h-[60vh] bg-[#0a0a0a]">
           <Loader2 className="h-8 w-8 animate-spin text-[#e8432d]" />
         </div>
       </Layout>
@@ -98,15 +98,15 @@ export default function ClosedDealDetail() {
   if (!deal) {
     return (
       <Layout>
-        <div className="min-h-[60vh] bg-[#f7f4ef] flex flex-col items-center justify-center px-6 text-center">
-          <h1 className="text-[30px] font-bold tracking-[-0.02em] text-[#0d0c0b] mb-3">Closed deal not found</h1>
-          <p className="text-[14px] text-[rgba(13,12,11,0.45)] mb-6 max-w-[420px]">
+        <div className="min-h-[60vh] bg-[#0a0a0a] flex flex-col items-center justify-center px-6 text-center">
+          <h1 className="text-[30px] font-bold tracking-[-0.02em] text-[#f5f3ef] mb-3">Closed deal not found</h1>
+          <p className="text-[14px] text-[rgba(245,243,239,0.45)] mb-6 max-w-[420px]">
             This case study may have been removed or the link is incorrect.
           </p>
           <button
             type="button"
             onClick={() => setLocation("/track-record")}
-            className="bg-[#0d0c0b] text-white font-semibold text-[14px] px-5 py-3 rounded-[12px] hover:bg-[#e8432d] transition-colors"
+            className="bg-[#e8432d] text-white font-semibold text-[14px] px-5 py-3 rounded-[12px] hover:brightness-110 transition-colors"
           >
             Back to Track Record
           </button>
@@ -167,7 +167,7 @@ export default function ClosedDealDetail() {
 
   return (
     <Layout transparentNav>
-      <div className="bg-[#f7f4ef]">
+      <div className="bg-[#0a0a0a]">
         <div className="relative overflow-hidden min-h-[400px] lg:min-h-[480px] flex items-end">
           {deal.mainPhotoUrl ? (
             <img
@@ -268,18 +268,18 @@ export default function ClosedDealDetail() {
           </div>
         </div>
 
-        <div className="bg-[#f7f4ef]">
+        <div className="bg-[#0a0a0a]">
           <div className="max-w-[1200px] mx-auto px-6 sm:px-10 lg:px-14 py-10 grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-6">
             <div className="flex flex-col gap-4">
-              <div className="bg-white border border-[rgba(13,12,11,0.06)] rounded-[16px] p-6 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+              <div className="bg-[#141415] border border-[rgba(255,255,255,0.09)] rounded-[16px] p-6 shadow-none">
                 <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-[#e8432d] mb-5">Deal Timeline</p>
                 <div className="flex flex-col gap-0">
                   {timelineItems.map((item, index, arr) => (
                     <div key={item.event} className="flex gap-4 relative">
                       {index < arr.length - 1 ? (
-                        <div className="absolute left-[9px] top-5 bottom-[-8px] w-px bg-[rgba(13,12,11,0.1)]" />
+                        <div className="absolute left-[9px] top-5 bottom-[-8px] w-px bg-[rgba(245,243,239,0.1)]" />
                       ) : null}
-                      <div className="w-5 h-5 rounded-full bg-[#0d0c0b] flex-shrink-0 flex items-center justify-center mt-0.5">
+                      <div className="w-5 h-5 rounded-full bg-[#e8432d] flex-shrink-0 flex items-center justify-center mt-0.5">
                         <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
                           <path
                             d="M1.5 4l2 2 3-3"
@@ -291,9 +291,9 @@ export default function ClosedDealDetail() {
                         </svg>
                       </div>
                       <div className="pb-5">
-                        <div className="text-[11px] text-[rgba(13,12,11,0.4)] mb-1">{item.date}</div>
-                        <div className="text-[13px] font-semibold text-[#0d0c0b] mb-1">{item.event}</div>
-                        <div className="text-[12px] text-[rgba(13,12,11,0.45)]">{item.detail}</div>
+                        <div className="text-[11px] text-[rgba(245,243,239,0.4)] mb-1">{item.date}</div>
+                        <div className="text-[13px] font-semibold text-[#f5f3ef] mb-1">{item.event}</div>
+                        <div className="text-[12px] text-[rgba(245,243,239,0.45)]">{item.detail}</div>
                       </div>
                     </div>
                   ))}
@@ -301,7 +301,7 @@ export default function ClosedDealDetail() {
               </div>
 
               {costLineItems.length > 0 ? (
-                <div className="bg-white border border-[rgba(13,12,11,0.06)] rounded-[16px] p-6 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+                <div className="bg-[#141415] border border-[rgba(255,255,255,0.09)] rounded-[16px] p-6 shadow-none">
                   <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-[#e8432d] mb-5">Cost Breakdown</p>
                   {["Renovation", "Holding", "Acquisition", "Sales"].map((category) => {
                     const items = costLineItems.filter((item) => item.category === category);
@@ -312,18 +312,18 @@ export default function ClosedDealDetail() {
                     return (
                       <div key={category} className="mb-5 last:mb-0">
                         <div className="flex justify-between items-center mb-2">
-                          <span className="text-[10px] font-bold tracking-[0.1em] uppercase text-[rgba(13,12,11,0.4)]">{category}</span>
-                          <span className="font-mono text-[13px] font-medium text-[#0d0c0b]">{fmtMoney(total)}</span>
+                          <span className="text-[10px] font-bold tracking-[0.1em] uppercase text-[rgba(245,243,239,0.4)]">{category}</span>
+                          <span className="font-mono text-[13px] font-medium text-[#f5f3ef]">{fmtMoney(total)}</span>
                         </div>
                         {items.map((item: any, index: number) => (
                           <div
                             key={`${category}-${index}`}
-                            className="flex justify-between py-1.5 border-b border-[rgba(13,12,11,0.05)] last:border-0 text-[12px]"
+                            className="flex justify-between py-1.5 border-b border-[rgba(245,243,239,0.05)] last:border-0 text-[12px]"
                           >
                             <div>
-                              <div className="text-[rgba(13,12,11,0.65)] font-medium">{generalizeVendor(item.category, index)}</div>
+                              <div className="text-[rgba(245,243,239,0.65)] font-medium">{generalizeVendor(item.category, index)}</div>
                             </div>
-                            <span className="font-mono font-medium text-[#0d0c0b] flex-shrink-0 ml-4">{fmtMoney(item.amount ?? 0)}</span>
+                            <span className="font-mono font-medium text-[#f5f3ef] flex-shrink-0 ml-4">{fmtMoney(item.amount ?? 0)}</span>
                           </div>
                         ))}
                       </div>
@@ -335,28 +335,28 @@ export default function ClosedDealDetail() {
             </div>
 
             <div className="flex flex-col gap-4">
-              <div className="bg-white border border-[rgba(13,12,11,0.06)] rounded-[16px] p-5 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
-                <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-[rgba(13,12,11,0.35)] mb-4">Deal Summary</p>
+              <div className="bg-[#141415] border border-[rgba(255,255,255,0.09)] rounded-[16px] p-5 shadow-none">
+                <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-[rgba(245,243,239,0.35)] mb-4">Deal Summary</p>
                 {summaryRows.map((row) => (
                   <div
                     key={row.label}
-                    className="flex justify-between items-center py-2 border-b border-[rgba(13,12,11,0.06)] last:border-0 last:font-bold text-[13px]"
+                    className="flex justify-between items-center py-2 border-b border-[rgba(255,255,255,0.09)] last:border-0 last:font-bold text-[13px]"
                   >
-                    <span className="text-[rgba(13,12,11,0.55)]">{row.label}</span>
-                    <span className={`font-mono font-medium ${row.green ? "text-[#16a34a]" : "text-[#0d0c0b]"}`}>{row.value}</span>
+                    <span className="text-[rgba(245,243,239,0.55)]">{row.label}</span>
+                    <span className={`font-mono font-medium ${row.green ? "text-[#4ade80]" : "text-[#f5f3ef]"}`}>{row.value}</span>
                   </div>
                 ))}
               </div>
 
-              <div className="bg-white border border-[rgba(13,12,11,0.06)] rounded-[16px] p-5 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
-                <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-[rgba(13,12,11,0.35)] mb-4">Timeline</p>
+              <div className="bg-[#141415] border border-[rgba(255,255,255,0.09)] rounded-[16px] p-5 shadow-none">
+                <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-[rgba(245,243,239,0.35)] mb-4">Timeline</p>
                 {sidebarTimelineRows.map((row) => (
                   <div
                     key={row.label}
-                    className="flex justify-between items-center py-2 border-b border-[rgba(13,12,11,0.06)] last:border-0 text-[13px]"
+                    className="flex justify-between items-center py-2 border-b border-[rgba(255,255,255,0.09)] last:border-0 text-[13px]"
                   >
-                    <span className="text-[rgba(13,12,11,0.55)]">{row.label}</span>
-                    <span className={`font-mono font-medium ${row.accent ? "text-[#e8432d]" : "text-[#0d0c0b]"}`}>{row.value}</span>
+                    <span className="text-[rgba(245,243,239,0.55)]">{row.label}</span>
+                    <span className={`font-mono font-medium ${row.accent ? "text-[#e8432d]" : "text-[#f5f3ef]"}`}>{row.value}</span>
                   </div>
                 ))}
               </div>

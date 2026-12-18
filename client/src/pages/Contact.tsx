@@ -23,7 +23,7 @@ export default function Contact() {
               <div key={audience.title} className="bg-paper p-7">
                 <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-caption">{audience.title}</h2>
                 <p className="mb-[18px] text-[15px] leading-[1.75] text-ink-body">{audience.body}</p>
-                <Link href={audience.href} onClick={() => trackEvent("contact_path_selected", { audience: audience.title.toLowerCase(), destination: audience.href })} data-testid={`button-contact-${audience.title.toLowerCase().replaceAll(/[^a-z]+/g, "-")}`} className={`inline-flex min-h-11 items-center rounded-[var(--radius-button)] px-[22px] text-[13px] font-semibold ${audience.primary ? "bg-ink text-white" : "border border-ink-hairline text-ink"}`}>{audience.cta}</Link>
+                <Link href={audience.href} onClick={() => trackEvent("contact_path_selected", { audience: audience.title.toLowerCase(), destination: audience.href })} data-testid={`button-contact-${audience.title.toLowerCase().replaceAll(/[^a-z]+/g, "-")}`} className={`inline-flex min-h-11 items-center rounded-[var(--radius-button)] px-[22px] text-[13px] font-semibold ${audience.primary ? "bg-brand-accent text-white hover:brightness-110" : "border border-ink-hairline text-ink"}`}>{audience.cta}</Link>
               </div>
             ))}
           </div>

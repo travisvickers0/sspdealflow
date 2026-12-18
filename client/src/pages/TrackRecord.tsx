@@ -39,7 +39,7 @@ function ChartTooltip({ index }: { index: number }) {
   return (
     <span
       role="tooltip"
-      className={`absolute bottom-[calc(100%+8px)] z-10 whitespace-nowrap rounded-lg bg-ink px-3 py-2.5 text-left font-mono text-[11px] leading-[1.6] text-cream ${tipPosition(index)}`}
+      className={`absolute bottom-[calc(100%+8px)] z-10 whitespace-nowrap rounded-lg border border-ink-hairline bg-panel-cell px-3 py-2.5 text-left font-mono text-[11px] leading-[1.6] text-ink ${tipPosition(index)}`}
     >
       <span className="block font-medium text-brand-accent">
         {record.year === 2026 ? "2026 · year to date" : record.year}
@@ -84,7 +84,7 @@ function DealsChart({
   setActiveTip: (key: string | null) => void;
 }) {
   return (
-    <div className="min-w-0 rounded-[var(--radius-card)] border border-ink-cardline bg-white p-6 shadow-[var(--shadow-card)]">
+    <div className="min-w-0 rounded-[var(--radius-card)] border border-ink-cardline bg-panel p-6 shadow-[var(--shadow-card)]">
       <div className="mb-[22px] flex flex-wrap items-baseline justify-between gap-4">
         <h2 className="text-[15px] font-bold">Deals sold by year</h2>
         <div className="flex gap-3.5 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-caption">
@@ -160,7 +160,7 @@ function ProfitChart({
   setActiveTip: (key: string | null) => void;
 }) {
   return (
-    <div className="min-w-0 rounded-[var(--radius-card)] border border-ink-cardline bg-white p-6 shadow-[var(--shadow-card)]">
+    <div className="min-w-0 rounded-[var(--radius-card)] border border-ink-cardline bg-panel p-6 shadow-[var(--shadow-card)]">
       <div className="mb-[22px] flex flex-wrap items-baseline justify-between gap-4">
         <h2 className="text-[15px] font-bold">Profit to SSP by year</h2>
         <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-caption">
@@ -354,7 +354,7 @@ export default function TrackRecord() {
                 className={`rounded-[var(--radius-card)] px-6 py-[26px] ${
                   stat.accent
                     ? "bg-brand-accent text-white"
-                    : "border border-ink-cardline bg-white shadow-[var(--shadow-card)]"
+                    : "border border-ink-cardline bg-panel shadow-[var(--shadow-card)]"
                 }`}
               >
                 <div className="font-mono text-[clamp(38px,3.4vw,48px)] font-medium leading-none tracking-[-0.02em]">
@@ -408,7 +408,7 @@ export default function TrackRecord() {
                     ["Profit", era.profit],
                     ["Lost money", era.lost],
                   ].map(([label, value]) => (
-                    <div key={label} className="bg-white px-3 py-2.5">
+                    <div key={label} className="bg-panel px-3 py-2.5">
                       <div className="mb-1.5 font-mono text-sm font-medium leading-none">
                         {value}
                       </div>
@@ -423,7 +423,7 @@ export default function TrackRecord() {
             ))}
           </div>
 
-          <div className="mt-3 overflow-x-auto rounded-[var(--radius-card)] border border-ink-hairline bg-white">
+          <div className="mt-3 overflow-x-auto rounded-[var(--radius-card)] border border-ink-hairline bg-panel">
             <div className="min-w-[1040px] tabular-nums">
               <div
                 className={`grid ${TABLE_COLUMNS} gap-3 border-b border-ink-hairline bg-band px-5 py-3.5`}
@@ -481,7 +481,7 @@ export default function TrackRecord() {
                 type="button"
                 data-testid="button-download-csv"
                 onClick={downloadCsv}
-                className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-button)] bg-ink px-7 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-px hover:bg-brand-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+                className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-button)] bg-brand-accent px-7 py-3.5 text-sm font-semibold text-white hover:bg-brand-accent-hover transition hover:-translate-y-px hover:bg-brand-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
               >
                 {TRACK_RECORD_COPY.csvButton} <span aria-hidden="true">→</span>
               </button>
@@ -519,7 +519,7 @@ export default function TrackRecord() {
                 value={sort}
                 onChange={(event) => setSort(event.target.value as PlatformSort)}
                 data-testid="select-sort"
-                className="min-h-11 cursor-pointer rounded-[var(--radius-pill)] border border-ink-hairline bg-white px-3.5 text-xs font-semibold text-ink outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+                className="min-h-11 cursor-pointer rounded-[var(--radius-pill)] border border-ink-hairline bg-panel px-3.5 text-xs font-semibold text-ink outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
               >
                 {PLATFORM_SORT_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -538,7 +538,7 @@ export default function TrackRecord() {
                 <article
                   key={deal.id}
                   data-testid={`card-deal-${deal.id}`}
-                  className="flex min-w-0 flex-col gap-4 rounded-[var(--radius-card)] border border-ink-cardline bg-white p-5 shadow-[var(--shadow-card)] transition hover:-translate-y-[3px] hover:border-ink/12 hover:shadow-[var(--shadow-card-hover)]"
+                  className="flex min-w-0 flex-col gap-4 rounded-[var(--radius-card)] border border-ink-cardline bg-panel p-5 shadow-[var(--shadow-card)] transition hover:-translate-y-[3px] hover:border-ink/12 hover:shadow-[var(--shadow-card-hover)]"
                 >
                   <div className="flex items-start justify-between gap-2.5">
                     <div className="min-w-0">
@@ -548,7 +548,7 @@ export default function TrackRecord() {
                       </p>
                     </div>
                     {deal.wholesale ? (
-                      <span className="shrink-0 rounded-[var(--radius-status)] bg-ink px-2 py-1 text-center text-[8px] font-bold uppercase leading-[1.3] tracking-[0.07em] text-white">
+                      <span className="shrink-0 rounded-[var(--radius-status)] bg-white/15 px-2 py-1 text-center text-[8px] font-bold uppercase leading-[1.3] tracking-[0.07em] text-white">
                         Wholesale /<br />
                         Assignment
                       </span>
