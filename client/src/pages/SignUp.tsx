@@ -80,17 +80,9 @@ export default function SignUp() {
         <div className="relative z-[2] flex flex-col justify-between h-full">
           <a
             href="/"
-            className="flex items-center gap-0.5 no-underline"
+            className="flex items-center no-underline"
           >
-            <span className="text-[22px] font-bold text-[#e8432d] leading-none tracking-[-0.02em]">
-              [
-            </span>
-            <span className="text-[14px] font-bold text-[#f0ebe3] leading-none tracking-[0.05em] px-0.5">
-              SSP DEAL FLOW
-            </span>
-            <span className="text-[22px] font-bold text-[#e8432d] leading-none tracking-[-0.02em]">
-              ]
-            </span>
+            <img src="/brand/ssp-logo-dark.svg" alt="SSP" width={68} height={30} className="block h-[30px] w-auto" />
           </a>
 
           <div className="flex flex-col py-8">

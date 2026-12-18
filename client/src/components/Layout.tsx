@@ -15,12 +15,16 @@ const NAV_ITEMS = [
 ] as const;
 
 function Wordmark({ footer = false, light = false }: { footer?: boolean; light?: boolean }) {
+  // Dot-matrix SSP logo. Cream dots on dark grounds (footer, dark nav), ink dots on cream.
+  const onDark = footer || light;
   return (
-    <span className={`inline-flex items-baseline font-wordmark leading-none tracking-[0.08em] ${footer ? "text-[17px]" : "text-[22px]"}`}>
-      <span className="text-brand-accent">[</span>
-      <span className={`px-0.5 ${footer || light ? "text-cream" : "text-ink"}`}>{footer ? "SSP DEAL FLOW" : "SSP"}</span>
-      <span className="text-brand-accent">]</span>
-    </span>
+    <img
+      src={onDark ? "/brand/ssp-logo-dark.svg" : "/brand/ssp-logo-light.svg"}
+      alt="SSP"
+      width={footer ? 63 : 68}
+      height={footer ? 28 : 30}
+      className={`block w-auto ${footer ? "h-7" : "h-[30px]"}`}
+    />
   );
 }
 
