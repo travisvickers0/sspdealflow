@@ -14,11 +14,11 @@ const NAV_ITEMS = [
   ["/contact", "Contact"],
 ] as const;
 
-function Wordmark({ footer = false }: { footer?: boolean }) {
+function Wordmark({ footer = false, light = false }: { footer?: boolean; light?: boolean }) {
   return (
     <span className={`inline-flex items-baseline font-wordmark leading-none tracking-[0.08em] ${footer ? "text-[17px]" : "text-[22px]"}`}>
       <span className="text-brand-accent">[</span>
-      <span className={`px-0.5 ${footer ? "text-cream" : "text-ink"}`}>{footer ? "SSP DEAL FLOW" : "SSP"}</span>
+      <span className={`px-0.5 ${footer || light ? "text-cream" : "text-ink"}`}>{footer ? "SSP DEAL FLOW" : "SSP"}</span>
       <span className="text-brand-accent">]</span>
     </span>
   );
@@ -29,9 +29,11 @@ interface LayoutProps {
   transparentNav?: boolean;
   transparentNavDark?: boolean;
   creamShell?: boolean;
+  /** Floating dark pill nav that sits over a full-bleed dark hero (homepage). */
+  darkNav?: boolean;
 }
 
-export function Layout({ children, creamShell = true }: LayoutProps) {
+export function Layout({ children, creamShell = true, darkNav = false }: LayoutProps) {
   const [location] = useLocation();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const { user, isAuthenticated, isAdmin, isLoading } = useAuth();
@@ -97,10 +99,16 @@ export function Layout({ children, creamShell = true }: LayoutProps) {
 
   return (
     <div className={`flex min-h-screen flex-col overflow-x-hidden font-sans ${creamShell ? "bg-paper text-ink" : "bg-panel text-cream"}`}>
-      <header className="sticky top-0 z-50 border-b border-ink-hairline bg-paper/92 backdrop-blur-[14px]">
-        <div className="ssp-container flex h-[60px] items-center justify-between gap-5 px-5 xl:h-[68px] lg:px-6">
+      <header className={darkNav ? "sticky top-0 z-50 h-[84px] px-3 pt-3 sm:px-5" : "sticky top-0 z-50 border-b border-ink-hairline bg-paper/92 backdrop-blur-[14px]"}>
+        <div
+          className={
+            darkNav
+              ? "mx-auto flex h-[64px] max-w-[1320px] items-center justify-between gap-5 rounded-full border border-white/12 bg-[#0c0c0c]/80 pl-6 pr-2.5 text-white backdrop-blur-[14px]"
+              : "ssp-container flex h-[60px] items-center justify-between gap-5 px-5 xl:h-[68px] lg:px-6"
+          }
+        >
           <Link href="/" data-testid="link-home" aria-label="SSP Deal Flow home">
-            <Wordmark />
+            <Wordmark light={darkNav} />
           </Link>
 
           <nav className="hidden items-center gap-4 2xl:gap-[26px] xl:flex" aria-label="Primary navigation">
@@ -109,7 +117,7 @@ export function Layout({ children, creamShell = true }: LayoutProps) {
                 key={href}
                 href={href}
                 data-testid={`link-${label.toLowerCase().replaceAll(" ", "-")}`}
-                className={`whitespace-nowrap text-[13px] font-semibold transition-colors ${isActive(href) ? "text-brand-accent" : "text-ink-body hover:text-ink"}`}
+                className={`whitespace-nowrap text-[13px] font-semibold transition-colors ${isActive(href) ? "text-brand-accent" : darkNav ? "text-white/85 hover:text-white" : "text-ink-body hover:text-ink"}`}
               >
                 {label}
               </Link>
@@ -120,14 +128,18 @@ export function Layout({ children, creamShell = true }: LayoutProps) {
             <Link
               href="/qualify"
               data-testid="button-request-overview-nav"
-              className="inline-flex min-h-11 items-center rounded-[var(--radius-button)] bg-ink px-5 py-[11px] text-[13px] font-semibold text-white transition-colors hover:bg-brand-accent"
+              className={
+                darkNav
+                  ? "inline-flex min-h-11 items-center px-3 text-[13px] font-semibold text-white/85 transition-colors hover:text-white"
+                  : "inline-flex min-h-11 items-center rounded-[var(--radius-button)] bg-ink px-5 py-[11px] text-[13px] font-semibold text-white transition-colors hover:bg-brand-accent"
+              }
             >
               Request Info
             </Link>
             <Link
               href={isAuthenticated ? "/properties" : "/signin"}
               data-testid="button-login-nav"
-              className="inline-flex min-h-11 items-center rounded-[var(--radius-button)] bg-brand-accent px-5 py-[11px] text-[13px] font-semibold text-white transition-colors hover:bg-ink"
+              className={`inline-flex min-h-11 items-center bg-brand-accent px-5 py-[11px] text-[13px] font-semibold text-white transition-colors ${darkNav ? "rounded-full hover:bg-[#c9341f]" : "rounded-[var(--radius-button)] hover:bg-ink"}`}
             >
               {isAuthenticated ? "Member Access" : "Log In"}
             </Link>
@@ -141,8 +153,8 @@ export function Layout({ children, creamShell = true }: LayoutProps) {
             onClick={() => setDrawerOpen((open) => !open)}
             className="relative flex size-11 flex-col items-center justify-center gap-[6px] xl:hidden"
           >
-            <span className={`h-px w-5 bg-ink transition-transform duration-200 ${drawerOpen ? "translate-y-[3.5px] rotate-45" : ""}`} />
-            <span className={`h-px w-5 bg-ink transition-transform duration-200 ${drawerOpen ? "-translate-y-[3.5px] -rotate-45" : ""}`} />
+            <span className={`h-px w-5 ${darkNav ? "bg-white" : "bg-ink"} transition-transform duration-200 ${drawerOpen ? "translate-y-[3.5px] rotate-45" : ""}`} />
+            <span className={`h-px w-5 ${darkNav ? "bg-white" : "bg-ink"} transition-transform duration-200 ${drawerOpen ? "-translate-y-[3.5px] -rotate-45" : ""}`} />
           </button>
         </div>
       </header>
