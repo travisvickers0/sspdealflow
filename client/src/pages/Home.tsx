@@ -117,11 +117,11 @@ function Hero() {
   ];
 
   return (
-    <section className="relative -mt-[84px] overflow-hidden bg-[#0a0a0a] text-white">
+    <section className="relative -mt-[84px] overflow-hidden bg-[#0a0a0a] text-white max-md:flex max-md:min-h-[100svh] max-md:flex-col max-md:justify-end">
       <img src={photo.src} alt={photo.alt} className="absolute inset-0 h-full w-full object-cover object-[60%_center] motion-safe:animate-[fade-in_600ms_ease-out]" />
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.9),rgba(0,0,0,0.55)_45%,rgba(0,0,0,0.1)_85%),linear-gradient(0deg,#0a0a0a,transparent_40%)] max-md:bg-[linear-gradient(0deg,#0a0a0a_8%,rgba(0,0,0,0.75)_50%,rgba(0,0,0,0.15)_92%)]" />
       <div className="absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent" />
-      <div className={`${WRAP} relative pb-4 pt-[200px] max-md:pt-[132px]`}>
+      <div className={`${WRAP} relative pb-4 pt-[200px] max-md:pb-2 max-md:pt-[132px]`}>
         <Eyebrow dark>Southern Specialty Properties</Eyebrow>
         <h1 className="m-0 max-w-[900px] text-[clamp(44px,7vw,104px)] font-semibold leading-[0.95] tracking-[-0.055em]">
           Real estate investing.
@@ -152,7 +152,7 @@ function Hero() {
 
 function Geography() {
   return (
-    <section className="bg-[#0a0a0a] pb-24 pt-24 text-white">
+    <section className="bg-[#0a0a0a] pb-24 pt-24 text-white max-md:pt-14">
       <div className={WRAP}>
         <Eyebrow dark>Portfolio geography</Eyebrow>
         <h2 className={H2}>
