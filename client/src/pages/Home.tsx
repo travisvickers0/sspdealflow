@@ -121,7 +121,8 @@ function Hero() {
       <img src={photo.src} alt={photo.alt} className="absolute inset-0 h-full w-full object-cover object-[60%_center] motion-safe:animate-[fade-in_600ms_ease-out]" />
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.9),rgba(0,0,0,0.55)_45%,rgba(0,0,0,0.1)_85%),linear-gradient(0deg,#0a0a0a,transparent_40%)] max-md:bg-[linear-gradient(0deg,#0a0a0a_8%,rgba(0,0,0,0.75)_50%,rgba(0,0,0,0.15)_92%)]" />
       <div className="absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent" />
-      <div className={`${WRAP} relative pb-4 pt-[200px] max-md:flex max-md:flex-1 max-md:flex-col max-md:pb-8 max-md:pt-[116px]`}>
+      <div className={`${WRAP} relative pb-4 pt-[200px] max-md:flex max-md:flex-1 max-md:flex-col max-md:pb-8 max-md:pt-[76px]`}>
+        <div className="max-md:my-auto max-md:py-8">
         <Eyebrow dark>Southern Specialty Properties</Eyebrow>
         <h1 className="m-0 max-w-[900px] text-[clamp(44px,7vw,104px)] font-semibold leading-[0.95] tracking-[-0.055em]">
           Real estate investing.
@@ -132,12 +133,13 @@ function Hero() {
         <p className="mb-9 mt-7 max-w-[510px] text-[17px] max-md:mb-8 max-md:mt-4 max-md:text-[15px] max-md:leading-[1.55] leading-[1.65] text-white/90">
           Choose a foreclosure to invest in alongside SSP. We manage the renovation and resale. We split any net profit 50/50.
         </p>
-        <div className="flex flex-wrap gap-3 max-md:mb-12">
+        <div className="flex flex-wrap gap-3">
           <PillLink href="/properties" variant="red">Explore Deals ↗</PillLink>
           <PillLink href="/track-record" variant="ghost">Track Record →</PillLink>
         </div>
+        </div>
 
-        <div className="mt-20 grid grid-cols-4 border-y border-white/15 py-9 max-md:mt-auto max-md:grid-cols-2 max-md:gap-y-6 max-md:py-6">
+        <div className="mt-20 grid grid-cols-4 border-y border-white/15 py-9 max-md:mt-0 max-md:grid-cols-2 max-md:gap-y-6 max-md:py-6">
           {stats.map((s, i) => (
             <div key={s.label} className={`px-[clamp(0px,3vw,48px)] first:pl-0 ${i ? "md:border-l md:border-white/15" : ""} max-md:odd:pl-0 max-md:even:border-l max-md:even:border-white/15 max-md:even:pl-5`}>
               <div className="text-[clamp(30px,4vw,56px)] font-semibold leading-none tracking-[-0.05em]">{s.value}</div>
