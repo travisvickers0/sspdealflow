@@ -67,7 +67,7 @@ export default function PropertyDetail() {
                 </div>
               ))}
             </div>
-            <div className="absolute right-4 top-[204px] rounded-[var(--radius-pill)] bg-ink/75 px-3 py-1 font-mono text-[10px] text-cream lg:hidden">{activeImage + 1} / {displayImages.length}</div>
+            <div className="absolute right-4 top-[204px] rounded-[var(--radius-pill)] bg-black/75 px-3 py-1 font-mono text-[10px] text-cream lg:hidden">{activeImage + 1} / {displayImages.length}</div>
             <div className="hidden gap-2.5 overflow-x-auto p-3.5 lg:flex">
               {displayImages.map((image, index) => (
                 <button

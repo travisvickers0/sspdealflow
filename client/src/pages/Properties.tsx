@@ -36,7 +36,7 @@ export function PropertyCard({ property, member = false }: { property: Property;
     >
       <div className="relative">
         <PhotoPlaceholder label="Property photo" dark src={property.mainPhotoUrl} alt={property.address} />
-        <div className="absolute left-3 top-3 flex items-center gap-1.5 rounded-[var(--radius-pill)] border border-white/12 bg-ink/70 px-2.5 py-1 backdrop-blur">
+        <div className="absolute left-3 top-3 flex items-center gap-1.5 rounded-[var(--radius-pill)] border border-white/12 bg-black/70 px-2.5 py-1 backdrop-blur">
           <span className={`ssp-pulse size-1.5 rounded-full ${statusDot(property.status)}`} />
           <span className="text-[9px] font-bold uppercase tracking-[0.07em] text-white/80">{status}</span>
         </div>

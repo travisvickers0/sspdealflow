@@ -6,13 +6,13 @@ import { PLATFORM } from "@/data/platform-stats";
 import { trackEvent } from "@/lib/analytics";
 
 const inputClassName =
-  "w-full bg-white border border-[rgba(13,12,11,0.1)] rounded-[10px] text-[#0d0c0b] text-[14px] px-3.5 py-3 outline-none placeholder:text-[rgba(13,12,11,0.3)] focus:border-[#e8432d] focus:shadow-[0_0_0_3px_rgba(232,67,45,0.07)] transition-all font-['DM_Sans',sans-serif]";
+  "w-full bg-[#1b1b1d] border border-[rgba(245,243,239,0.1)] rounded-[10px] text-[#f5f3ef] text-[14px] px-3.5 py-3 outline-none placeholder:text-[rgba(245,243,239,0.3)] focus:border-[#e8432d] focus:shadow-[0_0_0_3px_rgba(232,67,45,0.07)] transition-all font-['DM_Sans',sans-serif]";
 
 const labelClassName =
-  "block text-[11px] font-semibold tracking-[0.08em] uppercase text-[rgba(13,12,11,0.45)] mb-1.5";
+  "block text-[11px] font-semibold tracking-[0.08em] uppercase text-[rgba(245,243,239,0.45)] mb-1.5";
 
 const oauthButtonClassName =
-  "w-full bg-white border border-[rgba(13,12,11,0.1)] rounded-[10px] py-2.5 font-['DM_Sans',sans-serif] text-[13px] font-medium text-[rgba(13,12,11,0.7)] cursor-pointer flex items-center justify-center gap-2 hover:border-[rgba(13,12,11,0.2)] hover:text-[#0d0c0b] hover:bg-[#faf9f7] transition-all mb-2 disabled:opacity-50 disabled:cursor-not-allowed";
+  "w-full bg-[#1b1b1d] border border-[rgba(245,243,239,0.1)] rounded-[10px] py-2.5 font-['DM_Sans',sans-serif] text-[13px] font-medium text-[rgba(245,243,239,0.7)] cursor-pointer flex items-center justify-center gap-2 hover:border-[rgba(245,243,239,0.2)] hover:text-[#f5f3ef] hover:bg-[#1b1b1d] transition-all mb-2 disabled:opacity-50 disabled:cursor-not-allowed";
 
 export default function SignUp() {
   const [isLoading, setIsLoading] = useState(false);
@@ -80,17 +80,9 @@ export default function SignUp() {
         <div className="relative z-[2] flex flex-col justify-between h-full">
           <a
             href="/"
-            className="flex items-center gap-0.5 no-underline"
+            className="flex items-center no-underline"
           >
-            <span className="text-[22px] font-bold text-[#e8432d] leading-none tracking-[-0.02em]">
-              [
-            </span>
-            <span className="text-[14px] font-bold text-[#f0ebe3] leading-none tracking-[0.05em] px-0.5">
-              SSP DEAL FLOW
-            </span>
-            <span className="text-[22px] font-bold text-[#e8432d] leading-none tracking-[-0.02em]">
-              ]
-            </span>
+            <img src="/brand/ssp-logo-dark.svg" alt="SSP" width={68} height={30} className="block h-[30px] w-auto" />
           </a>
 
           <div className="flex flex-col py-8">
@@ -226,34 +218,37 @@ export default function SignUp() {
         </div>
       </div>
 
-      <div className="bg-[#f7f4ef] flex flex-col justify-center px-6 sm:px-12 lg:px-16 py-12 overflow-y-auto min-h-screen">
+      <div className="bg-[#0a0a0a] flex flex-col justify-center px-6 sm:px-12 lg:px-16 py-12 overflow-y-auto min-h-screen">
         <div className="w-full max-w-[460px] mx-auto">
-          <div className="flex gap-0 bg-[rgba(13,12,11,0.06)] rounded-full p-1 mb-8 w-fit">
+          <Link href="/" aria-label="SSP home" className="mb-10 inline-block lg:hidden">
+            <img src="/brand/ssp-logo-dark.svg" alt="SSP" className="block h-[30px] w-auto" />
+          </Link>
+          <div className="flex gap-0 bg-[rgba(245,243,239,0.06)] rounded-full p-1 mb-8 w-fit">
             <Link
               href="/signup"
-              className="px-6 py-2 rounded-full text-[13px] font-semibold bg-white text-[#0d0c0b] shadow-[0_1px_4px_rgba(0,0,0,0.1)]"
+              className="px-6 py-2 rounded-full text-[13px] font-semibold bg-[#1b1b1d] text-[#f5f3ef] shadow-none"
             >
               Create Account
             </Link>
             <Link
               href="/signin"
-              className="px-6 py-2 rounded-full text-[13px] font-semibold bg-transparent text-[rgba(13,12,11,0.4)] hover:text-[#0d0c0b] transition-colors"
+              className="px-6 py-2 rounded-full text-[13px] font-semibold bg-transparent text-[rgba(245,243,239,0.4)] hover:text-[#f5f3ef] transition-colors"
             >
               Sign In
             </Link>
           </div>
 
-          <h1 className="text-[24px] font-bold tracking-[-0.025em] text-[#0d0c0b] mb-1">
+          <h1 className="text-[24px] font-bold tracking-[-0.025em] text-[#f5f3ef] mb-1">
             Create your account
           </h1>
-          <p className="text-[14px] text-[rgba(13,12,11,0.45)] mb-6">
+          <p className="text-[14px] text-[rgba(245,243,239,0.45)] mb-6">
             Access exclusive real estate investment opportunities.
           </p>
 
           <div className="flex items-center gap-2.5 bg-[rgba(232,67,45,0.06)] border border-[rgba(232,67,45,0.15)] rounded-[10px] px-3.5 py-3 mb-6">
             <span className="w-1.5 h-1.5 bg-[#e8432d] rounded-full flex-shrink-0" />
-            <p className="text-[12px] text-[rgba(13,12,11,0.6)] leading-[1.5]">
-              <strong className="text-[#0d0c0b] font-semibold">
+            <p className="text-[12px] text-[rgba(245,243,239,0.6)] leading-[1.5]">
+              <strong className="text-[#f5f3ef] font-semibold">
                 Accredited investors only.
               </strong>{" "}
               By creating an account you confirm you meet SEC accreditation
@@ -334,7 +329,7 @@ export default function SignUp() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[rgba(13,12,11,0.35)] hover:text-[#0d0c0b] transition-colors"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[rgba(245,243,239,0.35)] hover:text-[#f5f3ef] transition-colors"
                 >
                   {showPassword ? (
                     <EyeOff className="h-[18px] w-[18px]" />
@@ -358,7 +353,7 @@ export default function SignUp() {
               type="submit"
               disabled={isLoading}
               data-testid="button-signup-submit"
-              className="w-full bg-[#0d0c0b] hover:bg-[#e8432d] text-white font-semibold text-[14px] py-3.5 rounded-[12px] border-none cursor-pointer flex items-center justify-center gap-2 transition-all hover:-translate-y-px mt-1 mb-4 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0"
+              className="w-full bg-[#e8432d] hover:brightness-110 text-white font-semibold text-[14px] py-3.5 rounded-[12px] border-none cursor-pointer flex items-center justify-center gap-2 transition-all hover:-translate-y-px mt-1 mb-4 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0"
             >
               <span>Create Account</span>
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -374,11 +369,11 @@ export default function SignUp() {
           </form>
 
           <div className="flex items-center gap-3 my-4">
-            <div className="flex-1 h-px bg-[rgba(13,12,11,0.1)]" />
-            <span className="text-[12px] font-medium text-[rgba(13,12,11,0.35)]">
+            <div className="flex-1 h-px bg-[rgba(245,243,239,0.1)]" />
+            <span className="text-[12px] font-medium text-[rgba(245,243,239,0.35)]">
               or continue with
             </span>
-            <div className="flex-1 h-px bg-[rgba(13,12,11,0.1)]" />
+            <div className="flex-1 h-px bg-[rgba(245,243,239,0.1)]" />
           </div>
 
           <div>
@@ -433,7 +428,7 @@ export default function SignUp() {
             </button>
           </div>
 
-          <div className="text-center text-[13px] text-[rgba(13,12,11,0.45)] mt-5 pt-5 border-t border-[rgba(13,12,11,0.07)]">
+          <div className="text-center text-[13px] text-[rgba(245,243,239,0.45)] mt-5 pt-5 border-t border-[rgba(245,243,239,0.07)]">
             Already have an account?{" "}
             <Link
               href="/signin"
@@ -443,7 +438,7 @@ export default function SignUp() {
             </Link>
           </div>
 
-          <p className="text-[11px] text-[rgba(13,12,11,0.3)] text-center mt-3 leading-[1.6]">
+          <p className="text-[11px] text-[rgba(245,243,239,0.3)] text-center mt-3 leading-[1.6]">
             By creating an account, you agree to our{" "}
             <a
               href="/terms"

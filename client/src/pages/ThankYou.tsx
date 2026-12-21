@@ -23,43 +23,43 @@ export default function ThankYou() {
 
   return (
     <Layout>
-      <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-paper py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 sm:p-12 text-center">
+          <div className="bg-panel rounded-xl border border-ink-hairline p-8 sm:p-12 text-center">
             {/* Success Icon */}
-            <div className="mx-auto w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-6">
-              <CheckCircle className="h-10 w-10 text-green-600" />
+            <div className="mx-auto w-20 h-20 bg-[rgba(74,222,128,0.12)] rounded-full flex items-center justify-center mb-6">
+              <CheckCircle className="h-10 w-10 text-[#4ade80]" />
             </div>
 
             {/* Heading */}
-            <h1 className="text-3xl font-bold text-gray-900 mb-4">
+            <h1 className="text-3xl font-bold text-ink mb-4">
               Meeting Scheduled Successfully!
             </h1>
 
             {/* Description */}
-            <p className="text-lg text-gray-600 mb-8">
+            <p className="text-lg text-ink-body mb-8">
               Thank you for scheduling your introductory call with SSP Deal Flow.
               We're excited to discuss your investment goals and show you our current opportunities.
             </p>
 
             {/* Next Steps */}
-            <div className="bg-gray-50 rounded-lg p-6 mb-8 text-left">
-              <h2 className="text-lg font-semibold text-gray-900 mb-4">What's Next?</h2>
+            <div className="bg-panel-raised rounded-lg p-6 mb-8 text-left">
+              <h2 className="text-lg font-semibold text-ink mb-4">What's Next?</h2>
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
-                  <Calendar className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                  <Calendar className="h-5 w-5 text-brand-accent mt-0.5 flex-shrink-0" />
                   <div>
-                    <p className="font-medium text-gray-900">Check Your Calendar</p>
-                    <p className="text-sm text-gray-600">
+                    <p className="font-medium text-ink">Check Your Calendar</p>
+                    <p className="text-sm text-ink-body">
                       You should receive a calendar invitation with meeting details and a video link.
                     </p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Mail className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                  <Mail className="h-5 w-5 text-brand-accent mt-0.5 flex-shrink-0" />
                   <div>
-                    <p className="font-medium text-gray-900">Check Your Email</p>
-                    <p className="text-sm text-gray-600">
+                    <p className="font-medium text-ink">Check Your Email</p>
+                    <p className="text-sm text-ink-body">
                       We'll send you a confirmation email with all the details you need.
                     </p>
                   </div>
@@ -85,7 +85,7 @@ export default function ThankYou() {
             </div>
 
             {/* Help Text */}
-            <p className="mt-8 text-sm text-gray-500">
+            <p className="mt-8 text-sm text-ink-caption">
               Need to reschedule? Check your confirmation email for instructions.
             </p>
           </div>

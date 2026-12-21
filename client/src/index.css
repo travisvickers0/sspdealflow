@@ -262,6 +262,36 @@
     text-wrap: balance;
   }
 
+  /* Dark site look (V12.3) for every public page. Flips the cream tokens so
+     pages built on them render dark; dark-panel tokens become raised cards. */
+  .site-dark {
+    --paper: #0a0a0a;
+    --band: #131314;
+    --ink: #f5f3ef;
+    --panel: #141415;
+    --panel-raised: #1b1b1d;
+    --panel-cell: #222224;
+    --hairline-dark: rgba(255, 255, 255, 0.12);
+    --term-row: #1b1b1d;
+    --cream: #f5f3ef;
+    --muted-dark: rgba(255, 255, 255, 0.7);
+    --dim-dark: rgba(255, 255, 255, 0.5);
+    --ink-body: rgba(255, 255, 255, 0.72);
+    --ink-caption: rgba(255, 255, 255, 0.56);
+    --ink-micro: rgba(255, 255, 255, 0.44);
+    --ink-hairline: rgba(255, 255, 255, 0.12);
+    --ink-cardline: rgba(255, 255, 255, 0.09);
+    --photo-light-start: #1b1b1d;
+    --photo-light-end: #141415;
+    --cream-surface: #141415;
+    --cream-border: rgba(255, 255, 255, 0.12);
+    --cream-border-strong: rgba(255, 255, 255, 0.18);
+    --shadow-card: none;
+    --shadow-card-hover: 0 20px 48px rgba(0, 0, 0, 0.5);
+    --shadow-hero: none;
+    --radius-button: 999px;
+  }
+
   @keyframes ken-burns {
     from { transform: scale(1); }
     to   { transform: scale(1.06); }
@@ -280,6 +310,11 @@
   @keyframes tape-scroll-h {
     from { transform: translateX(0); }
     to   { transform: translateX(-50%); }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0.35; transform: scale(1.03); }
+    to   { opacity: 1; transform: scale(1); }
   }
 
   @keyframes drawer-in {

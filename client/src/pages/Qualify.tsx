@@ -90,14 +90,14 @@ export default function Qualify() {
           </div>
 
           {sent ? (
-            <div className="rounded-[var(--radius-card)] border border-ink-cardline bg-white p-8 shadow-[var(--shadow-card)] sm:p-11">
+            <div className="rounded-[var(--radius-card)] border border-ink-cardline bg-panel p-8 shadow-[var(--shadow-card)] sm:p-11">
               <div className="mb-3.5 font-mono text-[10px] uppercase tracking-[0.12em] text-gain">Request received</div>
               <h2 className="mb-3 text-[28px] font-bold tracking-[-0.02em]">We'll be in touch tomorrow.</h2>
               <p className="mb-[22px] max-w-[520px] text-[15px] leading-[1.75] text-ink-body">Someone reads every request personally. Expect a reply within one business day to verify accreditation and talk through what kind of deal fits. Access to the portal follows that conversation.</p>
               <Link href="/track-record" data-testid="button-read-track-record" className="inline-flex min-h-11 items-center rounded-[var(--radius-pill)] border border-ink-hairline px-5 text-[13px] font-semibold">Read the track record while you wait →</Link>
             </div>
           ) : (
-            <form onSubmit={submit} data-ph-no-capture className="ph-mask ph-no-capture grid min-w-0 gap-[18px] rounded-[var(--radius-card)] border border-ink-cardline bg-white p-5 shadow-[var(--shadow-card)] sm:grid-cols-2 sm:p-8">
+            <form onSubmit={submit} data-ph-no-capture className="ph-mask ph-no-capture grid min-w-0 gap-[18px] rounded-[var(--radius-card)] border border-ink-cardline bg-panel p-5 shadow-[var(--shadow-card)] sm:grid-cols-2 sm:p-8">
               <label className="flex min-w-0 flex-col gap-1.5"><span className={labelClass}>Name</span><input required name="fullName" data-testid="input-q-name" placeholder="Full name" className={inputClass} /></label>
               <label className="flex min-w-0 flex-col gap-1.5"><span className={labelClass}>Email</span><input required type="email" name="email" data-testid="input-q-email" placeholder="you@example.com" className={inputClass} /></label>
               <label className="flex min-w-0 flex-col gap-1.5"><span className={labelClass}>Phone</span><input type="tel" name="phone" data-testid="input-q-phone" placeholder={FORM_OPTIONS.qualify.phonePlaceholder} className={inputClass} /></label>
@@ -108,7 +108,7 @@ export default function Qualify() {
               <label className="flex min-w-0 flex-col gap-1.5"><span className={labelClass}>Funding source</span><select required name="fundingSource" data-testid="select-funding-source" className={inputClass}><option value="">Select a source</option>{FORM_OPTIONS.qualify.fundingSources.map((option) => <option key={option}>{option}</option>)}</select></label>
               <label className="flex min-w-0 flex-col gap-1.5"><span className={labelClass}>Existing SSP lender or JV partner?</span><select required name="existingPartner" data-testid="select-existing-partner" className={inputClass}><option value="">Select one</option>{FORM_OPTIONS.qualify.existingPartner.map((option) => <option key={option}>{option}</option>)}</select></label>
               <div className="flex flex-wrap items-center gap-[18px] sm:col-span-2">
-                <button type="submit" disabled={submitting} data-testid="button-submit-qualify" className="min-h-12 rounded-[var(--radius-button)] bg-ink px-7 text-sm font-semibold text-white transition-colors hover:bg-brand-accent disabled:opacity-50">{submitting ? "Sending…" : "Request Info →"}</button>
+                <button type="submit" disabled={submitting} data-testid="button-submit-qualify" className="min-h-12 rounded-[var(--radius-button)] bg-brand-accent px-7 text-sm font-semibold text-white transition-colors hover:bg-brand-accent disabled:opacity-50">{submitting ? "Sending…" : "Request Info →"}</button>
                 <span className="text-xs text-ink-caption">We respond within one business day.</span>
               </div>
               {/* TODO: counsel review */}
