@@ -200,7 +200,7 @@ export function Layout({ children, creamShell = true, admin = false }: LayoutPro
         </div>
       ) : null}
 
-      <main className="flex-1 overflow-x-hidden">{children}</main>
+      <main className="flex-1 overflow-x-clip">{children}</main>
 
       <footer className="bg-panel px-5 pb-10 pt-16 text-cream lg:px-6">
         <div className="ssp-container">
